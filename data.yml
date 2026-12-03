@@ -22,6 +22,14 @@ institutions:
           - Epigraphy
           - Latin
           - Ancient Rome
+      - id: ad-fontes
+        title: Ad Fontes
+        url: https://www.adfontes.uzh.ch/en/
+        desc: Ad Fontes is a web platform designed to train students and scholars for medieval archival work. Administered through the University of Zurich, the project requires the user to register for a free account that then allows him or her to take modules on the use of archives. Numerous modules exist, including ones on transcription, coinage, heraldry, chronology, dating, and maps.
+        tags:
+          - Codicology
+          - Diplomatics
+          - Bibliography
   - id: khi
     name: Kunsthistorisches Institut in Florenz
     zh: KHI · 佛罗伦萨艺术史研究所
@@ -118,6 +126,14 @@ institutions:
         desc: HMML Reading Room provides access to thousands of items in HMML's collections
         tags:
           - Manuscripts
+      - id: vhmml-virtual-hill-museum-manuscript-library
+        title: vHMML (Virtual Hill Museum & Manuscript Library)
+        url: https://www.vhmml.org/
+        desc: A collection of resources and tools for manuscript studies, including links to HMML manuscripts, pedagogical exercises, and research tools. * National History Day Selected Resource *
+        tags:
+          - Art
+          - Manuscript Studies
+          - Catalog
   - id: irht
     name: Institut de recherche et d’histoire des textes
     zh: IRHT · 文本研究与历史研究所
@@ -133,6 +149,77 @@ institutions:
         desc: Bibliothèque numérique de l’IRHT, répertoire des cotes de manuscrits, incunables et livres anciens conservés dans les bibliothèques du monde entier.
         tags:
           - Manuscripts
+      - id: bibliotheque-virtuelle-des-manuscrits-medievaux-bvmm
+        title: Bibliothèque virtuelle des manuscrits médiévaux (BVMM)
+        url: https://bvmm.irht.cnrs.fr/
+        desc: The BVMM is a French-language resource that serves as a clearing house for images and data on medieval manuscripts held in institutions in Europe. Institutions range from municipal libraries and religious houses up to major research and university libraries across continental Europe. Images can sometimes be from microfilm, black and white, or in full color.
+        tags:
+          - General reference
+          - Manuscript Studies
+          - Catalog
+      - id: chartes-originales-anterieures-a-1121-conservees-en-france
+        title: Chartes originales antérieures à 1121 conservées en France
+        url: http://www.cn-telma.fr//originaux/index/
+        desc: Cette base de données présente le texte, et bientôt les reproductions photographiques, de l’ensemble des chartes originales antérieures à 1121 conservées en France. (This database presents the texts, and sometimes photographic reproductions, of the corpus of original charters preserved in France predating the year 1121.)
+        tags:
+          - Diplomatics
+          - Economy
+          - Images
+      - id: enluminures
+        title: Enluminures
+        url: http://www.enluminures.culture.fr/documentation/enlumine/fr/
+        desc: La base Enluminures propose la consultation gratuite de plus de 120 000 images, sous forme de vignette et de plein écran, reproductions numériques des enluminures et éléments de décor de plus de 5 000 manuscrits médiévaux conservés dans une centaine de bibliothèques municipales françaises.
+        tags:
+          - Manuscript Studies
+          - Catalog
+      - id: initiale
+        title: Initiale
+        url: http://initiale.irht.cnrs.fr/accueil/index.php
+        desc: A French-language, searchable catalog of manuscript illuminations found in manuscripts in French public libraries, excluding the Bibliothèque Nationale de France. The catalog may be searched by corpus, manuscript, decoration, or bibliography, and results include the manuscript citation, brief description, date, title, and images of the illumination.
+        tags:
+          - Art
+          - Carolingians
+          - Catalog
+      - id: les-ressources-electroniques-institut-de-recherche-et-dhistoire-des-textes-electronic-resources-irht
+        title: "Les ressources électroniques (Institut de recherche et d’histoire des textes) [Electronic Resources: IRHT]"
+        url: https://www.irht.cnrs.fr/?q=fr/ressources/les-ressources-electroniques
+        desc: A collection of online resources for the study of manuscripts and archives.
+        tags:
+          - Codicology
+          - Diplomatics
+          - Portal/Gateway
+      - id: medium
+        title: Medium
+        url: http://medium-avance.irht.cnrs.fr/
+        desc: A survey of microfilms and other images of medieval manuscripts kept at the Institute de Recherche et d’Histoire des Textes. Many of these reproductions are now available online, and accessible via the database.
+        tags:
+          - General reference
+          - Manuscript Studies
+          - Catalog
+      - id: relmin-le-statut-legal-des-minorites-religieuses-dans-lespace-euro-mediterraneen-veme-xveme-siecles
+        title: "RELMIN : Le statut légal des minorités religieuses dans l’espace euro-méditerranéen (Vème –XVème siècles)"
+        url: http://www.cn-telma.fr/relmin/index/
+        desc: RELMIN recueille, étudie et publie des textes juridiques définissant le statut des minorités religieuses dans l’Europe médiévale. Riche et varié, le corpus couvre dix siècles et s’étend sur une large zone géographique ;
+        tags:
+          - History
+          - Jews, Judaism
+          - Searchable Database
+      - id: telma-traitement-electronique-des-manuscrits-et-des-archives
+        title: TELMA – Traitement electronique des manuscrits et des archives
+        url: http://www.cn-telma.fr
+        desc: "L’objectif de TELMA est de mettre en ligne à la disposition de la communauté scientifique des corpus de sources primaires et les instruments de recherche nécessaires à leur exploitation. De ce fait, TELMA intègre deux types de corpus : des répertoires de ressources et des éditions critiques de sources manuscrites associées ou non à des images numérisées des documents."
+        tags:
+          - Diplomatics
+          - Law
+          - Bibliography
+      - id: vocabulaire-codicologique
+        title: Vocabulaire Codicologique
+        url: http://vocabulaire.irht.cnrs.fr/vocab.htm
+        desc: "French-language site that provides a glossary of French codicological terms cross-referenced with their equivalents in English, Spanish, Italian, and German, based upon Denis Muzerelle’s print Vocabulaire Codicologique: répertoire méthodique des termes français relatifs au manuscrits (Paris, 1985)."
+        tags:
+          - Art
+          - Codicology
+          - Dictionary/Glossary
   - id: vatlib
     name: Biblioteca Apostolica Vaticana
     zh: 梵蒂冈图书馆
@@ -164,6 +251,14 @@ institutions:
         desc: The goal of e-codices is to provide free access to all medieval and a selection of modern manuscripts of Switzerland by means of a virtual library.
         tags:
           - Manuscripts
+      - id: st-gall-project
+        title: St. Gall Project
+        url: https://web.archive.org/web/20180322083439/http://www.stgallplan.org/
+        desc: Provides a digital reconstruction of the 9th-century libraries of the monasteries of Reichenau and St. Gall, including manuscript images, codicological descriptions bibliography, and virtual exhibitions of selections from the library. Also includes a high-resolution image of the Plan of St.
+        tags:
+          - Carolingians
+          - Iconography
+          - Catalog
   - id: mgh
     name: Monumenta Germaniae Historica
     zh: MGH · 德意志文献集成研究所
@@ -183,7 +278,15 @@ institutions:
         title: Projekt Pseudoisidor
         url: https://www.pseudoisidor.mgh.de/
         tags:
-          - Medieval 
+          - Medieval
+      - id: monumenta-germaniae-historica-mgh
+        title: Monumenta Germaniae Historica (MGH)
+        url: http://www.dmgh.de/de/fs3/search/static.html
+        desc: A database of the volumes of the Monumenta Germaniae Historia (MGH), a collection of meticulously edited primary sources for the study of the Middle Ages with an emphasis on the German lands. The database may be searched or browsed by the department, and the volumes (published 1826-2010) may be read online or downloaded as .pdfs.
+        tags:
+          - Carolingians
+          - Civil Law
+          - Catalog
   - id: duke
     name: Duke University
     zh: 杜克大学
@@ -198,6 +301,22 @@ institutions:
         url: https://people.duke.edu/~wj25/music%20site/
         tags:
           - Ancient Music
+      - id: duke-wired
+        title: Duke Wired
+        url: http://www.dukewired.org/research/
+        desc: "The Duke Wired! Lab conducts projects allowing the visualization of data on material culture and urban history, including student-generated projects as well as workshops and tutorials. Past and current projects include Mapping and Modeling Religious Communities in Medieval Europe; Old Stones and New Technologies: Computer Vision and Medieval Stone Carving;"
+        tags:
+          - Archaeology
+          - Art
+          - Images
+      - id: medieval-kingdom-of-sicily-image-database-a-visual-resource-of-historical-sites-c-1100-c-1450
+        title: "Medieval Kingdom of Sicily Image Database: A Visual Resource of Historical Sites c. 1100 – c. 1450"
+        url: http://kos.aahvs.duke.edu/index.php
+        desc: This database and website is a virtual museum of images produced between the late 15th through mid-20th century that document the architectural monuments of South Italy (the medieval Kingdom of Sicily) and their decoration (pulpits, mosaics, pavements) prior to destruction and restoration.
+        tags:
+          - Architecture
+          - Art
+          - Catalog
   - id: dalhousie
     name: Dalhousie University
     zh: 达尔豪斯大学
@@ -288,6 +407,30 @@ institutions:
         url: https://cudl.lib.cam.ac.uk/
         tags:
           - Newton
+      - id: cambridge-genizah-digital-collection
+        title: Cambridge Genizah Digital Collection
+        url: https://cudl.lib.cam.ac.uk/collections/genizah
+        desc: The Cambridge Genizah collection is one of the largest groups of medieval Jewish manuscript fragments in the world. Famously, Cambridge is the repository for most of the materials of the Cairo Genizah, which were brought there with the Jewish community’s permission in the early 20th century. Roughly 193,000 items from the Genizah are housed in the library today.
+        tags:
+          - Archaeology
+          - Biblical studies
+          - Catalog
+      - id: restoring-lost-songs-boethius-consolation-of-philosophy
+        title: "Restoring Lost Songs: Boethius’ Consolation of Philosophy"
+        url: https://boethius.mus.cam.ac.uk/
+        desc: Restoring Lost Songs is a Cambridge University project to reconstruct the music accompanying Boethius’ Consolation of Philosophy . Though it is understood that early medieval composers set music to Boethius’ lyrics, it remains unclear what the melody of those performance sounded like due to the notation systems used.
+        tags:
+          - Church Fathers
+          - Classics, Humanism
+          - Audio Recording
+      - id: wren-digital-library
+        title: Wren Digital Library
+        url: https://www.trin.cam.ac.uk/library/wren-digital-library/
+        desc: The Wren Digital Library is the digital archive of the Wren Library at Trinity College, Cambridge. The Wren is home to over 1,000 medieval manuscripts from the 10th century onwards, of which the digital archive has published over 800 in addition to many early printed books and modern manuscripts.
+        tags:
+          - Art
+          - Codicology
+          - Bibliography
   - id: dartmouth
     name: Dartmouth College
     zh: 达特茅斯学院
@@ -296,7 +439,7 @@ institutions:
     region: North America
     lat: 43.7036
     lon: -72.2899
-    sites: 
+    sites:
       - id: dartmouthancientbookslab
         title: Dartmouth Ancient Books Lab
         url: https://sites.dartmouth.edu/ancientbooks/
@@ -304,6 +447,30 @@ institutions:
           - Paleography
           - Papyrology
           - Codicology
+      - id: dartmouth-dante-project
+        title: Dartmouth Dante Project
+        url: http://dante.dartmouth.edu/
+        desc: The Dartmouth Dante Project ( DDP ) is a searchable full-text online database that, in addition to incorporating the Petrocchi edition of Dante’s Commedia , collates commentaries on Dante’s poem from the earliest exegeses (in the 1320s), to those included in the most recent scholarly editions of Dante’s poem (up to Fosca, 2003-2015).
+        tags:
+          - Apocalypticism
+          - Philosophy, Theology
+          - Relational Database
+      - id: re-imagining-history-a-digital-handlist-of-brut-manuscripts
+        title: "Re-Imagining History: A Digital Handlist of Brut Manuscripts"
+        url: https://www.library.dartmouth.edu/digital/digital-collections/brut-chronicle/handlist
+        desc: "Description from creators: This project is a browseable directory of known copies of the Middle English Prose Brut chronicle, drawn from previous scholarly projects to describe and define the manuscript corpus. It contains links to projects, descriptions, and digital facsimiles of the manuscripts available on the web."
+        tags:
+          - Codicology
+          - History
+          - Catalog
+      - id: st-pauls-outside-the-walls-a-virtual-basilica
+        title: "St. Paul’s Outside the Walls: A Virtual Basilica"
+        url: https://rcweb.dartmouth.edu/CamerlenghiN/VirtualBasilica/index.php
+        desc: "This website gives access to data related to one of Rome’s most important churches: The Basilica of St. Paul’s Outside the Walls, purported to the resting place of one of Christianity’s most influential figures—the apostle Paul."
+        tags:
+          - Architecture
+          - Art
+          - Images
   - id: upenn
     name: University of Pennsylvania
     zh: 宾夕法尼亚大学
@@ -318,6 +485,38 @@ institutions:
         url: https://www.library.upenn.edu/sims
         tags:
           - Manuscripts
+      - id: amalariuss-bells-an-old-english-and-medieval-latin-edition
+        title: "Amalarius’s Bells: An Old English and Medieval Latin Edition"
+        url: https://sims2.digitalmappa.org/2
+        desc: This digital scholarly project is designed as a learning resource for students of all levels of Old English, medieval Latin, paleography, and medieval translation, and also as a detailed resource for scholars.
+        tags:
+          - Carolingians
+          - Early Medieval England
+          - Digital Edition
+      - id: four-anglo-carolingian-minitexts
+        title: Four Anglo-Carolingian Minitexts
+        url: https://sims2.digitalmappa.org/1
+        desc: This peer-reviewed project publishes a set of editions for four recently identified short Carolingian Latin texts in a late tenth-century English manuscript; three of these texts were not previously known to be in England before the Norman Conquest.
+        tags:
+          - Carolingians
+          - Early Medieval England
+          - Digital Edition
+      - id: schoenberg-database-of-manuscripts
+        title: Schoenberg Database of Manuscripts
+        url: https://sdbm.library.upenn.edu/
+        desc: The SDBM continuously aggregates and updates observations of pre-modern manuscripts drawn from over 13,000 auction and sales catalogs, inventories, catalogs from institutional and private collections, and other sources that document sales and locations of these books from around the world.
+        tags:
+          - Manuscript Studies
+          - Material Culture
+          - Catalog
+      - id: virtual-mappa
+        title: Virtual Mappa
+        url: https://sims2.digitalmappa.org/36
+        desc: An ongoing set of linked and annotated digital editions of medieval world maps, published as open-access scholarship, and undertaken in collaboration with the British Library, and hosted by the Schoenberg Institute for Manuscript Studies.
+        tags:
+          - Art
+          - Cosmology
+          - Digital Edition
   - id: stanford
     name: Stanford University
     zh: 斯坦福大学
@@ -332,14 +531,53 @@ institutions:
         url: https://purl.stanford.edu/
         tags:
           - Manuscripts
+      - id: corpus-synodalium
+        title: Corpus Synodalium
+        url: https://corpus-synodalium.com/
+        desc: Throughout the later Middle Ages, bishops across Latin Christendom promulgated provincial canons and diocesan statutes to guide the clergy and instruct the faithful.
+        tags:
+          - Clergy
+          - Law
+          - Bibliography
+      - id: global-medieval-sourcebook
+        title: Global Medieval Sourcebook
+        url: http://www.sourcebook.stanford.edu/
+        desc: “The Global Medieval Sourcebook (GMS) is an open access teaching and research tool. It offers a flexible online display for the parallel viewing of medieval texts in their original language and in new English translations, complemented by new introductory materials. The GMS spans one thousand years (600-1600) of literary production around the world.
+        tags:
+          - Cosmology
+          - Courtly Love
+          - "Text: Medieval"
+      - id: machaut-resources
+        title: Machaut Resources
+        url: http://web.stanford.edu/group/dmstech/cgi-bin/drupal/node/73
+        desc: "Provides links to images of over 50 manuscripts containing the work of the poet and composer Guillaume Machaut (d. 1377). This site is the result of the Stanford University project Machaut in the Book: Representations of Authorship in Late Medieval Manuscripts, which aims to collect a digitized corpus from manuscript collections across Europe with a special focus on multi-autho"
+        tags:
+          - Courtly Love
+          - Music
+          - Catalog
+      - id: orbis-the-stanford-geospatial-network-model-of-the-roman-world
+        title: ORBIS – The Stanford Geospatial Network Model of the Roman World
+        url: http://orbis.stanford.edu
+        desc: "ORBIS: The Stanford Geospatial Network Model of the Roman World reconstructs the time cost and financial expense associated with a wide range of different types of travel in antiquity. The model is based on a simplified version of the giant network of cities, roads, rivers and sea lanes that framed movement across the Roman Empire."
+        tags:
+          - Geography
+          - Map
+      - id: parker-library-on-the-web
+        title: Parker Library on the Web
+        url: https://parker.stanford.edu/parker
+        desc: The Parker Library on the Web project is a joint endeavor by the Parker Library at Corpus Christi College, Cambridge and Stanford University to publish images of the roughly 600 medieval manuscripts housed in the library. To date, they have digitized and made freely available over 500 of those manuscripts.
+        tags:
+          - Art
+          - Codicology
+          - Bibliography
   - id: escorial
     name: Real Biblioteca del Monasterio de San Lorenzo de El Escorial
     city: San Lorenzo de El Escorial
     country: Spain
     region: Europe
     lat: 40.5887
-    lon: -4.1490
-    sites: 
+    lon: -4.149
+    sites:
       - id: digiescorial
         title: Real Biblioteca del Monasterio de San Lorenzo de El Escorial
         url: https://rbme.patrimonionacional.es/s/rbme/page/inicio1
@@ -359,4 +597,2921 @@ institutions:
         url: https://oldbooksnewscience.com/
         tags:
           - Manuscripts
-    
+      - id: italian-paleography
+        title: Italian Paleography
+        url: https://italian-paleography.library.utoronto.ca/
+        desc: "From the website: The Italian Paleography website presents 102 Italian documents and manuscripts written between 1300 and 1700, with tools for deciphering them and learning about their social, cultural, and institutional settings. The site includes: digitized images of 102 manuscripts and documents; T-Pen, a digital tool to actively transcribe manuscripts and documents;"
+        tags:
+          - General reference
+          - Manuscript Studies
+          - Bibliography
+      - id: iter-gateway-to-the-middle-ages-and-renaissance
+        title: "Iter: Gateway to the Middle Ages and Renaissance"
+        url: http://www.itergateway.org/
+        desc: An online bibliography and collection of resources for the study of the Middle Ages and Renaissance (400-1700) sponsored by a non-for-profit partnership. Most content available by subscription.
+        tags:
+          - Art
+          - Church Fathers
+          - Bibliography
+  - id: amersfoort
+    name: A.G. van Hamel Foundation for Celtic Studies
+    city: Amersfoort
+    country: Netherlands
+    region: Europe
+    lat: 52.1638
+    lon: 5.4089
+    sites:
+      - id: celtic-studies-bibliography-kept-by-van-hamel
+        title: Celtic Studies bibliography kept by Van Hamel
+        url: http://vanhamel.nl/codecs/Home
+        desc: "Welcome to the beta version of CODECS: Online Database and e-Resources for Celtic Studies. While its name and design are indeed new, this website continues the collection of digital resources, including the selgā catalogue and Tionscadal na Nod, which was formerly accommodated on the main website of the A. G."
+        tags:
+          - Celtic
+          - Bibliography
+  - id: abery
+    name: Aberystwyth University
+    city: Aberystwyth
+    country: United Kingdom
+    region: Europe
+    lat: 52.4338
+    lon: -4.0195
+    sites:
+      - id: the-development-of-the-welsh-language-datblygiad-yr-iaith-gymraeg-fifteenth-century-prose
+        title: "‘The Development of the Welsh Language (Datblygiad yr Iaith Gymraeg)’: Fifteenth-century prose"
+        url: http://cadair.aber.ac.uk/dspace/handle/2160/26750
+        desc: Bwriad y prosiect yw digido rhyddiaith Gymraeg o’r llawysgrifau rhwng cyfnod y prosiect Rhyddiaith Gymraeg 1300–1425 a chyfnod y prosiect Corpws Hanesyddol yr Iaith Gymraeg 1500-1850 The project aims to digitise Middle Welsh prose manuscripts in the period between the project Welsh Prose 1300–1425 and the period of the project A Historical Corpus of the Welsh Language 1500-1850
+        tags:
+          - Celtic
+          - History
+          - Catalog
+      - id: the-development-of-the-welsh-language-datblygiad-yr-iaith-gymraeg-thirteenth-century-prose
+        title: "‘The Development of the Welsh Language (Datblygiad yr Iaith Gymraeg)’: Thirteenth-century prose"
+        url: http://cadair.aber.ac.uk/dspace/handle/2160/11163
+        desc: This project aims to gather, digest and interpret materials relating to the historical grammar of Welsh, and to promote and co-ordinate digitisation of texts.
+        tags:
+          - Celtic
+          - "Text: Medieval"
+      - id: anglo-norman-dictionary
+        title: Anglo-Norman Dictionary
+        url: https://anglo-norman.net
+        tags:
+          - Dictionaries
+          - French
+          - Bibliography
+      - id: dictionary-of-the-welsh-language
+        title: Dictionary of the Welsh Language
+        url: http://welsh-dictionary.ac.uk/gpc/gpc.html
+        desc: GPC is the only standard historical dictionary of the Welsh language. It is broadly comparable in method and scope to the Oxford English Dictionary .
+        tags:
+          - Celtic
+          - Dictionary/Glossary
+      - id: geiriadur-prifysgol-cymru-a-dictionary-of-the-welsh-language
+        title: "Geiriadur Prifysgol Cymru: A Dictionary of the Welsh Language"
+        url: http://www.welsh-dictionary.ac.uk/
+        desc: "Geiriadur Prifysgol Cymru: A Dictionary of the Welsh Language (GPC) is the online version of A Dictionary of the Welsh Language , the historical dictionary of Welsh similar in scope to the Oxford English Dictionary . Funded by the Welsh government, the decades-long print project was completed in 2001 and the digital version was begun in 2011 and is an ongoing project."
+        tags:
+          - Dictionaries
+          - Early Medieval England
+          - Blog
+      - id: medieval-welsh-law
+        title: Medieval Welsh Law
+        url: http://www.cyfraith-hywel.org.uk
+        desc: The project has two aims. Firstly, to present a guide to Cyfraith Hywel, medieval Welsh law, by explaining what Welsh law was, how the law worked, and suggesting further reading by listing subject-specific academic publications for several fields within this broad topic. The second aim is to look at the law manuscripts, the starting point for working on Cyfraith Hywel.
+        tags:
+          - Celtic
+          - Law
+          - Bibliography
+  - id: academiegregorien
+    name: Académie de chant grégorien
+    city: Brussels
+    country: Belgium
+    region: Europe
+    lat: 50.8467
+    lon: 4.3525
+    sites:
+      - id: academie-de-chant-gregorien
+        title: Académie de Chant grégorien
+        url: http://gregorien.info/
+        desc: A searchable database of Gregorian chant.
+        tags:
+          - Monasticism
+          - Music
+          - Searchable Database
+  - id: goettingen
+    name: Academy of Sciences and Humanities Göttingen
+    city: Göttingen
+    country: Germany
+    region: Europe
+    lat: 51.5413
+    lon: 9.9937
+    sites:
+      - id: digitales-personenregister-germania-sacra-online
+        title: Digitales Personenregister – Germania Sacra Online
+        url: http://personendatenbank.germania-sacra.de
+        desc: With more than 80,000 entries, the Digital Index of Persons offers information on a broad spectrum of ecclesiastical and worldly personnel who were of importance for the history of dioceses, monasteries, convents and collegiate churches in medieval and the Early Modern times.
+        tags:
+          - Carolingians
+          - Clergy
+          - Catalog
+      - id: kloster-und-stifte-des-alten-reiches-und-angrenzender-regionen-germania-sacra
+        title: Klöster und Stifte des Alten Reiches und angrenzender Regionen, Germania Sacra
+        url: https://klosterdatenbank.adw-goe.de/
+        desc: Germania Sacra offers an online Database of Monasteries, Collegiate churches, and Convents of the Holy Roman Empire. The scholarly database provides a research tool that contains basic data on religious houses in the territory of the Holy Roman Empire, from Late Antiquity up until secularization at the beginning of the nineteenth century.
+        tags:
+          - Clergy
+          - Early Germanic Peoples
+          - Catalog
+      - id: wissensaggregator-mittelalter-und-fruhe-neuzeit-wiag
+        title: Wissensaggregator Mittelalter und Frühe Neuzeit (WIAG)
+        url: https://wiag-vocab.adw-goe.de/
+        desc: The Knowledge Aggregator for the Middle Ages and Early Modern Period is a German-language website that brings together groups of datasets about the Middle Ages. Currently, the aggregator makes freely available four datasets based on inscriptions, seals, and other prosopographic sources.
+        tags:
+          - Clergy
+          - Government
+          - Catalog
+  - id: mainz
+    name: Academy of Sciences and Literature Mainz
+    city: Mainz
+    country: Germany
+    region: Europe
+    lat: 49.9995
+    lon: 8.2736
+    sites:
+      - id: regesta-imperii
+        title: Regesta Imperii
+        url: http://www.regesta-imperii.de/startseite.html
+        desc: The REGESTA IMPERII (RI) records all documented and historiographically documented activities of Roman-German kings and emperors from the Carolingians to Maximilian I (about 751-1519) and the popes of the early and early Middle Ages in the form of German-speaking regesta.
+        tags:
+          - Early Germanic Peoples
+          - Economy
+          - Catalog
+  - id: acls
+    name: American Council of Learned Societies
+    city: New York
+    country: United States
+    region: North America
+    lat: 40.7127
+    lon: -74.006
+    sites:
+      - id: acls-humanities-e-book
+        title: ACLS Humanities E-Book
+        url: http://www.humanitiesebook.org/
+        desc: An online collection of nearly 4,700 secondary and primary works sponsored by the American Council of Learned Societies , available with an institutional subscription. Individuals without a subscription may still view table of contents free of charge, and hundreds of books are added each year.
+        tags:
+          - Byzantium
+          - Carolingians
+          - Catalog
+  - id: asu
+    name: Arizona State University
+    city: Tempe
+    country: United States
+    region: North America
+    lat: 33.4213
+    lon: -111.9332
+    sites:
+      - id: teaching-medieval-slavery-and-captivity
+        title: Teaching Medieval Slavery and Captivity
+        url: https://medievalslavery.org/
+        desc: "“This website provides pedagogical resources for teachers who want to address the global history of slavery and captivity during the medieval period, broadly defined.” The includes: “historical sources (texts, images, and audio files) that can be assigned as readings or used for in-class activities” and “a selected bibliography of scholarly works to help teachers present slaver"
+        tags:
+          - Byzantium
+          - Crusades
+          - Audio Recording
+  - id: oeaw
+    name: Austrian Academy of Sciences
+    city: Vienna
+    country: Austria
+    region: Europe
+    lat: 48.2084
+    lon: 16.3725
+    sites:
+      - id: cantus-network-libri-ordinarii-of-the-salzburg-metropolitan-province
+        title: "CANTUS Network: libri ordinarii of the Salzburg metropolitan province"
+        url: http://www.cantusnetwork.at
+        desc: The research project CANTUS NETWORK, based at the Austrian Academy of Sciences, aims to investigate the records of Christian medieval worship that have survived in manuscript form and describe the practice of liturgical and musical acts of worship.
+        tags:
+          - Liturgy
+          - Manuscript Studies
+          - Catalog
+      - id: hebrew-fragments-in-austria
+        title: Hebrew Fragments in Austria
+        url: https://hebraica.at/Startseite/
+        desc: A joint venture between the Austrian National Library, the Austrian Academy of Sciences, and the Institute for Jewish History in Austria, the Hebrew Fragments in Austria project provides images of Hebrew language fragments in Austrian manuscripts. The website functions in both English and German.
+        tags:
+          - Biblical studies
+          - Codicology
+          - Bibliography
+      - id: mittelalterliche-handschriften-in-osterreich-medieval-manuscripts-in-austria
+        title: Mittelalterliche Handschriften in Österreich / Medieval Manuscripts in Austria
+        url: http://manuscripta.at/
+        desc: "Der Relaunch von manuscripta.at 2014 bietet neue Daten und Funktionalitäten, darunter: manuscripta.at soll nach und nach zum zentralen Nachweis- und Rechercheinstrument für mittelalterliche Handschriften in Österreich ausgebaut werden."
+        tags:
+          - Codicology
+          - Diplomatics
+          - Catalog
+  - id: badw
+    name: Bavarian Academy of Sciences and Humanities
+    city: Munich
+    country: Germany
+    region: Europe
+    lat: 48.141
+    lon: 11.58
+    sites:
+      - id: lexicon-musicum-latinum
+        title: Lexicon Musicum Latinum
+        url: http://www.lml.badw.de/en/the-dictionary.html
+        desc: A searchable online dictionary of medieval musical terms in Latin based upon the Lexicon Musicum Latinum series published under the auspices of the Bayerische Akademie der Wissenschaft
+        tags:
+          - Music
+          - Dictionary/Glossary
+      - id: repertorium-geschichtsquellen-des-deutschen-mittelalters
+        title: Repertorium Geschichtsquellen des deutschen Mittelalters
+        url: https://www.geschichtsquellen.de/start
+        desc: The Repertorium is a free German-language reference work for the history of the German Middle Ages from about 750-1500. It provides a large catalog of authors and works who discuss the history of the region that is today German. Entries frequently provide links to digitized manuscripts and texts on external websites when available.
+        tags:
+          - Carolingians
+          - Clergy
+          - Bibliography
+  - id: bsb
+    name: Bavarian State Library
+    city: Munich
+    country: Germany
+    region: Europe
+    lat: 48.1474
+    lon: 11.5806
+    sites:
+      - id: munich-digitization-center-digital-library
+        title: Munich Digitization Center, Digital Library
+        url: https://www.digitale-sammlungen.de/index.html?c=startseite&l=en
+        desc: The Munich DigitiZation Center (MDZ) is the digital imagining website of the Bavarian State Library and associated institutions. The website includes content in German, English, and Italian. The MDZ is responsible for digitizing and publishing images of the State Library’s rich medieval manuscript and early print book holdings, which total well over 15,000 items.
+        tags:
+          - Codicology
+          - Diplomatics
+          - Blog
+  - id: bbaw
+    name: Berlin-Brandenburg Academy of Sciences and Humanities
+    city: Berlin
+    country: Germany
+    region: Europe
+    lat: 52.514
+    lon: 13.3943
+    sites:
+      - id: glossarium-graeco-arabicum
+        title: Glossarium Græco-Arabicum
+        url: http://telota.bbaw.de/glossga/
+        desc: The database Glossarium Græco-Arabicum makes available the files of a lexical project, intended to open up the lexicon of the mediæval Arabic translations from the Greek. It contains images of the filecards (ca.
+        tags:
+          - Arabic
+          - Classics, Humanism
+          - Dictionary/Glossary
+  - id: biblehub
+    name: Bible Hub
+    city: Baden
+    country: United States
+    region: North America
+    lat: 40.6351
+    lon: -80.2289
+    sites:
+      - id: biblehub
+        title: Biblehub
+        url: http://Biblehub.com
+        desc: Bible Hub Online Parallel Bible, search and study tools including parallel texts, cross references, Treasury of Scripture, and commentaries. This site provides quick access to topical studies, interlinears, sermons, Strong’s and many more resources. * National History Day Selected Resource *
+        tags:
+          - Biblical studies
+          - Religion - Institutional Church
+          - "Text: Medieval"
+  - id: bnf
+    name: Bibliothèque nationale de France
+    city: Paris
+    country: France
+    region: Europe
+    lat: 48.8338
+    lon: 2.3755
+    sites:
+      - id: bnf-archive-et-manuscrits-accueil
+        title: BnF Archive et Manuscrits
+        url: http://archivesetmanuscrits.bnf.fr/
+        desc: Searchable database of the manuscripts held at the Bibliothèque Nationale de France in the Departement des Manuscrits and the Bibliothèque de l’Arsenal , some with links to digitized versions of the manuscripts. Database includes full descriptions of manuscripts and bibliographical information, as well as incipit and explicit.
+        tags:
+          - Carolingians
+          - Chivalry
+          - Images
+      - id: gallica-bnf
+        title: Gallica (BnF)
+        url: http://gallica.bnf.fr/
+        desc: Gallica is the digital library of the Bibliothèque nationale de France, and makes available nearly thousands of manuscripts, printed books, and images that may be searched or browsed online, some of which are available for download as .pdf or .jpg.
+        tags:
+          - Art
+          - Carolingians
+          - Catalog
+      - id: mandragore
+        title: Mandragore
+        url: http://mandragore.bnf.fr/html/accueil.html
+        desc: Les collections de la Bibliothèque nationale de France abritent plusieurs dizaines de milliers de manuscrits dont le décor constitue l’un des plus riches musées de peinture au monde. Par leur grande variété et leur intérêt iconographique, ces images composent aussi une véritable encyclopédie visuelle de leur temps.
+        tags:
+          - Manuscript Studies
+          - Catalog
+  - id: biblissima
+    name: Biblissima
+    city: Paris
+    country: France
+    region: Europe
+    lat: 48.85
+    lon: 2.36
+    sites:
+      - id: biblissima
+        title: Biblissima
+        url: https://biblissima.fr/
+        desc: Bibliothèque virtuelle des bibliothèques, ce portail vous invite à découvrir l’histoire d’une partie des textes et livres qui ont été écrits, traduits, enluminés, collectionnés ou inventoriés depuis l’Antiquité jusqu’au XVIIIe siècle.
+        tags:
+          - Manuscript Studies
+          - Catalog
+  - id: bcu
+    name: Birmingham City University
+    city: Birmingham
+    country: United Kingdom
+    region: Europe
+    lat: 52.4823
+    lon: -1.8888
+    sites:
+      - id: early-music-theory
+        title: Early Music Theory
+        url: http://www.earlymusictheory.org
+        desc: Early Music Theory is a web platform for the publishing of editions of medieval and early modern musical theory. Currently, the site hosts digital editions of some of the works of late medieval theorist Johannes Tinctoris, in addition to a bibliography and biography of the writer. The editions of Tinctoris’ texts are presented in a viewer that includes musical notation.
+        tags:
+          - Bibliography
+  - id: bloomsbury
+    name: Bloomsbury Publishing
+    city: London
+    country: United Kingdom
+    region: Europe
+    lat: 51.5186
+    lon: -0.13
+    sites:
+      - id: bloomsbury-medieval-studies
+        title: Bloomsbury Medieval Studies
+        url: https://www.bloomsburymedievalstudies.com/home
+        desc: Bloomsbury Medieval Studies is a subscription-based platform that provides a number of sources for the study of the Middle Ages across the globe and within all subperiods.
+        tags:
+          - Audio Recording
+  - id: bc
+    name: Boston College
+    city: Chestnut Hill
+    country: United States
+    region: North America
+    lat: 42.3354
+    lon: -71.1683
+    sites:
+      - id: medieval-philosophy-digital-resources
+        title: Medieval Philosophy Digital Resources
+        url: http://capricorn.bc.edu/siepm/
+        desc: A site that provides a yearly bibliography of scholarship on medieval philosophy, a virtual library, and other useful resources on the subject around the web.
+        tags:
+          - Philosophy, Theology
+          - Bibliography
+  - id: brandeis
+    name: Brandeis University
+    city: Waltham
+    country: United States
+    region: North America
+    lat: 42.3665
+    lon: -71.258
+    sites:
+      - id: measuring-polyphony
+        title: Measuring Polyphony
+        url: http://www.measuringpolyphony.org
+        desc: Measuring Polyphony is an ongoing project by researchers at Brandeis University and McGill University to digitally transcribe and notate polyphonic musical texts from manuscripts of the 13th and 14th centuries. As of 2020, the project presents around fifty musical pieces and has plans for growth. Currently, most of the transcribed musical texts are in Latin or French.
+        tags:
+          - Clergy
+          - Liturgy
+          - Audio Recording
+  - id: bl
+    name: British Library
+    city: London
+    country: United Kingdom
+    region: Europe
+    lat: 51.5299
+    lon: -0.1277
+    sites:
+      - id: british-library-manuscripts
+        title: British Library manuscripts
+        url: http://www.bl.uk/manuscripts/Default.aspx
+        desc: A database of manuscripts digitized by the British Library; see the website for the full range of its archival collection.
+        tags:
+          - Art
+          - Early English Studies
+          - Catalog
+  - id: bm
+    name: British Museum
+    city: London
+    country: United Kingdom
+    region: Europe
+    lat: 51.5193
+    lon: -0.1267
+    sites:
+      - id: british-museum
+        title: British Museum Collections Online
+        url: http://britishmuseum.org/research/collection_online/search.aspx
+        desc: Searchable database of tens of thousands of images and records of objects in the British Museum collection, spanning thousands of years and from all across the world. * National History Day Selected Resource *
+        tags:
+          - Agriculture
+          - Archaeology
+          - Images
+  - id: brown
+    name: Brown University
+    city: Providence
+    country: United States
+    region: North America
+    lat: 41.8186
+    lon: -71.4088
+    sites:
+      - id: decameron-web
+        title: Decameron Web
+        url: http://www.brown.edu/Departments/Italian_Studies/dweb/
+        desc: Decameron Web offers an integrated digital platform for the study of Boccaccio’s major work, The Decameron . Users are able to navigate material pertaining to the historical, literary, and cultural contexts of the Decameron ’s production and reception and to access a full text of the work in its original Italian and English translation.
+        tags:
+          - Anticlericalism
+          - Clergy
+          - Map
+  - id: calvin
+    name: Calvin University
+    city: Grand Rapids
+    country: United States
+    region: North America
+    lat: 42.9318
+    lon: -85.5804
+    sites:
+      - id: christian-classics-ethereal-library-ccel
+        title: Christian Classics Ethereal Library (CCEL)
+        url: http://www.ccel.org/
+        desc: A searchable digital library of Christian texts in English translation, drawn from out- of-copyright editions. Texts are readable online, or downloadable as an ePUB, .pdf, or .txt. Each text also includes a brief summary and information about the author and edition. Searchable by title, author, scriptural passages, etc.., but not by date or period.
+        tags:
+          - Apocalypticism
+          - Christology
+          - Downloadable data
+  - id: cardiff
+    name: Cardiff University
+    city: Cardiff
+    country: United Kingdom
+    region: Europe
+    lat: 51.5067
+    lon: -3.1895
+    sites:
+      - id: the-development-of-the-welsh-language-datblygiad-yr-iaith-gymraeg-prose-of-c-1300-c-1425
+        title: "‘The Development of the Welsh Language (Datblygiad yr Iaith Gymraeg)’: Prose of c.1300-c.1425"
+        url: http://www.rhyddiaithganoloesol.caerdydd.ac.uk
+        desc: Welsh Prose 1300–1425 is a site which presents a searchable corpus of Medieval Welsh prose. Some 2.8 million words are covered in 54 manuscripts . The manuscripts contain over 100 texts – some repeated in different manuscripts – here categorised into different genres.
+        tags:
+          - Celtic
+          - Catalog
+  - id: fanjeaux
+    name: Centre d'études historiques de Fanjeaux
+    city: Fanjeaux
+    country: France
+    region: Europe
+    lat: 43.185
+    lon: 2.0344
+    sites:
+      - id: cahiers-de-fanjeaux
+        title: Cahiers de Fanjeaux
+        url: http://cahiersdefanjeaux.com/index.php?option=com_content&view=article&id=2&Itemid=8&lang=en
+        desc: Provides summaries of the annual conference proceedings of Le Centre d’Etudes Historiques de Fanjeaux, dedicated to exploring the medieval religious culture of Languedoc. The site lists the conference proceedings (volumes 1/1966 – 49/2014) including table of contents, as well as abstracts in French for the articles in volumes 29-49. The Cahiers may also be browsed by author.
+        tags:
+          - Apocalypticism
+          - Archaeology
+          - Bibliography
+  - id: charles
+    name: Charles University
+    city: Prague
+    country: Czechia
+    region: Europe
+    lat: 50.0889
+    lon: 14.4163
+    sites:
+      - id: bosworth-toller-anglo-saxon-dictionary
+        title: Bosworth-Toller Anglo-Saxon Dictionary
+        url: http://bosworth.ff.cuni.cz/
+        desc: This is an online edition of An Anglo-Saxon Dictionary , or a dictionary of “ Old English “. The dictionary records the state of the English language as it was used between ca. 700-1100 AD by the Anglo-Saxon inhabitans of the British Isles.
+        tags:
+          - Early English Studies
+          - Dictionary/Glossary
+  - id: colby
+    name: Colby College
+    city: Waterville
+    country: United States
+    region: North America
+    lat: 44.5597
+    lon: -69.6581
+    sites:
+      - id: the-medieval-canon-law-virtual-library
+        title: Medieval Canon Law Virtual Library
+        url: http://web.colby.edu/canonlaw/
+        desc: A collection of digitized canon law texts from the Carolingian period through the fourteenth century, most of which are available for download in .pdf format, and many of which are text-searchable.
+        tags:
+          - Carolingians
+          - Church Fathers
+          - Downloadable data
+  - id: columbia
+    name: Columbia University
+    city: New York
+    country: United States
+    region: North America
+    lat: 40.8078
+    lon: -73.9625
+    sites:
+      - id: digital-dante
+        title: Digital Dante
+        url: http://digitaldante.columbia.edu/
+        desc: A collection of online texts and resources pertaining to the Divine Comedy of Dante Alighieri, hosted by Columbia University’s Department of Italian and its Center for Digital Research and Scholarship.
+        tags:
+          - Art
+          - Classics, Humanism
+          - Bibliography
+      - id: epistolae-medieval-womens-letters
+        title: "Epistolae: Medieval Women’s Letters"
+        url: https://epistolae.ctl.columbia.edu/
+        desc: Epistolae is a collection of medieval Latin letters to and from women. The letters collected here date from the 4 th to the 13 th centuries, and they are presented in their original Latin as well as in English translation. The letters are organized by the name and biography of the women writers or recipients.
+        tags:
+          - Byzantium
+          - Carolingians
+          - Catalog
+      - id: footprints-jewish-books-through-time-and-place
+        title: "Footprints: Jewish Books through Time and Place"
+        url: https://footprints.ccnmtl.columbia.edu/
+        desc: The Footprints projects is a growing database of records that aim to track the circulation of printed “Jewish books” across time and space. Though the great majority of records come from the early modern period and beyond, there are currently over 200 entries from the invention of the printing press to the end of the 16th century.
+        tags:
+          - History
+          - Immigration
+          - Bibliography
+      - id: mapping-gothic-france
+        title: Mapping Gothic France
+        url: http://mappinggothic.org/
+        desc: "With a database of images, texts, charts and historical maps, Mapping Gothic France invites you to explore the parallel stories of Gothic architecture and the formation of France in the 12th and 13th centuries, considered in three dimensions: space, time, and narrative. * National History Day Selected Resource *"
+        tags:
+          - Art
+          - Material Culture
+          - Images
+      - id: orbis-latinus-online
+        title: Orbis Latinus Online
+        url: http://www.columbia.edu/acis/ets/Graesse/contents.html
+        desc: A digitization of Johann Georg Theodor Grässe’s Orbis Latinus; Lexikon lateinischer geographischer Namen des Mittelalters und der Neuzeit (1909), providing cross-referenced modern equivalents of Latin place names. The site may be browsed by Latin place name (alphabetized). Also included are the 1909 edition’s Forward and Abbreviations list (in German;
+        tags:
+          - Agriculture
+          - Archaeology
+          - Dictionary/Glossary
+      - id: treasures-of-heaven
+        title: Treasures of Heaven
+        url: http://www.learn.columbia.edu/treasuresofheaven/
+        desc: Based on the Treasures of Heaven exhibit (2011) at the Cleveland Museum of Art, this website offers a multimedia exploration of medieval art, architecture, and the cult of saints including high resolution images, explanatory essays, video, and links to related primary and secondary sources. Additional support by the British Museum and the Walters Art Museum.
+        tags:
+          - Archaeology
+          - Art
+          - Images
+  - id: concordia
+    name: Concordia University
+    city: Montreal
+    country: Canada
+    region: North America
+    lat: 45.4583
+    lon: -73.6394
+    sites:
+      - id: consistory-testimony-in-the-late-medieval-london-consistory-court
+        title: "Consistory: Testimony in the Late Medieval London Consistory Court"
+        url: http://www.consistory.ca/index.php
+        desc: The Consistory Project aims to create a database and digital editions of all surviving records from the pre-1500 documents of the London Consistory Court. The court handled clerical cases on a wide variety of topics like debt, marriage, sin, and other issues. Cases were adjudicated by a clerical magistrate and the records were written in Latin.
+        tags:
+          - Bibliography
+  - id: documenta
+    name: Cooperatorum Veritatis Societas
+    city: Rome
+    country: Italy
+    region: Europe
+    lat: 41.9028
+    lon: 12.4964
+    sites:
+      - id: patrologia-graeca
+        title: Patrologia Graeca
+        url: http://www.documentacatholicaomnia.eu/25_20_25-_Rerum_Conspectus_Pro_Auctoribus_Ordinatus.html
+        desc: A digitized version of Migne’s Patrologia Graeca, a collection of texts in Greek by church fathers, theologians, councils, and many others from late antiquity through the high Middle Ages, as well as other Greek medieval texts, in the original Greek with some translations into English, German, and French.
+        tags:
+          - Byzantium
+          - Church Fathers
+          - Catalog
+      - id: patrologia-latina
+        title: Patrologia Latina
+        url: http://www.documentacatholicaomnia.eu/1815-1875,_Migne,_Patrologia_Latina_01._Rerum_Conspectus_Pro_Tomis_Ordinatus,_MLT.html
+        desc: A digitized version of volumes 1-217 of Migne’s Patrologia Latina, a collection of texts in Latin by church fathers, theologians, popes, councils, and many others from late antiquity through the high Middle Ages, indexed by volume. The texts, which are divided by author within each volume, may be read online or downloaded in .pdf format.
+        tags:
+          - Church Fathers
+          - Clergy
+          - Catalog
+  - id: cornell
+    name: Cornell University
+    city: Ithaca
+    country: United States
+    region: North America
+    lat: 42.4529
+    lon: -76.4801
+    sites:
+      - id: art-architecture-of-the-middle-ages-exploring-a-connected-world
+        title: "Art & Architecture of the Middle Ages: Exploring a Connected World"
+        url: https://artofthemiddleages.com/s/main/page/welcome
+        desc: "Art and Architecture of the Middle Ages: Exploring a Connected World (Cornell University Press, 2022) is the first textbook to dismantle the religious, political, and geographical walls that have separated medieval art and architecture into three distinct categories. It treats not only western Europe, the focus of most surveys;"
+        tags:
+          - Archaeology
+          - Architecture
+          - Audio Recording
+  - id: james
+    name: Creation of Gothic (John James)
+    city: Melbourne
+    country: Australia
+    region: Southeast Asia & Oceania
+    lat: -37.8136
+    lon: 144.9631
+    sites:
+      - id: creation-of-the-gothic
+        title: Creation of Gothic
+        url: https://www.creationofgothic.org/index.php
+        desc: Creation of Gothic is a project that presents all 1600 churches from the Limestone Basin region of France and seeks to explore the beginnings of the Gothic style in the region prior to 1250. Each church is listed individually with most containing images of the church as a whole and sometimes images of the details of the architectural features. The website is free to use.
+        tags:
+          - Architecture
+          - Art
+          - Catalog
+  - id: keysville
+    name: De Re Militari – Society for Medieval Military History
+    city: Keysville
+    country: United States
+    region: North America
+    lat: 37.0401
+    lon: -78.4836
+    sites:
+      - id: de-re-militari
+        title: De Re Militari
+        url: http://deremilitari.org/
+        desc: Provides a variety of primary and secondary resources on medieval military history, created and maintained by the Society for Medieval Military History, publisher of the Journal of Medieval Military History (JMMH) .
+        tags:
+          - Archaeology
+          - Asiatic Nomads
+          - Downloadable data
+  - id: dominican
+    name: Dominican House of Studies
+    city: Washington
+    country: United States
+    region: North America
+    lat: 38.9314
+    lon: -76.9984
+    sites:
+      - id: works-of-st-thomas-aquinas
+        title: Works of St. Thomas Aquinas
+        url: http://dhspriory.org/thomas/
+        desc: The works of St. Thomas Aquinas, in English
+        tags:
+          - Philosophy, Theology
+          - Catalog
+  - id: dias
+    name: Dublin Institute for Advanced Studies
+    city: Dublin
+    country: Ireland
+    region: Europe
+    lat: 53.3313
+    lon: -6.2459
+    sites:
+      - id: bardic-poetry-database
+        title: Bardic poetry database
+        url: https://bardic.celt.dias.ie/
+        desc: Online searchable edition of Irish bardic poetry.
+        tags:
+          - Celtic
+          - Catalog
+      - id: bibliography-of-irish-linguistics-and-literature
+        title: Bibliography of Irish Linguistics and Literature
+        url: https://bill.celt.dias.ie/
+        desc: Comprehensive bibliography for scholars of Irish language material.
+        tags:
+          - Celtic
+          - Bibliography
+      - id: irish-script-on-screen
+        title: Irish Script on Screen
+        url: https://www.isos.dias.ie/
+        desc: "The object of ISOS is to create digital images of Irish manuscripts, and to make these images – together with relevant commentary – accessible on a WWW site. The purpose of such a site is to provide an electronic resource which will:"
+        tags:
+          - Celtic
+          - Manuscript Studies
+          - Catalog
+      - id: ogham-in-3d
+        title: Ogham in 3D
+        url: https://ogham.celt.dias.ie/menu.php?lang=en
+        desc: The ultimate aim of the Ogham in 3D project is to digitise and record in 3d as many as possible of the approximately four hundred surviving Ogham stones and to make the resulting 3D models freely available on this website as part of a multi-disciplinary archive of Ogham stones. * National History Day Selected Resource *
+        tags:
+          - Celtic
+          - Bibliography
+  - id: doaks
+    name: Dumbarton Oaks
+    city: Washington
+    country: United States
+    region: North America
+    lat: 38.9141
+    lon: -77.0635
+    sites:
+      - id: dumbarton-oaks
+        title: Dumbarton Oaks
+        url: http://www.doaks.org
+        desc: Dumbarton Oaks Research Library and Collection is the legacy of Robert and Mildred Woods Bliss to Harvard University and to the humanities.
+        tags:
+          - Art
+          - History
+          - Bibliography
+  - id: durham
+    name: Durham University
+    city: Durham
+    country: United Kingdom
+    region: Europe
+    lat: 54.7672
+    lon: -1.5722
+    sites:
+      - id: durham-priory-library-recreated
+        title: Durham Priory Library Recreated
+        url: https://www.durhampriory.ac.uk/
+        desc: "From the creators: The purpose of the project is to collect all information relating to the books of Durham Priory, manuscript and printed work inherited, given, bought or created by the monks of the Benedictine priory of Durham, its predecessors and cells."
+        tags:
+          - Biblical studies
+          - Church Fathers
+          - Catalog
+  - id: elte
+    name: Eötvös Loránd University
+    city: Budapest
+    country: Hungary
+    region: Europe
+    lat: 47.4935
+    lon: 19.0619
+    sites:
+      - id: usuarium
+        title: Usuarium
+        url: http://usuarium.elte.hu/origins
+        desc: A digital catalog of over 800 manuscripts and printed books containing western liturgical texts from the Middle Ages and the early modern period, initiated, designed, and edited by the Research Group of Liturgical History (ELTE University of Budapest, Hungary).
+        tags:
+          - Clergy
+          - Manuscript Studies
+          - Catalog
+  - id: eulogos
+    name: Èulogos SpA
+    city: Rome
+    country: Italy
+    region: Europe
+    lat: 41.9028
+    lon: 12.4964
+    sites:
+      - id: bibliotheca-latina-latinitas-mediaevalis
+        title: "Bibliotheca Latina: Latinitas Mediaevalis"
+        url: http://www.intratext.com/Latina/Mediaevalis/
+        desc: A free digital library providing medieval Latin texts from the 7th to the 14th centuries in an alphabetical list (by author). It is part of the larger IntraText Library digital collection published by Èulogos SpA ( http://www.eulogos.net ), which includes, among other archives, Biblioteca Italiana and Biblioteca religiosa.
+        tags:
+          - Church Fathers
+          - Classics, Humanism
+          - "Text: Medieval"
+  - id: fordham
+    name: Fordham University
+    city: New York
+    country: United States
+    region: North America
+    lat: 40.8617
+    lon: -73.886
+    sites:
+      - id: french-of-england
+        title: French of England
+        url: https://frenchofengland.ace.fordham.edu/
+        desc: The French of England project provides a variety of resources for the study of French in England from the Norman Invasion into the early modern period. The site seeks to unseat typical chronological and geopolitical boundaries in showing that the French of England was a long-lasting and wide-ranging phenomenon.
+        tags:
+          - French
+          - Linguisitcs
+          - Audio Recording
+      - id: internet-medieval-history-sourcebook
+        title: Internet Medieval History Sourcebook
+        url: https://sourcebooks.fordham.edu/sbook.asp
+        desc: The Internet Medieval Sourcebook is useful primarily as a source for short extracts, derived from public domain sources or copy-permitted translations, to be used for teaching (particularly for medieval survey courses). Also included are some complete documents, notably saints’ lives, or links to the full documents.
+        tags:
+          - Portal/Gateway
+      - id: medieval-londoners
+        title: Medieval Londoners
+        url: https://medievallondoners.ace.fordham.edu/
+        desc: Medieval Londoners introduces resources available for research about medieval London and its people, focusing not only on documentary and narrative sources in print, but also archaeological, visual, and cartographic sources that illuminate the physical and material world inhabited by medieval Londoners.
+        tags:
+          - Clergy
+          - Crafts, Industry
+          - Bibliography
+      - id: online-medieval-sources-bibliography
+        title: Online Medieval Sources Bibliography
+        url: http://www.medievalsourcesbibliography.org/
+        desc: Searchable annotated bibliography of over 5000 modern print and online editions of medieval primary sources, intended for a broad audience including high school and college level instructors as well as more advanced scholars or enthusiasts.
+        tags:
+          - Agriculture
+          - Anticlericalism
+          - Bibliography
+  - id: georgetown
+    name: Georgetown University
+    city: Washington
+    country: United States
+    region: North America
+    lat: 38.9089
+    lon: -77.0746
+    sites:
+      - id: cassiodorus
+        title: Cassiodorus
+        url: http://faculty.georgetown.edu/jod/cassiodorus.html
+        desc: Resources on the life and work of Cassiodorus, including full text of James J. O’Donnell’s Cassiodorus (UC-Berkeley, 1979), as well as Cassiodorus’ De anima , Institutiones books 1 and 2, and Variae .
+        tags:
+          - Byzantium
+          - Conversion
+          - Teaching Resources
+      - id: the-labyrinth-resources-for-medieval-studies
+        title: "Labyrinth: Resources for Medieval Studies"
+        url: https://blogs.commons.georgetown.edu/labyrinth/
+        desc: A collection of digital resources for medieval studies organized by category, including Art, Armor, Crusades, Gender, Manuscripts, and many others. The site may be browsed by category or searched, and each link is accompanied by a brief description of its contents. * National History Day Selected Resource *
+        tags:
+          - Agriculture
+          - Archaeology
+          - Portal/Gateway
+  - id: ghent
+    name: Ghent University
+    city: Ghent
+    country: Belgium
+    region: Europe
+    lat: 51.0359
+    lon: 3.7233
+    sites:
+      - id: database-of-byzantine-book-epigrams
+        title: Database of Byzantine Book Epigrams
+        url: https://www.dbbe.ugent.be/
+        desc: The Database of Byzantine Book Epigrams is an ongoing project that seeks to compile all metrical poems in Byzantine manuscripts that self-reference the book in which they are found. The database currently has over 12,000 “occurrence” records that include the text of the epigrams and information on the manuscripts in which they are found.
+        tags:
+          - Byzantium
+          - Greek
+          - Bibliography
+      - id: diplomata-belgica
+        title: Diplomata Belgica
+        url: http://www.diplomata-belgica.be/
+        desc: Diplomata Belgica offers a critical survey of all the diplomatic sources, edited or still unpublished, and issued by both natural persons and legal bodies from the medieval Southern Low Countries.
+        tags:
+          - Diplomatics
+          - Catalog
+      - id: narrative-sources
+        title: Narrative Sources
+        url: http://www.narrative-sources.be
+        desc: "Narrative Sources aims to offer an exhaustive and critical survey of all the narrative sources originating from the medieval Low Countries. The database is intended to inventory all texts which describe the past in a narrative way: annals, chronicles, letters, diaries, poems, saint’s lives, genealogies etc."
+        tags:
+          - Literature
+          - Manuscript Studies
+          - Catalog
+  - id: harvard
+    name: Harvard University
+    city: Cambridge
+    country: United States
+    region: North America
+    lat: 42.377
+    lon: -71.116
+    sites:
+      - id: chinese-text-project
+        title: Chinese Text Project
+        url: https://ctext.org/
+        desc: The Chinese Text Project is an open-access digital library whose goal is to make available a wide variety of Chinese texts from ancient periods. Though the site focuses on ancient texts in particular, texts from the Tang, Song, and Ming dynasties are well represented as well.
+        tags:
+          - China
+          - General reference
+          - Bibliography
+      - id: digital-atlas-of-roman-and-medieval-civilizations-harvard
+        title: Digital Atlas of Roman and Medieval Civilizations, Harvard
+        url: http://darmc.harvard.edu/icb/icb.do?keyword=k40248&pageid=icb.page188865
+        desc: Using geodatabases with multiple data layers, the Atlas allows user to simultaneously track multiple aspects of Roman and medieval civilization in Europe, North Africa, and the Middle East. Includes archaeological sites, natural resources, epidemics and disease, immigration, and the spread of monasticism, among many others.
+        tags:
+          - Agriculture
+          - Archaeology
+          - Bibliography
+      - id: documentary-archaeology-of-late-medieval-europe-dalme
+        title: Documentary Archaeology of Late Medieval Europe (DALME)
+        url: https://dalme.org/
+        desc: The Documentary Archaeology of Late Medieval Europe provides access to over 500 records, primarily household inventories, that are pertinent to the study of material culture in later medieval Europe. Records typically incorporate original images, facing-page transcriptions with TEI markup, record descriptions, and metadata. New records are added on a regular basis.
+        tags:
+          - Archaeology
+          - Architecture
+          - Blog
+  - id: huc
+    name: Hebrew Union College
+    city: Cincinnati
+    country: United States
+    region: North America
+    lat: 39.1379
+    lon: -84.521
+    sites:
+      - id: comprehensive-aramaic-lexicon
+        title: Comprehensive Aramaic Lexicon
+        url: http://cal1.cn.huc.edu/
+        desc: The CAL is a text base of the Aramaic texts in all dialects from the earliest (9 th Century BCE) through the 13 th Century CE, currently with a database of approximately 3 million lexically parsed words, and an associated set of electronic tools for analyzing and manipulating the data, whose ultimate goal is the creation of a complete lexicon of the language.
+        tags:
+          - Jews, Judaism
+          - Dictionary/Glossary
+  - id: heidelberg
+    name: Heidelberg University
+    city: Heidelberg
+    country: Germany
+    region: Europe
+    lat: 49.4186
+    lon: 8.6692
+    sites:
+      - id: dictionnaire-etymologique-de-lancien-francais
+        title: Dictionnaire Étymologique de l’Ancien Français
+        url: http://www.deaf-page.de/fr/index.php
+        desc: "An etymological dictionary of Old Frence: “Le Dictionnaire étymologique de l’ancien français (DEAF) jette les bases scientifiques, tant philologiques que linguistiques, de l’ ancien français . Il embrasse la période allant de 842 jusqu’au milieu du 14 e siècle. Les articles sont classés par ordre alphabétique et contiennent les mots groupés par familles étymologiques."
+        tags:
+          - Linguistics
+          - Dictionary/Glossary
+      - id: manuscripta-medievaelia
+        title: Manuscripta Mediaevalia
+        url: http://www.manuscripta-mediaevalia.de/#|4
+        desc: The result of a project to centralize the digital cataloging of medieval manuscripts held in German libraries, this German-language site offers a searchable database of those manuscripts, some of which are also digitized. The site also includes digitized copies of print library catalogs for over 100 libraries, including the Bayerische Staatsbibliothek, Stiftsbibliothek St.
+        tags:
+          - Manuscript Studies
+          - Material Culture
+          - Catalog
+      - id: zeitrechnung-des-deutschen-mittelalters-und-der-neuzeit
+        title: Zeitrechnung des deutschen Mittelalters und der Neuzeit
+        url: http://www.manuscripta-mediaevalia.de/gaeste/grotefend/grotefend.htm
+        desc: A digitized (HTML) version of Hermann Grotefend’s Zeitrechnung des deutschen Mittelalters und der Neuzeit . 2 Bde, Hannover 1891-1898, a dictionary of saints that also reproduces Calendars of feast days from many different regions and religious orders.
+        tags:
+          - Clergy
+          - Monasticism
+          - E-book
+  - id: huygens
+    name: Huygens Institute
+    city: Amsterdam
+    country: Netherlands
+    region: Europe
+    lat: 52.3731
+    lon: 4.8925
+    sites:
+      - id: collatex
+        title: Collatex
+        url: https://collatex.net/
+        desc: CollateX is a software to
+        tags:
+          - Literature
+          - Philology
+          - Downloadable software
+      - id: digitale-charterbank-nederland
+        title: Digitale Charterbank Nederland
+        url: https://charterbank.huygens.knaw.nl/
+        desc: The Digital Charterbank of the Netherlands is a portal for searching all charters held in Dutch archives. Though the repository does not include images, it does offer links to the holding institution and descriptions of the materials. The website is presented in Dutch only. When available entries about charters are linked to images.
+        tags:
+          - Diplomacy
+          - Diplomatics
+          - Catalog
+      - id: innovating-knowledge-database
+        title: Innovating Knowledge Database
+        url: https://db.innovatingknowledge.nl/
+        desc: The Innovating Knowledge database contains structured information on all surviving and identified early medieval manuscripts transmitting the Etymologiae of Isidore of Seville (d. 636), the most important medieval Latin encyclopaedia.
+        tags:
+          - Church Fathers
+          - Codicology
+          - Catalog
+      - id: registers-van-de-hollandse-grafelijkheid-1299-1345
+        title: Registers van de Hollandse grafelijkheid 1299-1345
+        url: http://resources.huygens.knaw.nl/registershollandsegrafelijkheid
+        desc: The “Registers of the Counts of Holland, 1299-1345” contains over 3500 digitized charters from Holland in this period. The site is fully keyword searchable and includes a list of documents one can view based on time and place. The website is in Dutch with English translation for some pages.
+        tags:
+          - Clergy
+          - Diplomacy
+          - Catalog
+      - id: rijmkroniek-van-holland-366-1305
+        title: Rijmkroniek van Holland (366-1305)
+        url: http://resources.huygens.knaw.nl/rijmkroniek
+        desc: The Rijmkroniek van Holland [Verse chronicle of Holland. Trans.] is an important source of information on the history of Holland during the latter half of the thirteenth century and the beginning of the fourteenth century.
+        tags:
+          - History
+          - Manuscript Studies
+          - Catalog
+  - id: icarus
+    name: ICARUS – International Centre for Archival Research
+    city: Vienna
+    country: Austria
+    region: Europe
+    lat: 48.2084
+    lon: 16.3725
+    sites:
+      - id: monasterium-digital-archive
+        title: Monasterium Digital Archive
+        url: https://www.icar-us.eu/cooperation/online-portals/monasterium-net/
+        desc: Monasterium is a collaborative digital archive containing charters and documents from over 2000 repositories across 17 European countries. The site can be used in 14 different languages. Not limited solely to documents of the Middle Ages, Monasterium brings together over 775,000 digital documents.
+        tags:
+          - Diplomatics
+          - General reference
+          - Bibliography
+  - id: indiana
+    name: Indiana University Bloomington
+    city: Bloomington
+    country: United States
+    region: North America
+    lat: 39.1802
+    lon: -86.5094
+    sites:
+      - id: mesa-medieval-electronic-scholarly-alliance
+        title: MESA Medieval Electronic Scholarly Alliance
+        url: http://www.mesa-medieval.org/
+        desc: A community of scholars, projects, institutions, and organizations that provides a searchable database of digital resources for medieval studies including texts, manuscript facsimiles, and many others, and also allows scholars to upload and publish their own work.
+        tags:
+          - Archaeology
+          - Art
+          - Images
+      - id: thesaurus-musicarum-latinarum
+        title: Thesaurus Musicarum Latinarum
+        url: http://www.chmtl.indiana.edu/tml
+        desc: The Thesaurus Musicarum Latinarum is a database of digitized medieval Latin texts on the topic of music, broadly imagined. Housed at the University of Indiana, the project transcribes and digitizes texts on all topics related to medieval music from the 5th to 17th centuries and provides a database to house them.
+        tags:
+          - Cultural Studies
+          - Music
+          - Catalog
+  - id: ihr
+    name: Institute of Historical Research, University of London
+    city: London
+    country: United Kingdom
+    region: Europe
+    lat: 51.521
+    lon: -0.13
+    sites:
+      - id: british-history-online
+        title: British History Online
+        url: http://www.british-history.ac.uk/
+        desc: A digital library and index of primary and secondary sources and British and Irish history resources, which currently (Jan. 2016) contains material from over 1,250 printed volumes. Also provides digitized versions of guides and calendars held at the National Archives at Kew, and historic maps, including the 19th-century Ordnance Survey.
+        tags:
+          - Agriculture
+          - Civil Law
+          - Catalog
+  - id: icma
+    name: International Center of Medieval Art
+    city: New York
+    country: United States
+    region: North America
+    lat: 40.7295
+    lon: -73.997
+    sites:
+      - id: international-center-of-medieval-art
+        title: International Center of Medieval Art
+        url: http://www.medievalart.org/
+        desc: Website of the International Center of Medieval Arts, which promotes the study and understanding of visual arts produced in Europe, the Mediterranean, and Slavic world from c. 300 to c. 1500.
+        tags:
+          - Archaeology
+          - Art
+          - Images
+  - id: iisg
+    name: International Institute of Social History
+    city: Amsterdam
+    country: Netherlands
+    region: Europe
+    lat: 52.369
+    lon: 4.9394
+    sites:
+      - id: historical-atlas-of-the-low-countries-1350-1800
+        title: Historical Atlas of the Low Countries (1350-1800)
+        url: https://datasets.iisg.amsterdam/dataset.xhtml?persistentId=hdl:10622/PGFYTM
+        desc: The Historical Atlas of the Low Countries includes GIS datasets that represent various areas of the low countries including Brabant, Holland, Zeeland, Hainaut, Artois and others. The sets are made freely available for download and use under a Creative Commons license.
+        tags:
+          - Geography
+          - History
+          - Downloadable data
+  - id: sacredtext
+    name: Internet Sacred Text Archive
+    city: Santa Cruz
+    country: United States
+    region: North America
+    lat: 36.9741
+    lon: -122.0308
+    sites:
+      - id: the-complete-corpus-of-anglo-saxon-poetry
+        title: Complete Corpus of Anglo-Saxon Poetry
+        url: http://www.sacred-texts.com/neu/ascp/
+        desc: A collection of online editions of Anglo-Saxon Poetry, part of the Internet Sacred Text Archive.
+        tags:
+          - Early English Studies
+          - Literature
+          - Teaching Resources
+  - id: jhu
+    name: Johns Hopkins University
+    city: Baltimore
+    country: United States
+    region: North America
+    lat: 39.3302
+    lon: -76.6219
+    sites:
+      - id: chaucer-hub
+        title: Chaucer Hub
+        url: https://sites.krieger.jhu.edu/chaucer/
+        desc: Chaucer Hub contains guidance in grammar and phonology to help beginners read Chaucer and other Middle English texts. It also has audio clips in which Chaucerians read Middle English illustrating Middle English’s sounds. The site also provides background information on Chaucer’s life. The site also has an online concordance to all of Chaucer’s works.
+        tags:
+          - Literature
+          - Middle English
+          - Audio Recording
+      - id: christine-de-pizan-digital-scriptorium
+        title: Christine de Pizan Digital Scriptorium
+        url: https://dlmm.library.jhu.edu/en/christine-de-pizan-digital-scriptorium/
+        desc: The Christine de Pizan Digital Scriptorium is an ongoing project to make available digital surrogates of all the manuscripts of Christine de Pizan’s literary work. Currently, the project offers digital surrogates of 56 of the manuscripts of Christine de Pizan’s work, including all the manuscripts held in the Bibliothèque nationale de France.
+        tags:
+          - Codicology
+          - French
+          - Catalog
+      - id: glossarial-concordance-to-middle-english
+        title: Glossarial Concordance to Middle English
+        url: https://middleenglish.library.jhu.edu/search
+        desc: Housed at Johns Hopkins University, the Glossarial Concordance to Middle English is a database of words and their locations in texts derived from the Chaucer and Gower’s poetic works. The creators hope to expand the platform to other Middle English authors in the future.
+        tags:
+          - Dictionary/Glossary
+      - id: roman-de-la-rose
+        title: Roman de la Rose Digital Library
+        url: http://romandelarose.org/
+        desc: A searchable catalog of digitized manuscripts containing the Roman de la Rose , an allegorical love poem in the form of a dream vision composed in Old French in the 13th century.
+        tags:
+          - Art
+          - Chivalry
+          - Catalog
+  - id: kcl
+    name: King's College London
+    city: London
+    country: United Kingdom
+    region: Europe
+    lat: 51.5115
+    lon: -0.116
+    sites:
+      - id: digipal
+        title: DigiPal
+        url: http://www.digipal.eu
+        desc: DigiPal is a new resource for the study of medieval handwriting, particularly that produced in England during the years 1000–1100, the time of Æthelred, Cnut and William the Conqueror. It is designed to allow you to see samples of handwriting from the period and to compare them with each other quickly and easily.
+        tags:
+          - Manuscript Studies
+          - Paleography
+          - Catalog
+      - id: early-english-laws-online
+        title: Early English Laws Online
+        url: http://www.earlyenglishlaws.ac.uk/
+        desc: Early English Laws Online has as its goal the publication in print and translation of all English legal codes up to Magna Carta in 1215. Currently, the project has digitized and indexed a number of legal texts from the period in Latin, Old French, and Old English. One can search by text name, abbreviation, category, or by the king under whose reign the laws were written.
+        tags:
+          - Civil Law
+          - Crime
+          - Bibliography
+      - id: the-making-of-charlemagnes-europe
+        title: Making of Charlemagne’s Europe
+        url: http://www.charlemagneseurope.ac.uk
+        desc: "The aim of the project is two-fold: The first aim is to offer a single, unified database framework for the extraction of prosopographical and socio-economic data found in early medieval legal documents ."
+        tags:
+          - History
+          - Law
+          - Catalog
+      - id: prosopography-of-anglo-saxon-england-pase
+        title: Prosopography of Anglo-Saxon England (PASE)
+        url: http://www.pase.ac.uk/index.html
+        desc: PASE is a web-accessible relational database of recorded inhabitants of Anglo-Saxon England from the late sixth to the late 11th century, drawn from sources like the Domesday Book, saints’ lives, inscriptions, chronicles, and other evidence.
+        tags:
+          - Agriculture
+          - Archaeology
+          - Bibliography
+      - id: prosopography-of-the-byzantine-world
+        title: Prosopography of the Byzantine World
+        url: https://pbw2016.kdl.kcl.ac.uk/
+        desc: The Prosopography of the Byzantine World projects creates a chronological, prosopographical reading of sources (predominantly seals) from the Byzantine World in the period 1025-1180. The project presents a description of the source and where it is held and also allows for text-based searching of materials.
+        tags:
+          - Byzantium
+          - Death, Burial
+          - Bibliography
+      - id: saws-dynamic-library
+        title: SAWS Dynamic Library
+        url: https://ancientwisdoms.ac.uk/index.html
+        desc: The Sharing Ancient Wisdoms (SAWS) project makes available digital texts from several philosophical traditions, especially texts derived from Arabic, Greek, and Arab-Spanish sources. The texts have been marked up in XML, which the project has made available for download in addition to the XML schemas they used to encode their texts.
+        tags:
+          - Arabic
+          - Aristotelian
+          - Bibliography
+      - id: st-stephens-chapel-westminster-visual-political-culture-1292-1941
+        title: "St. Stephen’s Chapel, Westminster: Visual & Political Culture, 1292-1941"
+        url: https://www.virtualststephens.org.uk
+        desc: "From the creators: As a monument to medieval kingship and a setting for parliamentary government, St Stephen’s Chapel in the Palace of Westminster has helped to shape the political culture of the nation. Funded by the AHRC (2013-17), our project explores the history, art and architecture of the royal chapel which became the first dedicated House of Commons."
+        tags:
+          - Archaeology
+          - Architecture
+          - Audio Recording
+      - id: the-community-of-the-realm-in-scotland-1249-1424
+        title: The Community of the Realm in Scotland 1249-1424
+        url: https://cotr.ac.uk/
+        desc: The Community of the Realm in Scotland 1249-1424 is an ongoing project hosted by King’s College, London that seeks to provide digital editions of important Scottish documents from the middle and later medieval period.
+        tags:
+          - Civil Law
+          - Diplomacy
+          - Blog
+  - id: lsu
+    name: Louisiana State University
+    city: Baton Rouge
+    country: United States
+    region: North America
+    lat: 30.4062
+    lon: -91.1854
+    sites:
+      - id: the-open-access-companion-to-the-canterbury-tales
+        title: The Open Access Companion to the Canterbury Tales
+        url: https://opencanterburytales.dsl.lsu.edu/
+        desc: The Open Access Companion to the Canterbury Tales is a free resource for the study of Chaucer’s Canterbury Tales written and curated by professional scholars of medieval literature. The project is imagined as a resource for undergraduate and graduate students encountering the Tales early in their academic careers.
+        tags:
+          - Teaching Resources
+  - id: louisianatech
+    name: Louisiana Tech University
+    city: Ruston
+    country: United States
+    region: North America
+    lat: 32.5261
+    lon: -92.6481
+    sites:
+      - id: books-of-duchesses
+        title: Books of Duchesses
+        url: https://booksofduchesses.com
+        desc: Books of Duchesses is a collaborative project that collects, organizes, and presents data related to late-medieval laywomen and their books. Through an interactive map of Europe, users are able to visualize networks of manuscripts, texts, and readers and explore the libraries and peregrinations of woman book owners.
+        tags:
+          - Codicology
+          - Gender
+          - Bibliography
+  - id: mcgill
+    name: McGill University
+    city: Montreal
+    country: Canada
+    region: North America
+    lat: 45.5048
+    lon: -73.5772
+    sites:
+      - id: online-dictionary-of-arabic-philosophical-terms
+        title: Online Dictionary of Arabic Philosophical Terms
+        url: http://www.arabic-philosophy.com/dict/
+        tags:
+          - Muslims, Islam
+          - Philosophy, Theology
+          - Dictionary/Glossary
+  - id: maa
+    name: Medieval Academy of America
+    city: Cambridge
+    country: United States
+    region: North America
+    lat: 42.3736
+    lon: -71.1097
+    sites:
+      - id: a-lexicon-of-medieval-nordic-law
+        title: A Lexicon of Medieval Nordic Law
+        url: https://mdr-maa.org/resource/a-lexicon-of-medieval-nordic-law/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: an-anglo-norman-reader
+        title: An Anglo-Norman Reader
+        url: https://mdr-maa.org/resource/an-anglo-norman-reader/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: arabic-documents-from-medieval-nubia
+        title: Arabic Documents from Medieval Nubia
+        url: https://mdr-maa.org/resource/arabic-documents-from-medieval-nubia/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: bloomsbury-medieval-studies-platform
+        title: Bloomsbury Medieval Studies Platform
+        url: https://mdr-maa.org/resource/bloomsbury-medieval-studies-platform/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: borromei-bank-research-project
+        title: Borromei Bank Research Project
+        url: https://mdr-maa.org/resource/borromei-bank-research-project/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: chant-discography
+        title: Chant Discography
+        url: https://mdr-maa.org/resource/chant-discography/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: corpus-of-anglo-saxon-stone-sculpture
+        title: Corpus of Anglo-Saxon Stone Sculpture
+        url: https://mdr-maa.org/resource/corpus-of-anglo-saxon-stone-sculpture/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: cpi-conductus-thirteenth-century-music-and-poetry
+        title: "CPI Conductus: Thirteenth-Century Music and Poetry"
+        url: https://mdr-maa.org/resource/cpi-conductus-thirteenth-century-music-and-poetry/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: dictionnaire-du-moyen-francais-1330-1500
+        title: Dictionnaire du Moyen Français (1330-1500)
+        url: https://mdr-maa.org/resource/dictionnaire-du-moyen-francais-1330-1500/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: 4996-2
+        title: Digital Camino de Santiago
+        url: https://mdr-maa.org/resource/4996-2/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: europeana-regia-bibliotheca-carolina
+        title: Europeana Regia
+        url: https://mdr-maa.org/resource/europeana-regia-bibliotheca-carolina/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: the-gregorian-chant-home-page
+        title: Gregorian Chant Home Page
+        url: https://mdr-maa.org/resource/the-gregorian-chant-home-page/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: how-divine-images-became-art-essays-on-the-rediscovery-study-and-collecting-of-medieval-icons-in-the-belle-epoque
+        title: "How Divine Images Became Art: Essays on the Rediscovery, Study and Collecting of Medieval Icons in the Belle Époque"
+        url: https://mdr-maa.org/resource/how-divine-images-became-art-essays-on-the-rediscovery-study-and-collecting-of-medieval-icons-in-the-belle-epoque/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: iconodansa
+        title: ICONODANSA
+        url: https://mdr-maa.org/resource/iconodansa/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: image-knife-and-gluepot-early-assemblage-in-manuscript-and-print
+        title: "Image, Knife, and Gluepot: Early Assemblage in Manuscript and Print"
+        url: https://mdr-maa.org/resource/image-knife-and-gluepot-early-assemblage-in-manuscript-and-print/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: insolubles-critical-edition-with-english-translation
+        title: "Insolubles: Critical Edition with English Translation"
+        url: https://mdr-maa.org/resource/insolubles-critical-edition-with-english-translation/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: jesus-and-the-making-of-the-modern-mind-1380-1520
+        title: Jesus and the Making of the Modern Mind, 1380-1520
+        url: https://mdr-maa.org/resource/jesus-and-the-making-of-the-modern-mind-1380-1520/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: library-of-stains-data-visualizations
+        title: Library of Stains Data Visualizations
+        url: https://mdr-maa.org/resource/library-of-stains-data-visualizations/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: make-we-merry-more-and-less-an-anthology-of-medieval-english-popular-literature
+        title: "Make We Merry More and Less: An Anthology of Medieval English Popular Literature"
+        url: https://mdr-maa.org/resource/make-we-merry-more-and-less-an-anthology-of-medieval-english-popular-literature/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: metascripta
+        title: METAscripta
+        url: https://mdr-maa.org/resource/metascripta/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: new-york-public-library-digital-collections
+        title: New York Public Library Digital Collections
+        url: https://mdr-maa.org/resource/new-york-public-library-digital-collections/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: piety-in-pieces-how-medieval-readers-customized-their-manuscripts
+        title: "Piety in Pieces: How Medieval Readers Customized their Manuscripts"
+        url: https://mdr-maa.org/resource/piety-in-pieces-how-medieval-readers-customized-their-manuscripts/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: points-of-contact-the-shared-intellectual-history-of-vocalisation-in-syriac-arabic-and-hebrew
+        title: "Points of Contact: The Shared Intellectual History of Vocalisation in Syriac, Arabic, and Hebrew"
+        url: https://mdr-maa.org/resource/points-of-contact-the-shared-intellectual-history-of-vocalisation-in-syriac-arabic-and-hebrew/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: reading-the-juggler-of-notre-dame-medieval-miracles-and-modern-remakings
+        title: "Reading the Juggler of Notre Dame: Medieval Miracles and Modern Remakings"
+        url: https://mdr-maa.org/resource/reading-the-juggler-of-notre-dame-medieval-miracles-and-modern-remakings/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: reti-medievali-iniziative-on-line-per-gli-studi-medievistici
+        title: Reti medievali. Iniziative on line per gli studi medievistici
+        url: https://mdr-maa.org/resource/reti-medievali-iniziative-on-line-per-gli-studi-medievistici/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: sefer-ha-pardes-by-jedaiah-ha-penini-a-critical-edition-with-english-translation
+        title: "Sefer ha-Pardes by Jedaiah ha-Penini: A Critical Edition with English Translation"
+        url: https://mdr-maa.org/resource/sefer-ha-pardes-by-jedaiah-ha-penini-a-critical-edition-with-english-translation/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: studies-in-semitic-vocalisation-and-reading-traditions
+        title: Studies in Semitic Vocalisation and Reading Traditions
+        url: https://mdr-maa.org/resource/studies-in-semitic-vocalisation-and-reading-traditions/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: the-anglo-norman-dictionary
+        title: The Anglo-Norman Dictionary
+        url: https://mdr-maa.org/resource/the-anglo-norman-dictionary/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: the-bavarian-commentary-and-ovid
+        title: The Bavarian Commentary and Ovid
+        url: https://mdr-maa.org/resource/the-bavarian-commentary-and-ovid/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: the-corpus-of-romanesque-sculpture-in-britain-and-ireland
+        title: The Corpus of Romanesque Sculpture in Britain and Ireland
+        url: https://mdr-maa.org/resource/the-corpus-of-romanesque-sculpture-in-britain-and-ireland/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: the-digital-grave
+        title: The Digital Grave
+        url: https://mdr-maa.org/resource/the-digital-grave/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: the-juggler-of-notre-dame-and-the-medievalizing-of-modernity
+        title: The Juggler of Notre Dame and the Medievalizing of Modernity
+        url: https://mdr-maa.org/resource/the-juggler-of-notre-dame-and-the-medievalizing-of-modernity/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: the-life-of-nuns-love-politics-and-religion-in-medieval-german-convents
+        title: "The Life of Nuns: Love, Politics, and Religion in Medieval German Convents"
+        url: https://mdr-maa.org/resource/the-life-of-nuns-love-politics-and-religion-in-medieval-german-convents/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: the-marvels-found-in-the-great-cities-and-in-the-seas-and-on-the-islands-a-representative-of-aǧaib-literature-in-syriac
+        title: "The Marvels Found in the Great Cities and in the Seas and on the Islands: A Representative of ‘Aǧā’ib Literature in Syriac"
+        url: https://mdr-maa.org/resource/the-marvels-found-in-the-great-cities-and-in-the-seas-and-on-the-islands-a-representative-of-a%c7%a7aib-literature-in-syriac/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: the-waning-sword-conversion-imagery-and-celestial-myth-in-beowulf
+        title: "The Waning Sword: Conversion Imagery and Celestial Myth in ‘Beowulf’"
+        url: https://mdr-maa.org/resource/the-waning-sword-conversion-imagery-and-celestial-myth-in-beowulf/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: touching-parchment-how-medieval-users-rubbed-handled-and-kissed-their-manuscripts
+        title: "Touching Parchment: How Medieval Users Rubbed, Handled, and Kissed Their Manuscripts"
+        url: https://mdr-maa.org/resource/touching-parchment-how-medieval-users-rubbed-handled-and-kissed-their-manuscripts/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: vertical-readings-in-dantes-comedy
+        title: Vertical Readings in Dante’s Comedy
+        url: https://mdr-maa.org/resource/vertical-readings-in-dantes-comedy/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+      - id: wissensaggregator-mittelalter-und-fruhe-neuzeit-wiag-2
+        title: Wissensaggregator Mittelalter und Frühe Neuzeit (WIAG)
+        url: https://mdr-maa.org/resource/wissensaggregator-mittelalter-und-fruhe-neuzeit-wiag-2/
+        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
+        tags:
+          - Withdrawn
+  - id: menestrel
+    name: Ménestrel (LAMOP, CNRS)
+    city: Paris
+    country: France
+    region: Europe
+    lat: 48.8589
+    lon: 2.32
+    sites:
+      - id: medievistes-sur-le-net-sources-travaux-et-references-en-ligne
+        title: "Médiévistes sur le net : sources, travaux et références en ligne"
+        url: http://www.menestrel.fr/
+        desc: "Aims : promoting European web-based resources for mediaeval studies, particularly in the French language; enhancing the international visibility of medievalists and their work; and bridging communication barriers between scholars; providing a free critical index of on-line resources in the field of medieval studies for the use of scholars, students and laymen alike."
+        tags:
+          - General reference
+          - Bibliography
+  - id: met
+    name: Metropolitan Museum of Art
+    city: New York
+    country: United States
+    region: North America
+    lat: 40.7794
+    lon: -73.9634
+    sites:
+      - id: metropolitan-museum-of-art-met-publications
+        title: "Metropolitan Museum of Art: Met Publications"
+        url: https://www.metmuseum.org/metpublications
+        desc: Met Publications is the publishing house website of New York’s Metropolitan Museum of Art. The site contains listings for many of the publications of the Met Museum dating back to 1911 on topics touching on all aspects of art history from all periods and regions.
+        tags:
+          - Archaeology
+          - Architecture
+          - Bibliography
+  - id: morgan
+    name: Morgan Library & Museum
+    city: New York
+    country: United States
+    region: North America
+    lat: 40.7493
+    lon: -73.9815
+    sites:
+      - id: corsair-online-collection-catalog-the-morgan-library-museum
+        title: CORSAIR Online Collection Catalog (The Morgan Library & Museum)
+        url: http://corsair.morganlibrary.org/
+        desc: Named after Pierpont Morgan’s yacht, CORSAIR is a single database providing unified access to over 250,000 records for medieval and Renaissance manuscripts, rare and reference books, literary and historical manuscripts, music scores, ancient seals and tablets, drawings, prints, and other art objects.
+        tags:
+          - Agriculture
+          - Apocalypticism
+          - Catalog
+  - id: nli
+    name: National Library of Israel
+    city: Jerusalem
+    country: Israel
+    region: Middle East & Africa
+    lat: 31.7788
+    lon: 35.2258
+    sites:
+      - id: beit-ariehs-sfardata-database-of-paleography-and-codicology
+        title: "SfarData: The Codicological Data-Base of the Hebrew Palaeography Project"
+        url: http://sfardata.nli.org.il/sfardatanew/home.aspx
+        desc: The goal of the project was to locate all the medieval codices written in the Hebrew script, which contained explicit production dates or at least scribe names; to study and document all their visual and measurable material features and scribal practices in situ, i.e. in the libraries in which they were kept;
+        tags:
+          - Codicology
+          - History
+          - Catalog
+      - id: the-international-collection-of-digitized-hebrew-manuscripts
+        title: The International Collection of Digitized Hebrew Manuscripts
+        url: https://web.nli.org.il/sites/NLIS/en/ManuScript/
+        desc: The International Collection of Digitized Hebrew Manuscripts is a resource that aggregates catalog entries and images of Hebrew manuscripts from repositories around the world. The project currently has entries for over 400,000 manuscripts of all types and genres from 123 collections;
+        tags:
+          - Biblical studies
+          - Codicology
+          - Catalog
+  - id: kb
+    name: National Library of the Netherlands
+    city: The Hague
+    country: Netherlands
+    region: Europe
+    lat: 52.081
+    lon: 4.327
+    sites:
+      - id: the-european-library
+        title: European Library
+        url: http://www.theeuropeanlibrary.org/tel4/
+        desc: Provides access to the contents of 48 European national libraries as well as a number of research libraries such as Oxford University’s Bodleian Library, including catalog entries and some full-text content. The European Library also provides the basis for the Europeana portal, which provides links to digitized books, including many early printed books.
+        tags:
+          - Chivalry
+          - Church Fathers
+          - Catalog
+      - id: medieval-manuscripts-in-dutch-collections
+        title: Medieval Manuscripts in Dutch Collections
+        url: http://www.mmdc.nl/static/site/
+        desc: This database contains descriptions of all medieval western manuscripts up to c. 1550 written in Latin script and preserved in public and semi-public collections in the Netherlands. These include the collections of libraries, museums, archives, collections of monastic orders and some private institutions open to researchers.
+        tags:
+          - Manuscript Studies
+          - Catalog
+  - id: nlw
+    name: National Library of Wales
+    city: Aberystwyth
+    country: United Kingdom
+    region: Europe
+    lat: 52.4145
+    lon: -4.0685
+    sites:
+      - id: maldwyn
+        title: Maldwyn
+        url: http://maldwyn.llgc.org.uk/
+        desc: The Index to Welsh Poetry in Manuscript
+        tags:
+          - Celtic
+          - Literature
+          - Catalog
+  - id: nypl
+    name: New York Public Library
+    city: New York
+    country: United States
+    region: North America
+    lat: 40.7533
+    lon: -73.9822
+    sites:
+      - id: new-york-public-library-digital-collections-2
+        title: New York Public Library Digital Collections
+        url: https://digitalcollections.nypl.org/
+        desc: The New York Public Library’s Digital Collections is the NYPL’s digital image archive. It contains a continuously updated selection of digital exhibitions in addition to a collection of over 4,000 images of manuscripts and many more of early printed books. The NYPL’s digital collections are global in outlook, including manuscripts from across the globe.
+        tags:
+          - Codicology
+          - Diplomatics
+          - Blog
+  - id: ncsu
+    name: North Carolina State University
+    city: Raleigh
+    country: United States
+    region: North America
+    lat: 35.7718
+    lon: -78.6741
+    sites:
+      - id: piers-plowman-electronic-archive
+        title: Piers Plowman Electronic Archive
+        url: http://piers.chass.ncsu.edu/
+        desc: Published by the Society for Early English and Norse Electronic Texts (SEENET), the Piers Plowman Electronic Archive is a collaborative, peer-reviewed, and open-source web platform for the study of the texts and manuscripts of the late Middle English poem, Piers Plowman .
+        tags:
+          - Codicology
+          - Literature
+          - Bibliography
+  - id: princeton
+    name: Princeton University
+    city: Princeton
+    country: United States
+    region: North America
+    lat: 40.3387
+    lon: -74.6584
+    sites:
+      - id: princeton-dante-project
+        title: Princeton Dante Project
+        url: http://etcweb.princeton.edu/dante/index.html
+        desc: An online tool for the study of Dante’s Divine Comedy, providing a searchable side-by-side comparison of the Petrocchi edition of the Comedy with Hollander’s translation.
+        tags:
+          - Art
+          - Clergy
+          - Audio Recording
+      - id: the-index-of-medieval-art
+        title: The Index of Medieval Art
+        url: https://theindex.princeton.edu/
+        desc: The Index of Medieval Art houses, contextualizes, and presents images and information relating to the iconographic traditions of the medieval world. Founded in 1917 and maintained by a specialized staff of art historians, it serves iconographic researchers through both its physical archive on the Princeton University campus and an expanding online database.
+        tags:
+          - Art
+          - Iconography
+          - Images
+  - id: gutenberg
+    name: Project Gutenberg Literary Archive Foundation
+    city: Fairbanks
+    country: United States
+    region: North America
+    lat: 64.8378
+    lon: -147.7164
+    sites:
+      - id: project-gutenberg
+        title: Project Gutenberg
+        url: http://www.gutenberg.org/wiki/Main_Page
+        desc: Project Gutenberg, first begun in the 1970s, aims to provide free access to reading materials via the internet. The project currently includes over 50,000 open-access works, covering multiple subjects and representative of many time periods. Some of the works will be of interest to medievalists;
+        tags:
+          - Chivalry
+          - Classics, Humanism
+          - Catalog
+  - id: qub
+    name: Queen's University Belfast
+    city: Belfast
+    country: United Kingdom
+    region: Europe
+    lat: 54.5843
+    lon: -5.9337
+    sites:
+      - id: edil
+        title: eDIL
+        url: http://www.dil.ie
+        desc: The electronic Dictionary of the Irish Language (eDIL) is a digital dictionary of medieval Irish. It is based on the ROYAL IRISH ACADEMY’S Dictionary of the Irish Language based mainly on Old and Middle Irish materials (1913-1976) which covers the period c.700-c.1700.
+        tags:
+          - Celtic
+          - Dictionary/Glossary
+  - id: sinai
+    name: Saint Catherine's Monastery
+    city: Sinai
+    country: Egypt
+    region: Middle East & Africa
+    lat: 29.5232
+    lon: 33.8055
+    sites:
+      - id: st-catherines-monastery-sinai
+        title: St. Catherine’s Monastery, Sinai
+        url: http://www.sinaimonastery.com/en/index.php?lid=1
+        desc: Offers a description and photos of St. Catherine’s Monastery on Mount Sinai, as well as images of some of its architecture, icons, mosaics, murals, engraving, metalwork, woodcarving, embroidery, and manuscripts, including the partial Codex Sinaiticus. Also includes a bibliography of publications by the Mount Sinai Foundation.
+        tags:
+          - Art
+          - Byzantium
+          - Bibliography
+  - id: sapienza
+    name: Sapienza University of Rome
+    city: Rome
+    country: Italy
+    region: Europe
+    lat: 41.9028
+    lon: 12.5144
+    sites:
+      - id: bedt-the-bibliografia-elettronica-dei-trovatori
+        title: BEdT (the Bibliografia elettronica dei trovatori)
+        url: http://www.bedt.it/BEdT_04_25/index.aspx
+        desc: The BEdT , Bibliografia Elettronica dei Trovatori , is a relational database devoted to Provençal troubadours’ texts, the core of a possible internet archive of all European medieval lyrics (authors, texts, prosody, manuscripts, modern bibliography)
+        tags:
+          - Music
+          - Relational Database
+      - id: medmel-the-music-of-medieval-vernacular-lyric
+        title: "MedMel: The Music of Medieval Vernacular Lyric"
+        url: https://medmel.seai.uniroma1.it/
+        desc: MedMel (The Music of Medieval Vernacular Lyric) contains digital editions of monodic melodies of Troubadours, Trouvères and Trobadores lyrics, and it is aimed at musicologists, philologists and performers.
+        tags:
+          - Courtly Love
+          - French
+          - Audio Recording
+  - id: sexcodicology
+    name: SexyCodicology
+    city: Leiden
+    country: Netherlands
+    region: Europe
+    lat: 52.1595
+    lon: 4.4909
+    sites:
+      - id: dmmmaps
+        title: DMMmaps
+        url: http://digitizedmedievalmanuscripts.org/
+        desc: An interactive map of more than 500 libraries holding digitized medieval manuscripts that may be browsed for free, providing a portal to the individual institutions. Created by the authors of the Sexy Codicology blog , the map may be filtered by library name, country, or city.
+        tags:
+          - Art
+          - Education, Universities
+          - Downloadable data
+  - id: sorbonne
+    name: Sorbonne Université
+    city: Paris
+    country: France
+    region: Europe
+    lat: 48.8489
+    lon: 2.3437
+    sites:
+      - id: du-cange-domino-glossarium-mediae-et-infimae-latinitatis
+        title: Du Cange, Domino. Glossarium mediæ et infimæ latinitatis
+        url: http://ducange.enc.sorbonne.fr
+        desc: A searchable version of Du Cange’s glossary of medieval Latin, published 1883-1887.
+        tags:
+          - General reference
+          - Linguistics
+          - Dictionary/Glossary
+  - id: bonaventure
+    name: St. Bonaventure University
+    city: St. Bonaventure
+    country: United States
+    region: North America
+    lat: 42.0767
+    lon: -78.4817
+    sites:
+      - id: franciscan-women-history-and-culture
+        title: "Franciscan Women: History and Culture"
+        url: http://franwomen.sbu.edu
+        desc: "Franciscan Women: History and Culture is a project of the Franciscan Institute and Bonaventure University to gather information on women’s Franciscan orders across the globe from the 13th century to the 18th century. The website provides a free database where users can find an extensive searchable bibliography on Franciscan women."
+        tags:
+          - Clergy
+          - Gender
+          - Bibliography
+  - id: scripture4all
+    name: Stichting Scripture4All
+    city: Katwijk
+    country: Netherlands
+    region: Europe
+    lat: 52.1899
+    lon: 4.4146
+    sites:
+      - id: greek-interlinear-bible
+        title: Greek Interlinear Bible
+        url: http://www.scripture4all.org/OnlineInterlinear/Greek_Index.htm
+        desc: Greek text taken from the Scrivener 1894 Textus Receptus edition of the Greek New Testament text, presumably underlying the Authorized (King James) Version of 1611.
+        tags:
+          - "Text: Medieval"
+  - id: swansea
+    name: Swansea University
+    city: Swansea
+    country: United Kingdom
+    region: Europe
+    lat: 51.619
+    lon: -3.8841
+    sites:
+      - id: dafydd-ap-gwilym
+        title: Dafydd Ap Gwilym
+        url: http://www.dafyddapgwilym.net/
+        desc: An online database of the works of the poet Dafydd Ap Gwilym, with manuscript notes and images available for the poems.
+        tags:
+          - Celtic
+          - Literature
+          - Bibliography
+      - id: gutor-glyn
+        title: Guto’r Glyn
+        url: http://www.gutorglyn.net/gutorglyn/index/
+        desc: Recent edition and discussion of the work of Guto’r Glyn, with plenty of material including detailed textual notes.
+        tags:
+          - Celtic
+          - Catalog
+  - id: syracuse
+    name: Syracuse University
+    city: Syracuse
+    country: United States
+    region: North America
+    lat: 43.0171
+    lon: -76.1186
+    sites:
+      - id: monastic-manuscript-project
+        title: Monastic Manuscript project
+        url: http://earlymedievalmonasticism.org
+        desc: The Monastic Manuscript Project is a database of descriptions of manuscripts that contain texts relevant for the study of early medieval monasticism, especially monastic rules, ascetic treatises, vitae patrum-texts and texts related to monastic reforms. We provide lists of manuscripts for each of these texts, which are linked to manuscript descriptions.
+        tags:
+          - Clergy
+          - Manuscript Studies
+          - "Text: Medieval"
+  - id: texasam
+    name: Texas A&M University
+    city: College Station
+    country: United States
+    region: North America
+    lat: 30.6109
+    lon: -96.3521
+    sites:
+      - id: syri-ac
+        title: Syri.ac
+        url: http://syri.ac/
+        desc: This site aims to be a comprehensive annotated bibliography of open-access resources related to the study of Syriac. The primary goal of Syri.ac is to make research on Syriac literature, history, and culture as painless and direct as possible.
+        tags:
+          - History
+          - Manuscript Studies
+          - Bibliography
+  - id: bestiary
+    name: The Medieval Bestiary
+    city: Victoria
+    country: Canada
+    region: North America
+    lat: 48.4284
+    lon: -123.3656
+    sites:
+      - id: medieval-bestiary
+        title: Medieval Bestiary
+        url: http://www.bestiary.ca/index.html
+        desc: This web site deals with any and all aspects of the general topic “animals in the Middle Ages”, though there is an emphasis on the manuscript tradition, particularly of the bestiaries, and mostly in western Europe. The subject is vast, so this a large site, with well over 3000 pages, and perhaps the best way to explore it is to just wander around.
+        tags:
+          - Animals
+          - Art
+          - Bibliography
+  - id: publicmedievalist
+    name: The Public Medievalist
+    city: Washington
+    country: United States
+    region: North America
+    lat: 38.9072
+    lon: -77.0369
+    sites:
+      - id: the-public-medievalist
+        title: The Public Medievalist
+        url: http://publicmedievalist.com/
+        desc: The Public Medievalist is a volunteer, scholar-run online magazine that treats topics on the Middle Ages that may be of interest to the general public. Taking no particular political or disciplinary stance, the magazine invites articles on a wide array of topics, all of which touch upon the ways the Middle Ages resonate in our cultures today.
+        tags:
+          - Archaeology
+          - Architecture
+          - Audio Recording
+  - id: ucc
+    name: University College Cork
+    city: Cork
+    country: Ireland
+    region: Europe
+    lat: 51.8947
+    lon: -8.4903
+    sites:
+      - id: celt-corpus-of-electronic-texts
+        title: "CELT: Corpus of Electronic Texts"
+        url: http://www.ucc.ie/celt/
+        desc: Provides a searchable corpus of over 1500 digitized Irish literary and historical texts available to read or use online as HTML, XML, or SGML, and some of which may also be downloaded in .pdf format. Includes texts in the original language as well as translations, and provides information about the edition from which each text was taken along with a select bibliography.
+        tags:
+          - Apocalypticism
+          - Chivalry
+          - Catalog
+      - id: celtic-digital-initiative
+        title: Celtic Digital Initiative
+        url: http://sulis.ucc.ie/cdi/
+        desc: The aim of the Celtic Digital Initiative (CDI) is to make scarce resources available in an electronic format to students and scholars, both within UCC and beyond. This initiative has been jointly funded by the Department of Early and Medieval Irish and by the Quality Promotion Unit (from its Quality Improvement Fund) and is an ongoing project;
+        tags:
+          - Celtic
+          - Catalog
+      - id: irish-sagas-online
+        title: Irish Sagas Online
+        url: http://iso.ucc.ie/
+        desc: Welcome to Irish Sagas Online, a website which aims to make available reliable versions of the original texts of medieval Irish sagas with parallel translations into Modern Irish and English. * National History Day Selected Resource *
+        tags:
+          - Celtic
+          - Catalog
+  - id: bergen
+    name: University of Bergen
+    city: Bergen
+    country: Norway
+    region: Europe
+    lat: 60.3809
+    lon: 5.3313
+    sites:
+      - id: medieval-nordic-text-archive
+        title: Medieval Nordic Text Archive
+        url: http://www.menota.org/forside.xhtml
+        desc: The Medieval Nordic Text Archive (Menota) is a digital repository for medieval texts from Nordic repositories. A user can navigate the repository in either English or Norwegian. A joint project among many libraries and universities across Scandinavia, Menota invites editors to submit medieval texts in the Nordic languages or Latin.
+        tags:
+          - Dictionaries
+          - Linguisitcs
+          - Bibliography
+  - id: birmingham
+    name: University of Birmingham
+    city: Birmingham
+    country: United Kingdom
+    region: Europe
+    lat: 52.4504
+    lon: -1.932
+    sites:
+      - id: estoria-de-espanna-digital
+        title: Estoria de Espanna Digital
+        url: http://estoria.bham.ac.uk
+        desc: Created by scholars at the University of Birmingham, the Estoria de Espanna Digital project has created a digital edition of nine of the medieval manuscript witnesses to the text of the Estoria de Espanna , the 13th-century Spanish-language chronicle commissioned by Alfonso X. The chronicle details the history of the Iberian peninsula from Roman times up to Alfonso’s reign.
+        tags:
+          - Early Germanic Peoples
+          - Government
+          - Bibliography
+  - id: ubc
+    name: University of British Columbia
+    city: Vancouver
+    country: Canada
+    region: North America
+    lat: 49.2609
+    lon: -123.114
+    sites:
+      - id: allen-unger-global-commodity-prices-database
+        title: Allen-Unger Global Commodity Prices Database
+        url: http://www.gcpdb.info/
+        desc: The site provides downloadable data (MS Excel .csv format) of prices for many types of food, drink, raw materials, and manufactured goods from the central middle ages to the 20 th century, collected largely from sources published in the 19 th and 20 th centuries.
+        tags:
+          - Agriculture
+          - Crafts, Industry
+          - Downloadable data
+  - id: berkeley
+    name: University of California, Berkeley
+    city: Berkeley
+    country: United States
+    region: North America
+    lat: 37.8715
+    lon: -122.273
+    sites:
+      - id: digital-scriptorium
+        title: Digital Scriptorium
+        url: http://bancroft.berkeley.edu/digitalscriptorium/
+        desc: An searchable image database of selections from medieval and Renaissance manuscripts that unites scattered resources from many institutions into an international tool for teaching and scholarly research. Manuscript images may be browsed by location or language, with separate sections for the collections of Greek Manuscripts and Petrarch Manuscripts.
+        tags:
+          - Church Fathers
+          - Classics, Humanism
+          - Catalog
+      - id: gregorian-archive
+        title: Gregorian Archive
+        url: http://www.richardlcrocker.com/vsnyefbb3x6v4h535mv83cbzqjdiqw
+        desc: The Gregorian Archive is primarily a collection of recorded solo performances of the nearly six hundred Gregorian melodies provided in the earliest manuscript sources for the chanted Propers of the Roman Mass.
+        tags:
+          - Manuscript Studies
+          - Monks
+          - Audio Recording
+      - id: philobiblon
+        title: PhiloBiblon
+        url: http://bancroft.berkeley.edu/philobiblon/
+        desc: PhiloBiblon is a free internet-based bio-bibliographical database of texts written in the various Romance vernaculars of the Iberian Peninsula during the Middle Ages and the Early Modern period.
+        tags:
+          - Agriculture
+          - Animals
+          - Bibliography
+  - id: uci
+    name: University of California, Irvine
+    city: Irvine
+    country: United States
+    region: North America
+    lat: 33.6429
+    lon: -117.8402
+    sites:
+      - id: lexikon-zur-byzantinischen-grazistik
+        title: Lexikon zur Byzantinischen Gräzistik
+        url: http://stephanus.tlg.uci.edu/lbg/#eid=1&context=lsj
+        desc: The Lexikon zur byzantinischen Gräzität (LBG) is a dictionary of the Greek language as found in the Byzantine Empire. The work is based on the Greek-English Lexicon by Liddell, Scott, and Jones and on Lampe’s Patristic Greek Lexicon . The project has created a searchable digital edition of all eight fascicles of the dictionary’s two volumes.
+        tags:
+          - Byzantium
+          - Greek
+          - Dictionary/Glossary
+  - id: ucla
+    name: University of California, Los Angeles
+    city: Los Angeles
+    country: United States
+    region: North America
+    lat: 34.0709
+    lon: -118.4469
+    sites:
+      - id: celtic-studies-bibliography-kept-by-the-celtic-studies-association-of-north-america
+        title: Celtic Studies bibliography kept by the Celtic Studies Association of North America
+        url: http://celtic.cmrs.ucla.edu/csana/csanabib.html
+        desc: Welcome to the Celtic Studies Association of North America’s Online Bibliography. The CSANA Bibliography indexes a broad range of publications, including books, periodicals, Festschriften, proceedings and other works relevant to the study of Celtic languages and literatures.
+        tags:
+          - Celtic
+          - Bibliography
+      - id: idre-gis-visualization-and-modeling-program
+        title: "IDRE: GIS, Visualization and Modeling Program"
+        url: https://idre.ucla.edu/programs/gis-visualization
+        desc: The IDRE GIS (Geographic Information Systems), Visualization and Modeling program emphasizes the ‘spatial turn’ that is opening up new opportunities for discovery and innovation.
+        tags:
+          - Medieval Studies
+  - id: canterbury
+    name: University of Canterbury
+    city: Christchurch
+    country: New Zealand
+    region: Southeast Asia & Oceania
+    lat: -43.531
+    lon: 172.6364
+    sites:
+      - id: the-canterbury-roll-a-digital-edition
+        title: The Canterbury Roll – A Digital Edition
+        url: https://www.canterbury.ac.nz/canterburyroll/
+        desc: The Canterbury Roll is a 15th-century, hand-written genealogy that begins with Noah and traces the rulers of England from the mythical Brutus to King Edward IV. The genealogy is accompanied by an extensive commentary in Latin. The five-metre long manuscript roll was purchased by the University of Canterbury, Aotearoa New Zealand in 1918 from a local family of British descent.
+        tags:
+          - Codicology
+          - Early English Studies
+          - Digital Edition
+  - id: chicago
+    name: University of Chicago
+    city: Chicago
+    country: United States
+    region: North America
+    lat: 41.7886
+    lon: -87.5987
+    sites:
+      - id: artfl-project
+        title: ARTFL Project
+        url: https://artfl-project.uchicago.edu/
+        desc: The Project for American and French Research on the Treasury of the French Language (ARTFL) provides a collection of searchable databases of French language texts from the Middle Ages to the present. The collection includes both public access and subscription databases of interest to medievalists. Also included are French-language dictionaries from the 17th-20th centuries.
+        tags:
+          - Chivalry
+          - Classics, Humanism
+          - Searchable Database
+      - id: logeion
+        title: Logeion
+        url: http://logeion.uchicago.edu/lexidium
+        desc: Logeion is a free online dictionary that aggregates the resources of all the Latin and Greek dictionaries available through the Perseus Classical collection in addition to other resources like the Dictionary of Medieval Latin from British Sources.
+        tags:
+          - Classics, Humanism
+          - Dictionaries
+          - Bibliography
+  - id: cologne
+    name: University of Cologne
+    city: Cologne
+    country: Germany
+    region: Europe
+    lat: 50.9283
+    lon: 6.928
+    sites:
+      - id: bibliotheca-legum-a-database-on-carolingian-secular-law-texts
+        title: "Bibliotheca Legum: A Database on Carolingian Secular Law Texts"
+        url: http://www.leges.uni-koeln.de/en/?noredirect=en
+        desc: The Bibliotheca legum regni Francorum manuscripta aspires to do so with a focus on the legal knowledge that was disseminated in the Frankish Kingdom. The website presents descriptions of manuscripts which contain the so-called leges or barbarian law-codes. At present, 327 short descriptions are available.
+        tags:
+          - Civil Law
+          - Crime
+          - Catalog
+      - id: capitularia-edition-of-the-frankish-capitularies
+        title: "Capitularia: Edition of the Frankish Capitularies"
+        url: "http://capitularia.uni-koeln.de/en/\_\_  "
+        desc: Includes texts and manuscripts of several hundred Frankish capitularies, based on and supplementing Hubert Mordek’s Bibliotheca capitularium regum Francorum manuscripta (1995). [website is in German with an English option]
+        tags:
+          - Law
+          - Catalog
+  - id: uccs
+    name: University of Colorado Colorado Springs
+    city: Colorado Springs
+    country: United States
+    region: North America
+    lat: 38.8925
+    lon: -104.7997
+    sites:
+      - id: eel-rents-project
+        title: Eel-Rents Project
+        url: https://historiacartarum.org/eel-rents-project/
+        desc: The Eel-Rents Project is a multimedia platform for an exploration of eels as a part of the economy and culture of eleventh-century Britain. The project presents an interactive map that shows the location of eel rents in the Domesday Books and also presents a bibliography and discussion of the importance of the aquatic animals to early English life.
+        tags:
+          - Agriculture
+          - Animals
+          - Bibliography
+      - id: mapping-mandeville-project
+        title: Mapping Mandeville Project
+        url: http://historiacartarum.org/john-mandeville-and-the-hereford-map-2/
+        desc: The 14th century travel book and geography, The Travels of Sir John Mandeville provides readers with a fantastical tale of a man’s (supposed) journey from England to the farthest edges of the world.
+        tags:
+          - Towns, Cities
+          - Travel, Pilgrimage
+          - Map
+      - id: matthew-pariss-clickable-map-an-interactive-claudius-map
+        title: "Matthew Paris’s Clickable Map: An Interactive Claudius Map"
+        url: https://historiacartarum.org/annotated-claudius-map/
+        desc: “This project presents an annotated copy of Matthew Paris’s c. 1250 map of Britain (BL Cotton MS Claudius D VI), made using Omeka’s Neatline extension.” The annotated map is clickable with annotations that include text, images from medieval manuscripts, and sometimes modern photographs of locations depicted in Paris’s maps.
+        tags:
+          - Art
+          - Cosmology
+          - Digital Edition
+      - id: medieval-maps-and-mapping-resources
+        title: Medieval Maps and Mapping Resources
+        url: https://historiacartarum.org/medieval-maps-and-mapping-resources/
+        desc: This project presents a bibliography, discussion, and links to a variety of digitized medieval maps representing maps of a number of styles and from various parts of the world.
+        tags:
+          - Maps
+          - Bibliography
+  - id: copenhagen
+    name: University of Copenhagen
+    city: Copenhagen
+    country: Denmark
+    region: Europe
+    lat: 55.6802
+    lon: 12.5723
+    sites:
+      - id: monumenta-musicae-byzantinae
+        title: Monumenta Musicae Byzantinae
+        url: http://www.igl.ku.dk/MMB/Welcome.html
+        desc: Provides an index of volumes published in University of Copenhagen’s Monumenta Musicae Byzantinae series, dedicated to scholarship about Byzantine chant.
+        tags:
+          - Byzantium
+          - Clergy
+          - Bibliography
+      - id: onp-dictionary-of-old-norse-prose
+        title: "ONP: Dictionary of Old Norse Prose"
+        url: https://onp.ku.dk/onp/onp.php?
+        desc: "The Dictionary of Old Norse Prose (ONP) is an online dictionary containing over 50,000 words derived from texts of Old Norse prose. Published by the University of Copenhagen, the project is ongoing as of 2020 with new words added regularly. The dictionary is searchable in a number of ways: by headword, text, manuscript, type of word, and numerous others."
+        tags:
+          - Dictionaries
+          - Linguisitcs
+          - Bibliography
+  - id: freiburg
+    name: University of Freiburg
+    city: Freiburg
+    country: Germany
+    region: Europe
+    lat: 47.9961
+    lon: 7.8494
+    sites:
+      - id: piccard-watermark-collection
+        title: Piccard Watermark Collection
+        url: http://www.piccard-online.de/start.php
+        desc: A digitized version of the watermark collection compiled by Gerhard Piccard to aid in the identification of watermarks in paper manuscripts of the fourteenth to the seventeenth centuries.
+        tags:
+          - Codicology
+          - Manuscript Studies
+          - Images
+  - id: fribourg
+    name: University of Fribourg
+    city: Fribourg
+    country: Switzerland
+    region: Europe
+    lat: 46.8065
+    lon: 7.162
+    sites:
+      - id: cesg-codices-electronici-sangallenses
+        title: CESG – Codices Electronici Sangallenses
+        url: http://www.cesg.unifr.ch/en/index.htm
+        desc: Part of e-codices, the Virtual Manuscript Library of Switzerland , this site provides images and codicological descriptions of the medieval manuscripts contained at the Abbey Library of St. Gallen, Switzerland. Includes 573 manuscripts as of December 2015. Includes the 9th-century Plan of St.
+        tags:
+          - Carolingians
+          - Manuscript Studies
+          - Catalog
+      - id: e-codices-virtual-manuscript-library-of-switzerland
+        title: "e-codices: Virtual Manuscript Library of Switzerland"
+        url: http://www.e-codices.unifr.ch/en
+        desc: "A collection of nearly 1,500 digitized manuscripts from Swiss libraries and collections. These manuscripts may be searched or browsed (by location, language, date, material, author, scribe, and others), including brief descriptions and annotations and bibliography where available. Libraries and collections include: St. Gallen, Stiftsbibliothek;"
+        tags:
+          - Carolingians
+          - Classics, Humanism
+          - Catalog
+      - id: fragmentarium-digital-research-laboratory-for-medieval-manuscript-fragments
+        title: "Fragmentarium: Digital Research Laboratory for Medieval Manuscript Fragments"
+        url: https://fragmentarium.ms/
+        desc: Fragmentarium’s primary objective is to develop a digital library specialized for medieval manuscript fragment research. Although based on the many years of experience of e-codices — Virtual Manuscript Library of Switzerland , the Fragmentarium Digital Library has an international orientation.
+        tags:
+          - Art
+          - Biblical studies
+          - Catalog
+  - id: glasgow
+    name: University of Glasgow
+    city: Glasgow
+    country: United Kingdom
+    region: Europe
+    lat: 55.8717
+    lon: -4.2884
+    sites:
+      - id: glasgow-incunabula-project
+        title: Glasgow Incunabula Project
+        url: https://www.gla.ac.uk/myglasgow/incunabula/
+        desc: The Glasgow Incunabula Project seeks to provide a catalog of the over 1000 incunabula in the University of Glasgow Library’s collections. The project provides multiple access points for the early printed materials. On the website, one can find lists of incunabula by authors, printers, dates, annotators, languages, prices, and multiple other qualities.
+        tags:
+          - General reference
+          - Material Culture
+          - Blog
+      - id: mapping-metaphor-metaphor-map-of-old-english
+        title: "Mapping Metaphor: Metaphor Map of Old English"
+        url: https://mappingmetaphor.arts.gla.ac.uk/old-english/
+        desc: Mapping Metaphor is a project hosted by the University of Glasgow and represents the portion of the Mapping Metaphor project devoted particularly to the study of Old English.
+        tags:
+          - Early English Peoples
+          - Early English Studies
+          - Catalog
+      - id: models-of-authority-scottish-charters-and-the-emergence-of-government-1100-1250
+        title: "Models of Authority: Scottish Charters and the Emergence of Government 1100-1250"
+        url: https://www.modelsofauthority.ac.uk/
+        desc: Models of Authority is a joint research project by University of Glasgow, University of Cambridge, and King’s College, London. The project has brought together digital images of over 90 charters of particular import for the creation of Scottish government during the period 1100CE to 1250CE. The charters are held by a variety of institutions across the United Kingdom.
+        tags:
+          - Diplomacy
+          - Diplomatics
+          - Bibliography
+      - id: people-of-medieval-scotland-1093-1371
+        title: People of Medieval Scotland 1093-1371
+        url: https://www.poms.ac.uk/
+        desc: People of Medieval Scotland 1093-1371 is a research project administered by King’s College London, University of Glasgow, and University of Edinburgh. The project has created an online database of all Scottish people mentioned in the over 8600 extant documents from the period 1093CE to 1371CE, though names and documents extend into the early 15th century.
+        tags:
+          - Civil Law
+          - Crime
+          - Catalog
+      - id: recovering-the-earliest-english-language-in-scotland-evidence-from-place-names
+        title: "Recovering the Earliest English Language in Scotland: Evidence from place-names"
+        url: https://berwickshire-placenames.glasgow.ac.uk/links/
+        desc: Recovering the Earliest English Language in Scotland is a project that aims to uncover Old English place names in southern Scotland. Old English is the predecessor to both Middle English and Scots, and the project relies upon place names to provide evidence of the early Northumbrian dialect of the language.
+        tags:
+          - Early English Peoples
+          - Early English Studies
+          - Bibliography
+      - id: saints-in-scottish-place-names
+        title: Saints in Scottish Place-Names
+        url: https://saintsplaces.gla.ac.uk/
+        desc: Saints in Scottish Place-Names is a research project published by the University of Glasgow that seeks to catalog all the place names in Scotland derived from saints. The majority of the over 13,000 place names cataloged derive from the medieval period and from the many historical languages of Scotland, including Norse, Scots, Latin, and Gaelic.
+        tags:
+          - Folklore
+          - Geography
+          - Catalog
+      - id: the-romaunt-of-the-rose
+        title: The Romaunt of the Rose
+        url: http://www.memss.arts.gla.ac.uk/
+        desc: The Romaunt of the Rose project provides images and a side-by-side transcription of the Romance of the Rose from the University of Glasgow’s MS Hunter 409. The project also contains images of the library’s William Thynne’s 1532 edition of the Romance. Additionally, the website provides a description of the manuscript and a brief discussion of the text of the poem.
+        tags:
+          - Courtly Love
+          - French
+          - Digital Edition
+      - id: thesaurus-of-old-english
+        title: Thesaurus of Old English
+        url: https://oldenglishthesaurus.arts.gla.ac.uk
+        desc: Published by the University of Glasgow, the Thesaurus of Old English Project is an online resource that thematically arranges definitions of terms. Drawing from standard dictionaries of Old English, the project has created thematic entries that are cross referenced with one another. The project is fully searchable;
+        tags:
+          - Dictionaries
+          - Early English Peoples
+          - Catalog
+  - id: iceland
+    name: University of Iceland
+    city: Reykjavík
+    country: Iceland
+    region: Europe
+    lat: 64.1402
+    lon: -21.954
+    sites:
+      - id: icelandic-saga-map
+        title: Icelandic Saga Map
+        url: http://sagamap.hi.is/is/
+        desc: The Icelandic Saga Map project presents some thirty sagas from medieval Iceland with geotagged locations and images. The project aims to showcase the use landscape and eventually manuscript images alongside the places they represent. The project presents a geo-tagged map and is free to use.
+        tags:
+          - Geography
+          - Literature
+          - Bibliography
+  - id: iowa
+    name: University of Iowa
+    city: Iowa City
+    country: United States
+    region: North America
+    lat: 41.6311
+    lon: -91.5408
+    sites:
+      - id: feminae-medieval-women-and-gender-index
+        title: "Feminae: Medieval Women and Gender Index"
+        url: http://inpress.lib.uiowa.edu/feminae/Default.aspx
+        desc: Searchable bibliography/index of articles in over 500 journals, book reviews, and essays in books about women, sexuality, and gender during the middle ages published from c.1990 onwards. Excludes books by a single author (e.g., monographs). Many items include brief annotations. Some images also indexed.
+        tags:
+          - Agriculture
+          - Anticlericalism
+          - Bibliography
+  - id: kentucky
+    name: University of Kentucky
+    city: Lexington
+    country: United States
+    region: North America
+    lat: 38.0266
+    lon: -84.5047
+    sites:
+      - id: carolingian-canon-law
+        title: Carolingian Canon Law
+        url: "http://ccl.rch.uky.edu/\_\_"
+        desc: The Carolingian Canon Law project is a searchable, electronic rendition of works of canon law used by Carolingian readers. This project maps the extent of variation in “standard” legal texts known to Carolingian readers, and identifies particular points of variation.
+        tags:
+          - Law
+          - Religious Law
+          - Catalog
+      - id: electronic-beowulf
+        title: Electronic Beowulf
+        url: http://ebeowulf.uky.edu/
+        desc: The fifth edition of Electronic Beowulf is a free, online version of Electronic Beowulf that supersedes all previous editions. The online edition is designed to meet the needs of general readers, who require a full, line by line, translation;
+        tags:
+          - Early English Studies
+          - Literature
+          - Images
+  - id: manchester
+    name: University of Manchester
+    city: Manchester
+    country: United Kingdom
+    region: Europe
+    lat: 53.466
+    lon: -2.2331
+    sites:
+      - id: lexis-of-cloth-and-clothing-project
+        title: Lexis of Cloth and Clothing Project
+        url: http://lexisproject.arts.manchester.ac.uk/index.html
+        desc: Cloth and clothing have been integral to life for every person since civilization began. In the Middle Ages dress was an identifier of occupation, status, gender and ethnicity; textiles ranged through opulent, symbolic, utilitarian and recycled. Cloth production and international trade constituted a major sector of the economy of medieval Britain.
+        tags:
+          - Archaeology
+          - Art
+          - Bibliography
+  - id: marburg
+    name: University of Marburg
+    city: Marburg
+    country: Germany
+    region: Europe
+    lat: 50.8021
+    lon: 8.77
+    sites:
+      - id: handschriftencensus
+        title: Handschriftencensus
+        url: http://www.handschriftencensus.de/
+        desc: Handschriftencensus is a German-language web platform published by a team at the University of Marburg. The site functions as a directory for medieval German-language manuscripts from 750CE to 1520CE in libraries around the globe.
+        tags:
+          - Art
+          - Codicology
+          - Bibliography
+  - id: umich
+    name: University of Michigan
+    city: Ann Arbor
+    country: United States
+    region: North America
+    lat: 42.2942
+    lon: -83.71
+    sites:
+      - id: middle-english-dictionary
+        title: Middle English Dictionary
+        url: https://quod.lib.umich.edu/m/med/
+        desc: Welcome to the electronic Middle English Dictionary. The print MED, completed in 2001, has been described as “the greatest achievement in medieval scholarship in America.” Its 15,000 pages offer a comprehensive analysis of lexicon and usage for the period 1100-1500, based on the analysis of a collection of over three million citation slips, the largest collection of this kind a
+        tags:
+          - General reference
+          - Middle English
+          - Dictionary/Glossary
+  - id: umkc
+    name: University of Missouri–Kansas City
+    city: Kansas City
+    country: United States
+    region: North America
+    lat: 39.0342
+    lon: -94.578
+    sites:
+      - id: voigts-kurtz-search-program-for-etk-and-evk2-at-the-u-of-missouri-kansas-city
+        title: "eTK and eVK2: Thorndike and Kibre online (Voigts-Kurtz)"
+        url: http://cctr1.umkc.edu/cgi-bin/medievalacademy
+        desc: Three searchable databases for primary and secondary sources relating to the study of medieval science and medicine. The first, eTK, is a digital resource based on the print edition of Lynn Thorndike and Pearl Kibre, A Catalogue of Incipits of Scientific Writings in Latin (Cambridge UP, 1963) and its supplements;
+        tags:
+          - Cosmology
+          - Medicine
+          - Catalog
+  - id: navarra
+    name: University of Navarra
+    city: Pamplona
+    country: Spain
+    region: Europe
+    lat: 42.8125
+    lon: -1.6458
+    sites:
+      - id: corpus-thomisticum
+        title: Corpus Thomisticum
+        url: https://www.corpusthomisticum.org/
+        desc: "The Corpus Thomisticum project aims to provide scholars with a set of instruments of research on Thomas Aquinas, freely available via Internet. It has five parts: We choose Latin as the main language of the Corpus Thomisticum, for every student of Thomas can read his original texts, which are in Latin indeed."
+        tags:
+          - Philosophy, Theology
+  - id: oklahoma
+    name: University of Oklahoma
+    city: Norman
+    country: United States
+    region: North America
+    lat: 35.196
+    lon: -97.4457
+    sites:
+      - id: manuscripts-of-lichfield-cathedral
+        title: Manuscripts of Lichfield Cathedral
+        url: https://lichfield.ou.edu/
+        desc: "The Manuscripts of Lichfield Cathedral Project presents digital surrogates and bibliography on two medieval manuscripts held in Lichfield Cathedral: the 9th-century St. Chad’s Gospels and the 15th-century Wycliffite New Testament."
+        tags:
+          - Biblical studies
+          - Clergy
+          - Bibliography
+  - id: oslo
+    name: University of Oslo
+    city: Oslo
+    country: Norway
+    region: Europe
+    lat: 59.9414
+    lon: 10.7228
+    sites:
+      - id: boethius-de-consolatione-philosophiae
+        title: "Boethius: De Consolatione Philosophiae"
+        url: https://www2.hf.uio.no/polyglotta/index.php?page=volume&vid=216
+        desc: "This synoptic edition of Boethius’ De Consolatione Philosophiae aims to provide to new readers with a text that is both accessible and enlightening: accessible in the sense that while the original Latin is provided, so is a modern English translation which may be read parallel to to the original."
+        tags:
+          - Philosophy, Theology
+          - "Text: Medieval"
+      - id: decretum-gratiani
+        title: Decretum Gratiani
+        url: https://gratian.gratian.org/
+        desc: The Decretum Gratiani project sets as its goal the creation of an edition of Gratian’s Decretum . Though it is unclear whether the final edition will be digital or on paper, the project as of 2020 provides a PDF of a draft of the text with caveats for its use. There is also a list of manuscript sigla of the Decretum that link to outside repositories.
+        tags:
+          - Government
+          - Latin
+          - Catalog
+  - id: ottawa
+    name: University of Ottawa
+    city: Ottawa
+    country: Canada
+    region: North America
+    lat: 45.4225
+    lon: -75.6834
+    sites:
+      - id: archives-de-litterature-du-moyen-age-arlima
+        title: Archives de littérature du Moyen Âge (ARLIMA)
+        url: https://www.arlima.net/
+        desc: Les Archives de littérature du Moyen Âge (ARLIMA) ont été fondées à l’intention des étudiants et chercheurs spécialistes du Moyen Âge, pour qui la constitution d’une bibliographie sur un auteur ou un texte est devenue une tâche de plus en plus ardue, en raison de la multiplication non seulement des publications mais également des outils bibliographiques imprimés et électronique
+        tags:
+          - Literature
+          - Bibliography
+  - id: oxford
+    name: University of Oxford
+    city: Oxford
+    country: United Kingdom
+    region: Europe
+    lat: 51.7548
+    lon: -1.2544
+    sites:
+      - id: bodleian-library-online-catalogues-of-western-manuscripts
+        title: Bodleian Library Online Catalogues of Western Manuscripts
+        url: http://www.bodley.ox.ac.uk/dept/scwmss/wmss/online/online.htm
+        desc: Includes descriptions of a portion of the Bodleian’s medieval holdings, providing shelfmark, summary of contents, language, origin, date, material, decoration (if any), and an image (.gif) of the Summary Catalog entry for each manuscript. Also provides many digitized versions of previously unpublished collection catalogs.
+        tags:
+          - Chivalry
+          - Classics, Humanism
+          - Catalog
+      - id: diamm-the-digital-image-archive-of-medieval-music
+        title: DIAMM (the Digital Image Archive of Medieval Music)
+        url: https://www.diamm.ac.uk/
+        desc: DIAMM (the Digital Image Archive of Medieval Music) is a leading resource for the study of medieval manuscripts. We present images and metadata for thousands of manuscripts on this website.
+        tags:
+          - Liturgy
+          - Manuscript Studies
+          - Catalog
+      - id: dictionary-of-medieval-latin-from-british-sources
+        title: Dictionary of Medieval Latin from British Sources
+        url: http://www.dmlbs.ox.ac.uk
+        desc: An Oxford-based research project, the Dictionary of Medieval Latin from British Sources is a dictionary of medieval Latin in the British Isles from 540CE to 1600CE based entirely on original research. Published through Brepolis, the online version presents the contents of the print dictionary in a searchable format.
+        tags:
+          - Dictionaries
+          - General reference
+          - Dictionary/Glossary
+      - id: digital-bodleian
+        title: Digital Bodleian
+        url: https://digital.bodleian.ox.ac.uk/
+        desc: The Bodleian Libraries’ collections are extraordinary and significant—both from a scholarly point of view and as material that has an historic and aesthetic richness that holds value for non-academic users.
+        tags:
+          - Manuscript Studies
+          - Images
+      - id: fontes-anglo-saxonici
+        title: Fontes Anglo-Saxonici
+        url: http://fontes.english.ox.ac.uk/
+        desc: "Fontes Anglo-Saxonici: A Register of Written Sources Used by Authors in Anglo-Saxon England is intended to identify all written sources which were incorporated, quoted, translated or adapted anywhere in English or Latin texts which were written in Anglo-Saxon England (i.e. England to 1066), or by Anglo-Saxons in other countries."
+        tags:
+          - Early English Studies
+          - Catalog
+      - id: oxford-cantigas-de-santa-maria-database
+        title: Oxford Cantigas de Santa Maria Database
+        url: https://csm.mml.ox.ac.uk/
+        desc: The Oxford Cantigas de Santa Maria project is a platform containing numerous resources for the study of the 13th-century poems and their musical notation. The 429 poems of the Cantigas are each given an entry and within each entry one can find a synopsis of the poem, description of the miniature, a list of associated miracles, and a bibliography for that poem.
+        tags:
+          - Art
+          - Iconography
+          - Audio Recording
+      - id: oxford-genizah-collection
+        title: Oxford Genizah Collection
+        url: https://genizah.bodleian.ox.ac.uk/
+        desc: The Oxford Genizah Collection contains some 4,000 fragments from the Cairo Genizah that were deposited in the Bodleian Library. The fragments cover a broad time period, from the 9th century to the 19th century. The online catalog is based on Neubauer and Cowley’s 1906 catalog and Cowley’s later 1926 catalog.
+        tags:
+          - Biblical studies
+          - Hebrew
+          - Catalog
+  - id: padua
+    name: University of Padua
+    city: Padua
+    country: Italy
+    region: Europe
+    lat: 45.4066
+    lon: 11.8774
+    sites:
+      - id: rialfri
+        title: RIALFrI
+        url: https://www.rialfri.eu/rialfriWP/
+        desc: RIALFri (Computerized Repository of Ancient Franco-Italian Literature) is a project that aims to bring together the corpus Franco-Italian literature found in the north of Italy and south of France from the 13th to 15th centuries. The project presents texts, images of manuscripts, and lists of manuscripts containing examples of the linguistically mixed style.
+        tags:
+          - French
+          - Linguisitcs
+          - Bibliography
+  - id: pittsburgh
+    name: University of Pittsburgh
+    city: Pittsburgh
+    country: United States
+    region: North America
+    lat: 40.4442
+    lon: -79.9625
+    sites:
+      - id: russian-genealogy
+        title: Rusian Genealogy
+        url: http://genealogy.obdurodon.org/
+        desc: Genealogies have been constructed and used for hundreds of years to help families understand their ancestry and more recently to help scholars understand the relationships between medieval people and families. The Rusian genealogical database offers an update on this traditional discipline.
+        tags:
+          - Genealogy
+          - Nobility, Gentry
+          - Catalog
+  - id: regensburg
+    name: University of Regensburg
+    city: Regensburg
+    country: Germany
+    region: Europe
+    lat: 49.0134
+    lon: 12.1016
+    sites:
+      - id: cantus-planus-at-university-of-regensburg
+        title: Cantus Planus at University of Regensburg
+        url: https://www.uni-regensburg.de/Fakultaeten/phil_Fak_I/Musikwissenschaft/cantus/index.htm
+        desc: Cantus Planus at the University of Regensburg presents a variety of tools and databases for the study of plainchant. The site offers a number of datafiles containing antiphons, responsories, and the texts of various liturgical books from across Europe.
+        tags:
+          - Clergy
+          - Liturgy
+          - Bibliography
+  - id: rochester
+    name: University of Rochester
+    city: Rochester
+    country: United States
+    region: North America
+    lat: 43.1299
+    lon: -77.6288
+    sites:
+      - id: teams
+        title: Middle English Text Series (METS)
+        url: http://d.lib.rochester.edu/teams
+        desc: The TEAMS Middle English Texts are published for TEAMS (The Consortium for the Teaching of the Middle Ages) in association with the University of Rochester by Medieval Institute Publications , Western Michigan University, Kalamazoo, Michigan. The General Editor of the series is Russell Peck of the University of Rochester.
+        tags:
+          - General reference
+          - Literature
+          - Catalog
+  - id: rostock
+    name: University of Rostock
+    city: Rostock
+    country: Germany
+    region: Europe
+    lat: 54.0887
+    lon: 12.14
+    sites:
+      - id: diccionario-del-espanol-medieval-electronico-demel
+        title: Diccionario del Español Medieval electrónico (DEMel)
+        url: https://demel.uni-rostock.de/
+        desc: "From project introduction: Based on the digitized data archive of the renowned Diccionario del Español Medieval (DEM) , the DEM el provides access to over 31,000 lemmas with about 650,000 attestations."
+        tags:
+          - Dictionaries
+          - General reference
+          - Bibliography
+  - id: sheffield
+    name: University of Sheffield
+    city: Sheffield
+    country: United Kingdom
+    region: Europe
+    lat: 53.373
+    lon: -1.506
+    sites:
+      - id: manuscripts-of-the-west-midlands
+        title: Manuscripts of the West Midlands
+        url: https://www.dhi.ac.uk/mwm/
+        desc: Manuscripts of the West Midlands is an online catalog of the vernacular manuscript books of the West Midlands from c. 1300 to 1475. Created by a team at the University of Birmingham (UK), the project presents catalog entries of around 150 manuscripts associated with the region.
+        tags:
+          - French
+          - Literature
+          - Catalog
+      - id: the-migration-of-faith-clerical-exile-in-late-antiquity-325-600
+        title: "The Migration of Faith: Clerical Exile in Late Antiquity, 325-600"
+        url: "https://blog.clericalexile.org/ "
+        desc: The Migration of Faith project presents over 400 cases and 1100 people who experienced clerical exile in late antiquity. The project draws upon a wide range of sources to present the cases in a database, an interactive map, and a network map. The project also makes its data freely downloadable and usable under a Creative Commons license.
+        tags:
+          - Church Fathers
+          - Clergy
+          - Bibliography
+  - id: southampton
+    name: University of Southampton
+    city: Southampton
+    country: United Kingdom
+    region: Europe
+    lat: 50.9342
+    lon: -1.3975
+    sites:
+      - id: cpi-conductus-cantum-pulcriorem-invenire
+        title: "CPI: Conductus, Cantum pulcriorem invenire"
+        url: https://catalogue.conductus.ac.uk/#/
+        desc: CPI is a database of conductus, sacred but non-liturgical chants used in the processions; conductus were especially popular in France from the 12th to the 13th century. The database is presented in a column arrangement through which one can search by conductus, manuscript, form, “syllabic/melismatic,” and the stanzas transmitted.
+        tags:
+          - Clergy
+          - Literature
+          - Catalog
+      - id: medieval-soldier-database
+        title: Medieval Soldier Database
+        url: http://www.medievalsoldier.org
+        desc: The Soldier in Medieval England originated from a major project funded by the Arts and Humanities Research Council (AHRC).
+        tags:
+          - Maritime
+          - Travel, Pilgrimage
+          - Catalog
+      - id: refrain
+        title: REFRAIN
+        url: http://refrain.ac.uk/
+        desc: A searchable database of medieval refrains, or fragments of music or text that circulated between songs of various types during the thirteenth century.
+        tags:
+          - Chivalry
+          - Courtly Love
+          - Searchable Database
+  - id: standrews
+    name: University of St Andrews
+    city: St Andrews
+    country: United Kingdom
+    region: Europe
+    lat: 56.3399
+    lon: -2.8118
+    sites:
+      - id: monastic-matrix-a-scholarly-resource-for-the-study-of-womens-religious-communities-from-400-to-1600-ce
+        title: "Monastic Matrix: A scholarly resource for the study of women’s religious communities from 400 to 1600 CE"
+        url: http://monasticmatrix.org
+        desc: Ongoing collection of texts (primary and secondary, in original and translation) and images of art and architecture related to religious women in medieval Europe. The site includes a repertory of over 3000 communities with links to related primary and secondary literature (Monasticon);
+        tags:
+          - Archaeology
+          - Art
+          - Dictionary/Glossary
+  - id: tennessee
+    name: University of Tennessee
+    city: Knoxville
+    country: United States
+    region: North America
+    lat: 35.9516
+    lon: -83.9309
+    sites:
+      - id: old-english-newsletter-bibliography-database
+        title: Old English Newsletter Bibliography Database
+        url: http://oenewsletter.org/OENDB/index.php
+        desc: Compiled by Roy Liuzza at the University of Tennessee, the OEN Bibliography Database is a searchable catalog of the annual Old English Newsletter bibliography, published annually from 1973 to 2009. Once users have registered for a free account, they can search the newsletters’ over 23,000 entries for topics related to the study of Old English.
+        tags:
+          - Cultural Studies
+          - Early English Studies
+          - Bibliography
+  - id: utaustin
+    name: University of Texas at Austin
+    city: Austin
+    country: United States
+    region: North America
+    lat: 30.2851
+    lon: -97.7339
+    sites:
+      - id: global-middle-ages-project
+        title: Global Middle Ages Project
+        url: http://globalmiddleages.org/
+        desc: The Global Middle Ages Project, or GMAP, aims to explore the whole world of the Middle Ages, from 500 to 1500CE, by exploring peoples, places, objects, and numerous other vectors for medieval research. The website functions as a clearinghouse for projects hosted by GMAP with links to a variety of digital humanities projects from scholars of various aspects of the Middle Ages.
+        tags:
+          - Archaeology
+          - Architecture
+          - Bibliography
+  - id: upvehu
+    name: University of the Basque Country
+    city: Vitoria-Gasteiz
+    country: Spain
+    region: Europe
+    lat: 42.8381
+    lon: -2.6737
+    sites:
+      - id: becerro-galicano-digital
+        title: Becerro Galicano Digital
+        url: http://www.ehu.eus/galicano/?l=en
+        desc: Published by the University of the Basque Country, the Becerro Galicano Digital project provides a digital edition, facsimile, and downloadable data derived from the cartulary. The Becerro Galicano is an extensive cartulary from the monastery of San Millan de la Cogolla, which is situated in the Rioja area on the border between Navarre and Castille.
+        tags:
+          - Clergy
+          - Codicology
+          - Bibliography
+  - id: verona
+    name: University of Verona
+    city: Verona
+    country: Italy
+    region: Europe
+    lat: 45.4384
+    lon: 10.9916
+    sites:
+      - id: alim-archivio-della-latinita-italiana-del-medioevo
+        title: ALIM (Archivio della latinità italiana del Medioevo)
+        url: http://www.alim.dfll.univr.it/
+        desc: Ongoing project to collect Latin texts written in Italy during the Middle Ages. The holdings are divided between literary (e.g. hagiography, philosophy, sermons, chronicles) and documentary (e.g. town statutes, papal bulls) works, and can be searched or browsed by period, location, author, genre, prose, or verse.
+        tags:
+          - Clergy
+          - Courtly Love
+          - "Text: Medieval"
+  - id: uva
+    name: University of Virginia
+    city: Charlottesville
+    country: United States
+    region: North America
+    lat: 38.0411
+    lon: -78.5055
+    sites:
+      - id: learning-old-english
+        title: Learning Old English
+        url: http://faculty.virginia.edu/OldEnglish/
+        tags:
+          - Early English Studies
+          - Teaching Resources
+  - id: waterloo
+    name: University of Waterloo
+    city: Waterloo
+    country: Canada
+    region: North America
+    lat: 43.4702
+    lon: -80.5452
+    sites:
+      - id: alberti-magni-e-corpus
+        title: Alberti Magni e-corpus
+        url: http://albertusmagnus.uwaterloo.ca
+        desc: "The aim of the Alberti Magni e-corpus project is to support research on Albert the Great by providing scholars the possibility: 1) to download image files of Albert’s works that can be found in editions no longer covered by copyright laws;"
+        tags:
+          - Philosophy, Theology
+          - Theology
+          - Images
+      - id: cantus-index
+        title: Cantus Index
+        url: http://cantusindex.org/
+        desc: Cantus Index is a catalogue of chant texts and melodies for Office and Mass . Multiple online medieval music databases have been connected together through unique “Cantus ID numbers”. Chant texts and melodies can be searched on this Cantus Index website, and matches in any of the partner databases will be returned.
+        tags:
+          - Manuscript Studies
+          - Monasticism
+          - Manuscripts/Facsimiles
+      - id: margot
+        title: MARGOT
+        url: https://uwaterloo.ca/margot/
+        desc: "From the project: “MARGOT is a long-term research project devoted to publishing fully searchable editions of either generally inaccessible texts from the French Middle Ages and the Early Modern period (the Ancien Régime) or of texts in connection with a specific project from the same time period.” MARGOT contains a number of other DH projects, including CANTUS, a database of me"
+        tags:
+          - Art
+          - French
+          - Bibliography
+  - id: wisconsin
+    name: University of Wisconsin–Madison
+    city: Madison
+    country: United States
+    region: North America
+    lat: 43.0803
+    lon: -89.431
+    sites:
+      - id: old-english-poetry-in-facsimile-project
+        title: Old English Poetry in Facsimile Project
+        url: https://oepoetryfacsimile.org/
+        desc: "The premise of the Old English Poetry in Facsimile project is simple: produce a comprehensive collection of open-access, scholarly and rigorous digital facsimile editions that present digital manuscript images, transcriptions and translations of Old English poetry all in one place, to better allow people to study and explore these works."
+        tags:
+          - Codicology
+          - Diplomatics
+          - Catalog
+  - id: york
+    name: University of York
+    city: York
+    country: United Kingdom
+    region: Europe
+    lat: 53.9454
+    lon: -1.0315
+    sites:
+      - id: corpus-vitrearum-medii-aevi-cvma
+        title: Corpus Vitrearum Medii Aevi (CVMA)
+        url: http://www.cvma.ac.uk/index.html
+        desc: A searchable archive of over 25,000 images of medieval stained glass in Great Britain, as well as the Birkin Haward collection of Victorian stained glass in Norfolk. The archive may be browsed by county, location, or CVMA inventory number, and searched by building type, part of church, named chapel or window, date, subject, and many others.
+        tags:
+          - Archaeology
+          - Art
+          - Catalog
+      - id: digital-index-of-middle-english-verse
+        title: Digital Index of Middle English Verse
+        url: https://www.dimev.net/
+        desc: The DIMEV is An Open-Access, Digital Edition of the Index of Middle English Verse, b ased on the Index of Middle English Verse (1943) and its Supplement (1965). The DIMEV provides transcriptions of the first two and last two lines of each witness of each Middle English verse text (i.e., for all witnesses for which this data has thus far been collected).
+        tags:
+          - Middle English
+          - Poetry
+          - Catalog
+      - id: englands-immigrants-1330-1550-resident-aliens-in-the-late-middle-ages
+        title: "England’s Immigrants 1330-1550: Resident Aliens in the Late Middle Ages"
+        url: https://www.englandsimmigrants.com/
+        desc: “England’s Immigrants 1330-1550” is a fully-searchable database containing over 64,000 names of people known to have migrated to England during the period of the Hundred Years’ War and the Black Death, the Wars of the Roses and the Reformation.
+        tags:
+          - Immigration
+          - Catalog
+      - id: the-york-toronto-helsinki-parsed-corpus-of-old-english-prose-ycoe
+        title: York-Toronto-Helsinki Parsed Corpus of Old English Prose (YCOE)
+        url: http://www-users.york.ac.uk/~lang22/YCOE/YcoeHome.htm
+        desc: The York-Toronto-Helsinki Parsed Corpus of Old English Prose (YCOE) is a 1.5 million word syntactically-annotated corpus.
+        tags:
+          - Early English Studies
+          - "Text: Medieval"
+      - id: yorks-archbishops-registers-revealed
+        title: York’s Archbishops’ Registers Revealed
+        url: https://archbishopsregisters.york.ac.uk/home_page/index
+        desc: "From the creators: York’s Archbishops Registers Revealed provides free access to over 20,000 images of Registers produced by the Archbishops of York, 1225-1650, in addition to a growing searchable index of names, subjects, places and organisations."
+        tags:
+          - Clergy
+          - Codicology
+          - Catalog
+  - id: vaticanarchive
+    name: Vatican Apostolic Archive
+    city: Vatican City
+    country: Vatican City
+    region: Europe
+    lat: 41.9035
+    lon: 12.4528
+    sites:
+      - id: archivio-segreto-vaticano-the-papal-archives
+        title: "Archivio Segreto Vaticano: The Papal Archives"
+        url: http://www.archiviosegretovaticano.va/content/archiviosegretovaticano/en.html
+        desc: An informational site that provides descriptions of and guide to the holdings of the Archivio Segreto Vaticano (ASV) and its publications, including a history of the archive and procedures for consultation or requests for photographic or digital reproductions of any holdings. Descriptions of the major projects are accompanied by images of representative manuscripts.
+        tags:
+          - Diplomatics
+          - Manuscript Studies
+          - Catalog
+  - id: wakeforest
+    name: Wake Forest University
+    city: Winston-Salem
+    country: United States
+    region: North America
+    lat: 36.1339
+    lon: -80.2756
+    sites:
+      - id: the-rulers-of-venice-1332-1524
+        title: Rulers of Venice, 1332-1524
+        url: http://rulersofvenice.org/main
+        desc: "A searchable database of noble officeholders in the city of Venice from 1332-1524, drawn from the nine registers of the Segretario alle Voci, and elections to the Senate, the Council of Ten, and the Great Council, and originally published as Rulers of Venice, 1332-1524: Interpretations, Methods, Database (Renaissance Society of America, 2007)."
+        tags:
+          - Government
+          - Nobility, Gentry
+          - Downloadable data
+  - id: wmu
+    name: Western Michigan University
+    city: Kalamazoo
+    country: United States
+    region: North America
+    lat: 42.2833
+    lon: -85.6103
+    sites:
+      - id: teams-teaching-association-for-medieval-studies
+        title: TEAMS (Teaching Association for Medieval Studies)
+        url: https://teams-medieval.org/
+        desc: TEAMS was originally founded as a committee of the Medieval Academy of America to develop new ways to support the teaching activities of its members.
+        tags:
+          - Biblical studies
+          - Literature
+          - E-book
+  - id: wiglaf
+    name: Wiglaf (Aaron Macks)
+    city: Boston
+    country: United States
+    region: North America
+    lat: 42.3601
+    lon: -71.0589
+    sites:
+      - id: recently-digitized-manuscripts-from-the-bav
+        title: Recently Digitized Manuscripts from the BAV
+        url: https://www.wiglaf.org/vatican/
+        desc: A blog with weekly entries detailing the manuscripts digitized by the Vatican Libraries in the preceding week. It also includes listings by fond/collection as well as specific ad-hoc collections and a basic search engine. Entries for new manuscripts go back to 2018.
+        tags:
+          - Manuscript Studies
+          - Material Culture
+          - Blog
+  - id: yorku
+    name: York University
+    city: Toronto
+    country: Canada
+    region: North America
+    lat: 43.7742
+    lon: -79.5047
+    sites:
+      - id: e-clavis-christian-apocrypha
+        title: "e-Clavis: Christian Apocrypha"
+        url: https://www.nasscal.com/e-clavis-christian-apocrypha/
+        desc: e-Clavis is a bibliography of Christian apocrypha compiled in a list format, which users can use to find source material. The website is free to use under a Creative Commons license.
+        tags:
+          - Church Fathers
+          - Conversion
+          - Bibliography
