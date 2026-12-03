@@ -689,7 +689,7 @@
     }
 
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'light' ? '#bbb8af' : '#080d17');
+    if (meta) meta.setAttribute('content', next === 'light' ? '#e5e2da' : '#080d17');
 
     if (els.themeToggle) {
       const toLight = next === 'dark';

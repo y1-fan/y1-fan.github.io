@@ -78,15 +78,15 @@
 }
 
 :root[data-theme="light"] {
-  --paper: #bbb8af;
-  --paper-2: #b0ada4;
-  --paper-rgb: 187, 184, 175;
+  --paper: #e5e2da;
+  --paper-2: #dbd7ce;
+  --paper-rgb: 229, 226, 218;
   --card: rgba(252, 250, 245, 0.62);
   --card-rgb: 252, 250, 245;
   /* Controls are frosted paper, not white slabs: the paper's own colour held at
      little more than half, so the blur does the work of separating them. */
-  --chip: rgba(187, 184, 175, 0.55);
-  --chip-strong: rgba(187, 184, 175, 0.78);
+  --chip: rgba(229, 226, 218, 0.55);
+  --chip-strong: rgba(229, 226, 218, 0.78);
   --ink: #12161c;
   --ink-soft: #363b44;
   /* The grey paper costs about four steps of contrast, so the secondary inks

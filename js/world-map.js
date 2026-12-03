@@ -57,7 +57,7 @@
   // Terminator palette: paper and land for the lit half, deep paper for the
   // night half, and the two twilight bands requested for dawn and dusk.
   const SKY = {
-    day: hexToRgb('#BBB8AF'),
+    day: hexToRgb('#E5E2DA'),
     night: hexToRgb('#080D17'),
     dawn: hexToRgb('#AED2EA'),
     dusk: hexToRgb('#F3C599'),
