@@ -1,0 +1,1153 @@
+/**
+ * [INPUT]: none (design tokens only)
+ * [OUTPUT]: the visual system for both stages, the topbar toggles, tooltip, side panel and HUD
+ * [POS]: stylesheet for index.html; heat colors mirror HEAT in js/world-map.js
+ * [PROTOCOL]: Update this header on change, then check CLAUDE.md
+ */
+/* Literata ships from the workspace as the site's sole text face.
+   Real regular / bold and their italics; the stacks below carry CJK and symbols. */
+@font-face {
+  font-family: "Literata";
+  src: url("../assets/fonts/literata-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("../assets/fonts/literata-italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("../assets/fonts/literata-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("../assets/fonts/literata-bold-italic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Dark is the default; html[data-theme="light"] overrides the same tokens.
+   The heat ramp is duplicated in PALETTES (js/world-map.js) — keep them in sync. */
+:root {
+  --paper: #080d17;
+  --paper-2: #0b1220;
+  --paper-rgb: 8, 13, 23;
+  --card: rgba(10, 16, 28, 0.62);
+  --card-rgb: 10, 16, 28;
+  /* Small chrome surfaces (search pill, round toggles) sit a step above the paper. */
+  --chip: rgba(8, 13, 23, 0.55);
+  --chip-strong: rgba(8, 13, 23, 0.78);
+  --ink: #eceae3;
+  --ink-soft: #c8c4ba;
+  --muted: #9095a0;
+  --faint: #626773;
+  --line: rgba(236, 234, 227, 0.1);
+  --line-strong: rgba(236, 234, 227, 0.2);
+  --wash: rgba(255, 255, 255, 0.06);
+  --wash-strong: rgba(255, 255, 255, 0.13);
+  --wash-soft: rgba(255, 255, 255, 0.05);
+  --ring: rgba(8, 13, 23, 0.9);
+  --select: rgba(199, 67, 50, 0.26);
+  --grain-opacity: 0.18;
+  --scroll-thumb: rgba(255, 255, 255, 0.18);
+  --heat-1: #c74332;
+  --heat-2: #e88745;
+  --heat-3: #f5c75e;
+  --heat-4: #f4e2b2;
+  --heat-5: #ddebfa;
+  --heat-6: #91b9f2;
+  --heat-7: #5289dc;
+  --accent: #c74332;
+  --serif: "Literata", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", Georgia, serif;
+  --sans: "Literata", "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --shadow-panel: 0 48px 90px -50px rgba(0, 0, 0, 0.86), 0 2px 10px rgba(0, 0, 0, 0.42);
+  --shadow-tip: 0 30px 60px -34px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.42);
+  --shadow-search: 0 12px 34px -24px rgba(0, 0, 0, 0.78);
+  --shadow-search-focus: 0 16px 40px -26px rgba(0, 0, 0, 0.85);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --paper: #bbb8af;
+  --paper-2: #b0ada4;
+  --paper-rgb: 187, 184, 175;
+  --card: rgba(252, 250, 245, 0.62);
+  --card-rgb: 252, 250, 245;
+  /* Controls are frosted paper, not white slabs: the paper's own colour held at
+     little more than half, so the blur does the work of separating them. */
+  --chip: rgba(187, 184, 175, 0.55);
+  --chip-strong: rgba(187, 184, 175, 0.78);
+  --ink: #12161c;
+  --ink-soft: #363b44;
+  /* The grey paper costs about four steps of contrast, so the secondary inks
+     carry their own weight here instead of borrowing the old cream values. */
+  --muted: #4c525c;
+  --faint: #61666f;
+  --line: rgba(18, 22, 28, 0.12);
+  --line-strong: rgba(18, 22, 28, 0.26);
+  --wash: rgba(18, 22, 28, 0.05);
+  --wash-strong: rgba(18, 22, 28, 0.11);
+  --wash-soft: rgba(18, 22, 28, 0.04);
+  --ring: rgba(252, 250, 245, 0.94);
+  --select: rgba(199, 67, 50, 0.18);
+  --grain-opacity: 0.1;
+  --scroll-thumb: rgba(18, 22, 28, 0.2);
+  --heat-1: #c74332;
+  --heat-2: #e88745;
+  --heat-3: #f5c75e;
+  --heat-4: #f4e2b2;
+  --heat-5: #ddebfa;
+  --heat-6: #91b9f2;
+  --heat-7: #5289dc;
+  --accent: #c74332;
+  --shadow-panel: 0 40px 80px -52px rgba(40, 34, 20, 0.5), 0 2px 10px rgba(40, 34, 20, 0.12);
+  --shadow-tip: 0 26px 54px -32px rgba(40, 34, 20, 0.45), 0 2px 8px rgba(40, 34, 20, 0.1);
+  --shadow-search: 0 10px 30px -24px rgba(40, 34, 20, 0.4);
+  --shadow-search-focus: 0 14px 36px -26px rgba(40, 34, 20, 0.45);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+/* Author display rules below would otherwise beat the hidden attribute. */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background 0.3s, color 0.3s;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+::selection { background: var(--select); }
+
+/* The map now fills the viewport; fade its bottom edge so the HUD stays legible. */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  height: 116px;
+  pointer-events: none;
+  background: linear-gradient(to top,
+    rgba(var(--paper-rgb), 0.94),
+    rgba(var(--paper-rgb), 0.55) 55%,
+    rgba(var(--paper-rgb), 0));
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+body.terminator::after {
+  opacity: 0;
+}
+
+/* In terminator mode a page-wide scrim would wash out whichever half is
+   underneath, so the chrome text inverts whatever colour sits below it. */
+body.terminator .topbar::before { opacity: 0; }
+body.terminator .brand-mark,
+body.terminator .brand-text strong,
+body.terminator .brand-text em,
+body.terminator .hint,
+body.terminator .legend-title,
+body.terminator .counter {
+  text-shadow: none;
+}
+
+/* Outside terminator mode the chrome ink is flat: pure white on the dark
+   paper, pure black on the light paper. */
+body:not(.terminator) .brand-mark,
+body:not(.terminator) .brand-text strong,
+body:not(.terminator) .brand-text em,
+body:not(.terminator) .hint,
+body:not(.terminator) .legend,
+body:not(.terminator) .legend-title,
+body:not(.terminator) .counter {
+  color: #FFFFFF;
+}
+:root[data-theme="light"] body:not(.terminator) .brand-mark,
+:root[data-theme="light"] body:not(.terminator) .brand-text strong,
+:root[data-theme="light"] body:not(.terminator) .brand-text em,
+:root[data-theme="light"] body:not(.terminator) .hint,
+:root[data-theme="light"] body:not(.terminator) .legend,
+:root[data-theme="light"] body:not(.terminator) .legend-title,
+:root[data-theme="light"] body:not(.terminator) .counter {
+  color: #000000;
+}
+
+/* The terminator swaps chrome ink and drops the scrims; ease both so the
+   switch reads as one transition with the map rather than a jump. */
+.brand-mark,
+.brand-text strong,
+.brand-text em,
+.hint,
+.legend,
+.legend-title,
+.counter {
+  transition: color 0.5s ease, text-shadow 0.5s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ----------------------------------------------------------------------
+   Stage
+   ---------------------------------------------------------------------- */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  transition: transform 0.9s var(--ease);
+  touch-action: none;
+}
+.scene canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.scene.is-dragging canvas { cursor: grabbing; }
+.scene.is-pointing canvas { cursor: pointer; }
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+}
+
+/* ----------------------------------------------------------------------
+   Top bar
+   ---------------------------------------------------------------------- */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 34px;
+  pointer-events: none;
+}
+.topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 92px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    rgba(var(--paper-rgb), 0.94),
+    rgba(var(--paper-rgb), 0.6) 58%,
+    rgba(var(--paper-rgb), 0));
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+.topbar > * { pointer-events: auto; }
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  min-width: 0;
+}
+/* One slot, two stages: the resource index on the atlas, an empty seat in the
+   sky. The slot never disappears, so a stage change can fade it instead of popping. */
+.stage-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.topbar-right,
+.stage-slot,
+.legend,
+.hint,
+.hud-right { transition: opacity 0.26s linear; }
+body.stage-swapping .topbar-right,
+body.stage-swapping .stage-slot,
+body.stage-swapping .legend,
+body.stage-swapping .hint,
+body.stage-swapping .hud-right {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand-mark { width: 30px; height: 30px; color: var(--ink); opacity: 0.9; }
+.brand-mark svg { width: 100%; height: 100%; display: block; }
+.brand-text { display: flex; flex-direction: column; gap: 3px; }
+.brand-text strong {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  line-height: 1;
+}
+.brand-text em {
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  line-height: 1;
+  /* The lockup is measured and tracked to the wordmark; a wrap would break both. */
+  white-space: nowrap;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 316px;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  box-shadow: var(--shadow-search);
+  transition: width 0.45s var(--ease), background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.search:focus-within {
+  width: 372px;
+  background: var(--chip-strong);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-search-focus);
+}
+.search-icon { width: 16px; height: 16px; flex: none; color: var(--muted); }
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+.search input::placeholder { color: var(--faint); }
+.search input::-webkit-search-cancel-button { display: none; }
+.search-kbd {
+  flex: none;
+  font-family: var(--sans);
+  font-size: 9px;
+  line-height: 1;
+  color: var(--faint);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 5px;
+}
+.search:focus-within .search-kbd { display: none; }
+.search-clear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+.search-clear:hover { background: var(--wash-strong); color: var(--ink); }
+.search-clear[hidden] { display: none; }
+.search-clear svg { width: 12px; height: 12px; }
+
+/* Round toggles: stage, theme and terminator share one frame. */
+.round-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--chip);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  color: var(--muted);
+  transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.35s var(--ease);
+}
+.round-toggle:hover {
+  color: var(--ink);
+  background: var(--chip-strong);
+  border-color: var(--line-strong);
+  transform: rotate(-14deg);
+}
+.round-toggle svg { width: 16px; height: 16px; display: block; }
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+.stage-toggle[aria-pressed="true"],
+.terminator-toggle[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.stage-toggle[aria-pressed="true"]:hover,
+.terminator-toggle[aria-pressed="true"]:hover {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* One ink per theme for every control, with or without the terminator: white on
+   the dark paper, black on the light one. The stage and terminator toggles stay
+   accent when pressed, because that red is the only cue that either mode is on. */
+.search,
+.search input,
+.search-icon,
+.search-kbd,
+.search-clear,
+.round-toggle { color: #FFFFFF; }
+.search input::placeholder { color: currentColor; opacity: 0.85; }
+:root[data-theme="light"] .search,
+:root[data-theme="light"] .search input,
+:root[data-theme="light"] .search-icon,
+:root[data-theme="light"] .search-kbd,
+:root[data-theme="light"] .search-clear,
+:root[data-theme="light"] .round-toggle { color: #000000; }
+:root[data-theme="light"] .stage-toggle[aria-pressed="true"],
+:root[data-theme="light"] .terminator-toggle[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* In the sky the resource index has no subject. */
+body.stage-sky .topbar-index { display: none; }
+
+/* The index is a menu action, not a tilted ornament: it keeps its frame still. */
+.topbar-index:hover { transform: none; }
+
+/* ----------------------------------------------------------------------
+   Eyebrow type used by the side panel
+   ---------------------------------------------------------------------- */
+.eyebrow {
+  margin: 0;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1.4;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+
+/* ----------------------------------------------------------------------
+   HUD
+   ---------------------------------------------------------------------- */
+.hud {
+  position: fixed;
+  left: 34px;
+  right: 34px;
+  bottom: 24px;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 20px;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+.hud > * { pointer-events: auto; }
+body.panel-open .hud { opacity: 0.45; }
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.legend-title {
+  padding-right: 10px;
+  border-right: 1px solid var(--line);
+  letter-spacing: 0.12em;
+  color: var(--faint);
+}
+.legend-scale {
+  display: block;
+  width: 64px;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg,
+    var(--heat-1),
+    var(--heat-2),
+    var(--heat-3),
+    var(--heat-4),
+    var(--heat-5),
+    var(--heat-6),
+    var(--heat-7));
+}
+/* Seven classes read cool to hot, left to right, with the palette itself. */
+.legend-classes {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.legend-class {
+  display: inline-flex;
+  align-items: center;
+}
+.legend-class i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.legend-mono {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.hint {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+.hint span { padding: 0 4px; opacity: 0.6; }
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+}
+.counter {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------------------
+   Side panel
+   ---------------------------------------------------------------------- */
+.panel {
+  position: fixed;
+  top: 94px;
+  left: 26px;
+  bottom: 26px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  width: 404px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  backdrop-filter: blur(22px) saturate(1.15);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  box-shadow: var(--shadow-panel);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-18px);
+  transition: opacity 0.45s var(--ease), transform 0.55s var(--ease), visibility 0s linear 0.55s;
+}
+.panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition: opacity 0.45s var(--ease), transform 0.55s var(--ease), visibility 0s;
+}
+
+/* Inside the info boxes every label is either pure white or pure black. The glass
+   behind them is mid-tone, so the greys of the page would only cost contrast. */
+.panel,
+.tip {
+  --ink: #FFFFFF;
+  --ink-soft: #FFFFFF;
+  --muted: #FFFFFF;
+  --faint: #FFFFFF;
+  color: #FFFFFF;
+}
+:root[data-theme="light"] .panel,
+:root[data-theme="light"] .tip {
+  --ink: #000000;
+  --ink-soft: #000000;
+  --muted: #000000;
+  --faint: #000000;
+  color: #000000;
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 24px 16px;
+}
+.panel-heading { min-width: 0; }
+.panel-head h2 {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.panel-meta {
+  margin: 8px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.iconbtn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.iconbtn:hover { background: var(--wash-strong); color: var(--ink); border-color: var(--line-strong); }
+.iconbtn svg { width: 15px; height: 15px; }
+
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 20px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+.panel-body::-webkit-scrollbar { width: 6px; }
+.panel-body::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 99px;
+}
+.panel-body:focus { outline: none; }
+
+.panel-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--faint);
+}
+.foot-key {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.8;
+}
+
+/* institution blocks */
+.inst { padding: 18px 4px 4px; border-top: 1px solid var(--line); }
+.inst:first-child { border-top: 0; padding-top: 10px; }
+.inst h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+.inst-zh {
+  margin: 3px 0 0;
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: var(--faint);
+}
+.inst-meta {
+  margin: 6px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.inst-meta i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.inst-meta span { color: var(--faint); }
+
+.sites { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.site-link {
+  display: block;
+  padding: 12px 12px 11px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  text-decoration: none;
+  transition: background 0.22s, border-color 0.22s, transform 0.3s var(--ease);
+}
+.site-link:hover {
+  background: var(--wash);
+  border-color: var(--line);
+  transform: translateY(-1px);
+}
+.site-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.site-name { font-size: 14px; font-weight: 600; line-height: 1.45; letter-spacing: 0.01em; }
+.site-arrow {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  color: var(--faint);
+  transition: color 0.2s, transform 0.3s var(--ease);
+}
+.site-link:hover .site-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.site-zh {
+  margin: 3px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--faint);
+  overflow-wrap: anywhere;
+}
+.site-desc {
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.68;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.tags i {
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  background: var(--wash);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+/* search results */
+.results { list-style: none; margin: 4px 0 0; padding: 0; }
+.results li { border-bottom: 1px solid var(--line); }
+.results li:last-child { border-bottom: 0; }
+.result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 6px;
+  border-radius: 9px;
+  transition: background 0.2s;
+}
+.result:hover, .result.is-active { background: var(--wash); }
+.result-hit {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.result-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+  /* The ramp's white stop would vanish on the light card; a hairline keeps it. */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent), 0 0 0 3px var(--ring);
+}
+.result.is-active .result-dot { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent), 0 0 0 3px var(--card), 0 0 0 5px color-mix(in srgb, var(--c) 40%, transparent); }
+.result-main { min-width: 0; display: block; }
+.result-main b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.result-main small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.result-open {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.result-open:hover { background: var(--wash-strong); color: var(--ink); border-color: var(--line-strong); }
+.result-open svg { width: 12px; height: 12px; }
+
+.search-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 4px 6px 8px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+}
+.search-summary span { white-space: nowrap; }
+.search-summary b { color: var(--ink-soft); font-weight: 600; }
+
+.empty {
+  padding: 56px 16px 40px;
+  text-align: center;
+}
+.empty strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--line-strong);
+}
+.empty p {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.empty em { font-style: normal; color: var(--ink-soft); }
+
+/* star record */
+.star-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 4px 0;
+}
+.star-chip {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent), 0 0 0 3px var(--card);
+}
+.star-note {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.facts {
+  display: grid;
+  margin: 16px 4px 0;
+  border-top: 1px solid var(--line);
+}
+.facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.facts dt {
+  flex: none;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.facts dd {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.star-source {
+  margin: 18px 4px 0;
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: var(--faint);
+}
+
+/* catalog */
+.catalog-group { margin-top: 18px; }
+.catalog-group:first-child { margin-top: 4px; }
+.catalog-group h4 {
+  margin: 0 0 2px;
+  padding: 0 6px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+.catalog-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  border-radius: 0;
+  transition: background 0.2s;
+}
+.catalog-row:hover { background: var(--wash-soft); }
+.catalog-row:last-child { border-bottom: 0; }
+.catalog-row .dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.catalog-row .name { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 600; }
+.catalog-row .name small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 9.5px;
+  color: var(--faint);
+  letter-spacing: 0.03em;
+}
+.catalog-row .n { flex: none; font-size: 9.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+/* ----------------------------------------------------------------------
+   Tooltip
+   ---------------------------------------------------------------------- */
+.tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 18;
+  width: 330px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform;
+  transition: opacity 0.16s linear, visibility 0s linear 0.16s;
+}
+.tip.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.18s linear, visibility 0s;
+}
+.tip-inner {
+  padding: 15px 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  box-shadow: var(--shadow-tip);
+}
+.tip-meta {
+  margin: 0;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.tip-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.tip-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tip-list li:last-child { border-bottom: 0; }
+.tip-inst-dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.tip-inst-main { flex: 1; min-width: 0; }
+.tip-inst-main b {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tip-inst-main span {
+  display: block;
+  margin-top: 2px;
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tip-inst-n {
+  flex: none;
+  font-size: 9.5px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.tip-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 11px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+
+/* ----------------------------------------------------------------------
+   Responsive
+   ---------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .search { width: 272px; }
+  .search:focus-within { width: 320px; }
+  .hint { display: none; }
+  .hud { grid-template-columns: 1fr auto; }
+}
+
+@media (max-width: 860px) {
+  .topbar { padding: 16px 18px; gap: 12px; }
+  .topbar-left { gap: 16px; }
+  .brand-text em { display: none; }
+  .brand-mark { width: 26px; height: 26px; }
+  .search { width: 208px; height: 40px; padding: 0 12px; }
+  .search:focus-within { width: 250px; }
+  .search-kbd { display: none; }
+
+  .hud { left: 18px; right: 18px; bottom: 14px; grid-template-columns: auto auto; }
+  .hint { display: none; }
+  .legend { gap: 9px; }
+  .counter { display: none; }
+  body.panel-open .hud { opacity: 0; pointer-events: none; }
+
+  .panel {
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    max-height: 68vh;
+    border-radius: 20px;
+    transform: translateY(26px);
+  }
+  .panel.is-open { transform: translateY(0); }
+  .panel-head { padding: 18px 18px 12px; }
+  .panel-head h2 { font-size: 24px; margin-top: 6px; }
+  .panel-body { padding: 2px 14px 18px; }
+  .panel-foot { padding: 11px 18px; }
+
+  body.panel-open .scene { transform: translateY(-7vh); }
+  .tip { width: 300px; }
+}
+
+@media (max-width: 560px) {
+  /* Below 560 the wordmark, the search and three toggles only fit at their
+     compact sizes; the search keeps its width on focus rather than push them out. */
+  .topbar-right { gap: 8px; }
+  .search { width: 150px; height: 40px; padding: 0 10px; }
+  .search:focus-within { width: 150px; }
+  .round-toggle { width: 32px; height: 32px; }
+  .round-toggle svg { width: 14px; height: 14px; }
+}
+
+@media (max-width: 460px) {
+  .topbar { padding: 16px 14px; }
+  .brand-text { display: none; }
+  .topbar-right { gap: 6px; }
+  .search { width: 142px; padding: 0 10px; gap: 7px; }
+  .search:focus-within { width: 168px; }
+  .search input { font-size: 12px; }
+  .round-toggle { width: 32px; height: 32px; }
+  .round-toggle svg { width: 14px; height: 14px; }
+  .tip { width: calc(100vw - 28px); }
+  .legend { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 861px) {
+  .panel { top: 78px; }
+}

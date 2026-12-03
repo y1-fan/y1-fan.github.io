@@ -1,0 +1,362 @@
+# ERIDANE institution and resource data
+# New institution: copy one - id block; new resource: copy one item under sites.
+# Joint maintenance: use the same site id (or the same url) under different institutions.
+# Institution required: id, name, city, country, lat, lon, sites
+# Resource required: title, url
+# Institution optional: zh (Chinese note), metro, region; resource optional: id, zh (Chinese note), desc, tags
+institutions:
+  - id: uzh
+    name: University of Zurich
+    zh: 苏黎世大学
+    city: Zurich
+    country: Switzerland
+    region: Europe
+    lat: 47.3744
+    lon: 8.5481
+    sites:
+      - title: Epigraphik-Datenbank Clauss / Slaby
+        zh: EDCS · 拉丁铭文数据库
+        url: https://edcs.hist.uzh.ch/
+        desc: The world's largest database of Latin inscriptions, with more than 500,000 records searchable by province, date and material.
+        tags:
+          - Epigraphy
+          - Latin
+          - Ancient Rome
+  - id: khi
+    name: Kunsthistorisches Institut in Florenz
+    zh: KHI · 佛罗伦萨艺术史研究所
+    city: Florence
+    country: Italy
+    region: Europe
+    lat: 43.7774
+    lon: 11.2642
+    sites:
+      - id: kubikat
+        title: Kubikat · Union Catalogue of Art History
+        zh: Kubikat · 联合艺术史目录
+        url: https://www.kubikat.org/
+        desc: A bibliographic database for art history jointly maintained by KHI Florence, ZI Munich, DFK Paris and BHR Rome.
+        tags:
+          - Art History
+  - id: bzi
+    name: Zentralinstitut für Kunstgeschichte
+    zh: BZI · 慕尼黑中央艺术史研究所
+    city: Munich
+    country: Germany
+    region: Europe
+    lat: 48.1443
+    lon: 11.5665
+    sites:
+      - id: kubikat
+        title: Kubikat · Union Catalogue of Art History
+        zh: Kubikat · 联合艺术史目录
+        url: https://www.kubikat.org/
+        desc: A bibliographic database for art history jointly maintained by KHI Florence, ZI Munich, DFK Paris and BHR Rome.
+        tags:
+          - Art History
+  - id: dfk
+    name: Deutsches Forum für Kunstgeschichte Paris
+    zh: DFK · 巴黎德国艺术史论坛
+    city: Paris
+    country: France
+    region: Europe
+    lat: 48.867
+    lon: 2.3357
+    sites:
+      - id: kubikat
+        title: Kubikat · Union Catalogue of Art History
+        zh: Kubikat · 联合艺术史目录
+        url: https://www.kubikat.org/
+        desc: A bibliographic database for art history jointly maintained by KHI Florence, ZI Munich, DFK Paris and BHR Rome.
+        tags:
+          - Art History
+  - id: bhr
+    name: Bibliotheca Hertziana
+    zh: BHR · 罗马赫兹亚纳图书馆
+    city: Rome
+    country: Italy
+    region: Europe
+    lat: 41.906
+    lon: 12.4834
+    sites:
+      - id: kubikat
+        title: Kubikat · Union Catalogue of Art History
+        zh: Kubikat · 联合艺术史目录
+        url: https://www.kubikat.org/
+        desc: A bibliographic database for art history jointly maintained by KHI Florence, ZI Munich, DFK Paris and BHR Rome.
+        tags:
+          - Art History
+  - id: utokyo
+    name: 東京大学
+    zh: 东京大学
+    city: 東京
+    country: Japan
+    region: Asia
+    lat: 35.7133
+    lon: 139.7607
+    sites:
+      - id: genji
+        title: デジタル源氏物語
+        zh: 数字《源氏物语》
+        url: https://genji.lib.u-tokyo.ac.jp/
+        desc: 数字《源氏物语》项目汇集了众多《源氏物语》的资料。
+        tags:
+          - Japanese Literature
+  - id: hmml
+    name: Hill Museum & Manuscript Library
+    zh: HMML · 希尔博物馆暨手稿图书馆
+    city: Saint Paul
+    country: United States
+    region: North America
+    lat: 45.5815
+    lon: -93.1746
+    sites:
+      - id: readingRoom
+        title: HMML Reading Room
+        zh: HMML 阅读室
+        url: https://www.vhmml.org/readingRoom
+        desc: HMML Reading Room provides access to thousands of items in HMML's collections
+        tags:
+          - Manuscripts
+  - id: irht
+    name: Institut de recherche et d’histoire des textes
+    zh: IRHT · 文本研究与历史研究所
+    city: Paris
+    country: France
+    region: Europe
+    lat: 48.9118
+    lon: 2.3669
+    sites:
+      - id: arca
+        title: ARCA
+        url: https://arca.irht.cnrs.fr/
+        desc: Bibliothèque numérique de l’IRHT, répertoire des cotes de manuscrits, incunables et livres anciens conservés dans les bibliothèques du monde entier.
+        tags:
+          - Manuscripts
+  - id: vatlib
+    name: Biblioteca Apostolica Vaticana
+    zh: 梵蒂冈图书馆
+    city: Vatican City
+    country: Vatican City
+    region: Europe
+    lat: 41.9048
+    lon: 12.4552
+    sites:
+      - id: digivatlib
+        title: DigiVatLib
+        zh: 梵蒂冈图书馆数字图书馆
+        url: https://digi.vatlib.it/
+        desc: DigiVatLib is a digital library service. It provides free access to the Vatican Library’s digitized collections, manuscripts, incunabula, archival materials and inventories as well as graphic materials, coins and medals, printed materials (special projects).
+        tags:
+          - Manuscripts
+  - id: stgallen
+    name: Stiftsbibliothek St. Gallen
+    zh: 圣加仑修道院图书馆
+    city: St. Gallen
+    country: Switzerland
+    region: Europe
+    lat: 47.4228
+    lon: 9.3764
+    sites:
+      - id: ecodices
+        title: e-codices
+        url: https://www.e-codices.unifr.ch/
+        desc: The goal of e-codices is to provide free access to all medieval and a selection of modern manuscripts of Switzerland by means of a virtual library.
+        tags:
+          - Manuscripts
+  - id: mgh
+    name: Monumenta Germaniae Historica
+    zh: MGH · 德意志文献集成研究所
+    city: Munich
+    country: Germany
+    region: Europe
+    lat: 48.1479
+    lon: 11.5809
+    sites:
+      - id: claviscanonum
+        title: Clavis canonum
+        url: https://data.mgh.de/databases/clavis/wiki/index.php/Main_Page
+        desc: Selected Canon Law Collections, ca. 500–1234, Handbook and Database.
+        tags:
+          - Medieval History
+      - id: pseudoisidori
+        title: Projekt Pseudoisidor
+        url: https://www.pseudoisidor.mgh.de/
+        tags:
+          - Medieval 
+  - id: duke
+    name: Duke University
+    zh: 杜克大学
+    city: Durham
+    country: United States
+    region: North America
+    lat: 36.0014
+    lon: -78.9382
+    sites:
+      - id: greekmusic
+        title: Ancient Greek Music on Papyrus
+        url: https://people.duke.edu/~wj25/music%20site/
+        tags:
+          - Ancient Music
+  - id: dalhousie
+    name: Dalhousie University
+    zh: 达尔豪斯大学
+    city: Halifax
+    country: Canada
+    region: North America
+    lat: 44.6376
+    lon: -63.5917
+    sites:
+      - id: cantus
+        title: Cantus Database
+        url: https://cantusdatabase.org/
+        desc: Cantus is a database of chants and chant sources.
+        tags:
+          - Ancient Music
+  - id: wellcome
+    name: Wellcome Collection
+    zh: 惠康收藏馆
+    city: London
+    country: United Kingdom
+    region: Europe
+    lat: 51.5258
+    lon: -0.1339
+    sites:
+      - id: wellcomecollection
+        title: Wellcome Collection
+        url: https://wellcomecollection.org/
+        desc: Wellcome Collection is a free museum and library that aims to challenge how we all think and feel about health.
+        tags:
+          - History of Medicine
+  - id: KoelnLib
+    name: Erzbischöfliche Diözesan- und Dombibliothek Köln
+    zh: 科隆总主教教区暨大教堂图书馆
+    city: Cologne
+    country: Germany
+    region: Europe
+    lat: 50.9445
+    lon: 6.9522
+    sites:
+      - id: koelnlib
+        title: Erzbischöfliche Diözesan- und Dombibliothek Köln mit Bibliothek St. Albertus Magnus
+        url: https://www.dombibliothek-koeln.de/start/
+        tags:
+          - Manuscripts
+  - id: fudan
+    name: 复旦大学
+    city: 上海
+    country: China
+    region: Asia
+    lat: 31.2964
+    lon: 121.5035
+    sites:
+      - id: yinpu
+        title: 印譜文獻虛擬圖書館
+        url: https://yin.fudan.edu.cn/
+        desc: 復旦大學印譜文獻虛擬圖書館，目前已收錄 570 位印人、1742 種印譜，來自本館之收藏及同好之捐贈（如林氏松蔭軒、王氏蘭樓等）。今後將繼續網羅印譜資源，完善此集收藏、保存、整理、研究諸功能於一爐之大型數據庫。
+        tags:
+          - Chinese Literature
+  - id: galway
+    name: University of Galway
+    zh: 高威大学
+    city: Galway
+    country: Ireland
+    region: Europe
+    lat: 53.2749
+    lon: -9.0496
+    sites:
+      - id: cla
+        title: Earlier Latin Manuscripts
+        zh: 早期拉丁手稿
+        url: https://elmss.universityofgalway.ie/
+        desc: Our database is founded on E. A. Lowe's Codices Latini Antiquiores and thus focuses on non-documentary texts written before the year 800. All of the manuscripts in Lowe's corpus and its supplements will be found in our database, along with corrections by Lowe and later scholars.
+        tags:
+          - Latin
+          - Epigraphy
+          - Ancient Rome
+  - id: cambridge
+    name: University of Cambridge
+    zh: 剑桥大学
+    city: cambridge
+    country: United Kingdom
+    region: Europe
+    lat: 52.2043
+    lon: 0.1149
+    sites:
+      - id: digicam
+        title: Cambridge Digital Library
+        url: https://cudl.lib.cam.ac.uk/
+        tags:
+          - Newton
+  - id: dartmouth
+    name: Dartmouth College
+    zh: 达特茅斯学院
+    city: Hanover
+    country: United States
+    region: North America
+    lat: 43.7036
+    lon: -72.2899
+    sites: 
+      - id: dartmouthancientbookslab
+        title: Dartmouth Ancient Books Lab
+        url: https://sites.dartmouth.edu/ancientbooks/
+        tags:
+          - Paleography
+          - Papyrology
+          - Codicology
+  - id: upenn
+    name: University of Pennsylvania
+    zh: 宾夕法尼亚大学
+    city: Philadelphia
+    country: United States
+    region: North America
+    lat: 39.9522
+    lon: -75.1932
+    sites:
+      - id: sims
+        title: The Schoenberg Institute for Manuscript Studies
+        url: https://www.library.upenn.edu/sims
+        tags:
+          - Manuscripts
+  - id: stanford
+    name: Stanford University
+    zh: 斯坦福大学
+    city: Stanford
+    country: United States
+    region: North America
+    lat: 37.4275
+    lon: -122.1697
+    sites:
+      - id: digistanford
+        title: Stanford Digital Repository
+        url: https://purl.stanford.edu/
+        tags:
+          - Manuscripts
+  - id: escorial
+    name: Real Biblioteca del Monasterio de San Lorenzo de El Escorial
+    city: San Lorenzo de El Escorial
+    country: Spain
+    region: Europe
+    lat: 40.5887
+    lon: -4.1490
+    sites: 
+      - id: digiescorial
+        title: Real Biblioteca del Monasterio de San Lorenzo de El Escorial
+        url: https://rbme.patrimonionacional.es/s/rbme/page/inicio1
+        tags:
+          - Manuscripts
+  - id: utoronto
+    name: University of Toronto
+    city: Toronto
+    country: Canada
+    region: Europe
+    lat: 43.6629
+    lon: -79.3957
+    sites:
+      - id: obns
+        title: Old Books New Science
+        zh: 旧书新科学
+        url: https://oldbooksnewscience.com/
+        tags:
+          - Manuscripts
+    
