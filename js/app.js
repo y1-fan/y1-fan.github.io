@@ -13,6 +13,34 @@
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
   const REGION_ORDER = ['Europe', 'North America', 'East Asia', 'Southeast Asia & Oceania', 'Middle East & Africa', 'Latin America'];
 
+  // Shared-host platforms: hovering any site on one of these hosts lights every
+  // institution that has a site on the same platform, the way a shared site id
+  // already connects jointly maintained entries such as Kubikat.
+  const PLATFORM_HOSTS = new Set([
+    'arca.irht.cnrs.fr',
+    'e-codices.unifr.ch',
+    'manuscriptorium.com',
+    'manuscripta.at',
+    'search.digital-scriptorium.org',
+    'isos.dias.ie',
+    'diglib.hab.de',
+    'mmdc.nl',
+    'openn.library.upenn.edu',
+    'alvin-portal.org',
+    'internetculturale.it',
+    'handschriftenportal.de',
+    'erfgoedparels.be'
+  ]);
+
+  function platformForUrl(url) {
+    try {
+      const host = new URL(url).hostname.replace(/^www\./i, '').toLowerCase();
+      return PLATFORM_HOSTS.has(host) ? host : '';
+    } catch {
+      return '';
+    }
+  }
+
   const els = {
     scene: $('#scene'),
     brand: $('#brand'),
@@ -122,6 +150,7 @@
         site.tags = Array.isArray(site.tags) ? site.tags : [];
         site.id = site.id == null ? '' : String(site.id);
         site.key = site.id || site.url || site.title;
+        site.platform = site.platform ? String(site.platform) : platformForUrl(site.url);
       });
     });
 
@@ -922,6 +951,10 @@
     const instIds = new Set();
     if (filter.type === 'institution') {
       instIds.add(filter.id);
+    } else if (filter.type === 'platform') {
+      for (const inst of institutions) {
+        if (inst.sites.some((site) => site.platform === filter.key)) instIds.add(inst.id);
+      }
     } else if (filter.type === 'site') {
       for (const inst of institutions) {
         if (inst.sites.some((site) => site.key === filter.key)) instIds.add(inst.id);

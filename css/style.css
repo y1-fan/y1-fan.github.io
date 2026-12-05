@@ -35,6 +35,15 @@
   font-display: swap;
 }
 
+/* JSL Ancient carries the brand lockup: the ERIDANE wordmark and its subtitle. */
+@font-face {
+  font-family: "JSL Ancient";
+  src: url("../assets/fonts/jancient-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Dark is the default; html[data-theme="light"] overrides the same tokens.
    The heat ramp is duplicated in PALETTES (js/world-map.js) — keep them in sync. */
 :root {
@@ -312,23 +321,27 @@ body.stage-swapping .hud-right {
   text-decoration: none;
   color: var(--ink);
 }
-.brand-mark { width: 30px; height: 30px; color: var(--ink); opacity: 0.9; }
-.brand-mark svg { width: 100%; height: 100%; display: block; }
-.brand-text { display: flex; flex-direction: column; gap: 3px; }
+.brand-mark { width: 40px; height: 40px; color: var(--ink); opacity: 0.9; }
+.brand-mark svg,
+.brand-mark img { width: 100%; height: 100%; display: block; }
+/* JSL Ancient's ascent rides high in the line box, so the rendered glyphs sit
+   ~3px above the logo's optical centre even though the boxes are centred. */
+.brand-text { display: flex; flex-direction: column; gap: -3px; letter-spacing: normal; transform: translateY(3px); }
 .brand-text strong {
-  font-family: var(--serif);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  line-height: 1;
+  font-family: "JSL Ancient", var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 0.8;
 }
 .brand-text em {
+  font-family: "JSL Ancient", var(--serif);
   font-style: normal;
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: 15px;
+  letter-spacing: normal;
   color: var(--muted);
-  line-height: 1;
-  /* The lockup is measured and tracked to the wordmark; a wrap would break both. */
+  line-height: 0.9;
+  /* A wrap would split the two-line lockup. */
   white-space: nowrap;
 }
 
@@ -1087,7 +1100,7 @@ body.panel-open .hud { opacity: 0.45; }
   .topbar { padding: 16px 18px; gap: 12px; }
   .topbar-left { gap: 16px; }
   .brand-text em { display: none; }
-  .brand-mark { width: 26px; height: 26px; }
+  .brand-mark { width: 32px; height: 32px; }
   .search { width: 208px; height: 40px; padding: 0 12px; }
   .search:focus-within { width: 250px; }
   .search-kbd { display: none; }

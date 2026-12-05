@@ -17,6 +17,10 @@
       .replace(/"/g, '&quot;');
   }
 
+  function platformAttr(site) {
+    return site.platform ? ' data-platform="' + esc(site.platform) + '"' : '';
+  }
+
   function coord(lat, lon) {
     const ns = lat >= 0 ? 'N' : 'S';
     const ew = lon >= 0 ? 'E' : 'W';
@@ -52,7 +56,7 @@
   function siteMarkup(site) {
     return [
       '<li>',
-      '  <a class="site-link" data-site="' + esc(site.key) + '" href="' + esc(site.url) + '" target="_blank" rel="noopener">',
+      '  <a class="site-link" data-site="' + esc(site.key) + '"' + platformAttr(site) + ' href="' + esc(site.url) + '" target="_blank" rel="noopener">',
       '    <span class="site-top">',
       '      <span class="site-name">' + esc(site.title) + '</span>',
       '      <svg class="site-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -100,6 +104,11 @@
       nodes.body.addEventListener('pointermove', (e) => {
         const site = e.target.closest('[data-site]');
         if (site) {
+          const platform = site.getAttribute('data-platform');
+          if (platform) {
+            this._emitFilter({ type: 'platform', key: platform });
+            return;
+          }
           this._emitFilter({ type: 'site', key: site.getAttribute('data-site') });
           return;
         }
@@ -218,7 +227,7 @@
         const color = GA.heatColor(hits);
         return [
           '<li>',
-          '  <div class="result" data-cluster="' + esc(r.cluster.id) + '" data-site="' + esc(r.site.key) + '">',
+          '  <div class="result" data-cluster="' + esc(r.cluster.id) + '" data-site="' + esc(r.site.key) + '"' + platformAttr(r.site) + '>',
           '    <button class="result-hit" type="button" data-locate="' + esc(r.cluster.id) + '">',
           '      <span class="result-dot" style="--c:' + esc(color) + '"></span>',
           '      <span class="result-main">',
