@@ -64,7 +64,6 @@
     stageToggle: $('#stage-toggle'),
     themeToggle: $('#theme-toggle'),
     terminatorToggle: $('#terminator-toggle'),
-    hint: $('#hint'),
     legend: $('.legend'),
     legendTitle: $('#legend-title'),
     legendScale: $('#legend-scale'),
@@ -78,7 +77,7 @@
 
   const toneTargets = [
     els.brandStrong, els.brandEm, els.brandMark,
-    els.hint, els.legendTitle, els.counter
+    els.legendTitle, els.counter
   ].filter(Boolean);
 
   const THEME_KEY = 'orbis:theme';
@@ -870,9 +869,6 @@
     els.legendScale.hidden = sky;
     els.legendClasses.hidden = !sky || !spectral;
     els.legendMono.hidden = !sky || spectral;
-    els.hint.innerHTML = sky
-      ? 'Scroll to zoom <span>·</span> Drag to pan <span>·</span> Click a star'
-      : 'Scroll to zoom <span>·</span> Drag to pan <span>·</span> Click a hotspot';
     els.search.placeholder = sky ? 'Search the sky' : 'Search the atlas';
     if (els.legend) {
       els.legend.setAttribute('aria-label', sky

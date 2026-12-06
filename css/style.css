@@ -179,7 +179,6 @@ body.terminator .topbar::before { opacity: 0; }
 body.terminator .brand-mark,
 body.terminator .brand-text strong,
 body.terminator .brand-text em,
-body.terminator .hint,
 body.terminator .legend-title,
 body.terminator .counter {
   text-shadow: none;
@@ -190,7 +189,6 @@ body.terminator .counter {
 body:not(.terminator) .brand-mark,
 body:not(.terminator) .brand-text strong,
 body:not(.terminator) .brand-text em,
-body:not(.terminator) .hint,
 body:not(.terminator) .legend,
 body:not(.terminator) .legend-title,
 body:not(.terminator) .counter {
@@ -199,7 +197,6 @@ body:not(.terminator) .counter {
 :root[data-theme="light"] body:not(.terminator) .brand-mark,
 :root[data-theme="light"] body:not(.terminator) .brand-text strong,
 :root[data-theme="light"] body:not(.terminator) .brand-text em,
-:root[data-theme="light"] body:not(.terminator) .hint,
 :root[data-theme="light"] body:not(.terminator) .legend,
 :root[data-theme="light"] body:not(.terminator) .legend-title,
 :root[data-theme="light"] body:not(.terminator) .counter {
@@ -211,7 +208,6 @@ body:not(.terminator) .counter {
 .brand-mark,
 .brand-text strong,
 .brand-text em,
-.hint,
 .legend,
 .legend-title,
 .counter {
@@ -303,12 +299,10 @@ body:not(.terminator) .counter {
 .topbar-right,
 .stage-slot,
 .legend,
-.hint,
 .hud-right { transition: opacity 0.26s linear; }
 body.stage-swapping .topbar-right,
 body.stage-swapping .stage-slot,
 body.stage-swapping .legend,
-body.stage-swapping .hint,
 body.stage-swapping .hud-right {
   opacity: 0;
   pointer-events: none;
@@ -445,6 +439,81 @@ body.stage-swapping .hud-right {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
+/* ----------------------------------------------------------------------
+   Header piano player
+   ---------------------------------------------------------------------- */
+/* One piece, one control: play/pause, a read-only progress rail and the
+   elapsed time. No seek and no track switching, deliberately. */
+.piano-player {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 12px 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  color: #FFFFFF;
+  transition: background 0.3s, border-color 0.3s;
+}
+:root[data-theme="light"] .piano-player { color: #000000; }
+.piano-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--wash);
+  color: inherit;
+  transition: background 0.2s;
+}
+.piano-toggle:hover { background: var(--wash-strong); }
+.piano-toggle[aria-busy="true"] { opacity: 0.55; }
+.piano-toggle svg { width: 14px; height: 14px; display: block; }
+.piano-toggle .icon-pause { display: none; }
+.piano-player.is-playing .piano-toggle .icon-play { display: none; }
+.piano-player.is-playing .piano-toggle .icon-pause { display: block; }
+
+.piano-progress {
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.piano-progress::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0.18;
+}
+.piano-progress-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.piano-time {
+  flex: none;
+  min-width: 33px;
+  font-size: 11px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  opacity: 0.82;
+}
+
 /* One ink per theme for every control, with or without the terminator: white on
    the dark paper, black on the light one. The stage and terminator toggles stay
    accent when pressed, because that red is the only cue that either mode is on. */
@@ -497,7 +566,7 @@ body.stage-sky .topbar-index { display: none; }
   bottom: 24px;
   z-index: 6;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: end;
   gap: 20px;
   pointer-events: none;
@@ -557,20 +626,13 @@ body.panel-open .hud { opacity: 0.45; }
   color: var(--faint);
 }
 
-.hint {
-  margin: 0;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: var(--faint);
-}
-.hint span { padding: 0 4px; opacity: 0.6; }
-
 .hud-right {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 18px;
 }
+
 .counter {
   margin: 0;
   font-size: 10px;
@@ -1092,8 +1154,6 @@ body.panel-open .hud { opacity: 0.45; }
 @media (max-width: 1120px) {
   .search { width: 272px; }
   .search:focus-within { width: 320px; }
-  .hint { display: none; }
-  .hud { grid-template-columns: 1fr auto; }
 }
 
 @media (max-width: 860px) {
@@ -1104,9 +1164,9 @@ body.panel-open .hud { opacity: 0.45; }
   .search { width: 208px; height: 40px; padding: 0 12px; }
   .search:focus-within { width: 250px; }
   .search-kbd { display: none; }
+  .piano-progress { display: none; }
 
   .hud { left: 18px; right: 18px; bottom: 14px; grid-template-columns: auto auto; }
-  .hint { display: none; }
   .legend { gap: 9px; }
   .counter { display: none; }
   body.panel-open .hud { opacity: 0; pointer-events: none; }
@@ -1139,6 +1199,9 @@ body.panel-open .hud { opacity: 0.45; }
   .search:focus-within { width: 150px; }
   .round-toggle { width: 32px; height: 32px; }
   .round-toggle svg { width: 14px; height: 14px; }
+  .piano-player { height: 32px; padding: 0 10px 0 3px; gap: 7px; }
+  .piano-toggle { width: 26px; height: 26px; }
+  .piano-time { display: none; }
 }
 
 @media (max-width: 460px) {
@@ -1150,6 +1213,7 @@ body.panel-open .hud { opacity: 0.45; }
   .search input { font-size: 12px; }
   .round-toggle { width: 32px; height: 32px; }
   .round-toggle svg { width: 14px; height: 14px; }
+  .piano-player { padding: 0 3px; }
   .tip { width: calc(100vw - 28px); }
   .legend { font-size: 9px; }
 }
@@ -1164,3 +1228,6 @@ body.panel-open .hud { opacity: 0.45; }
 @media (max-height: 720px) and (min-width: 861px) {
   .panel { top: 78px; }
 }
+
+
+
