@@ -1,6 +1,6 @@
 /**
  * [INPUT]: GA.WorldMap, GA.StarField/GA.starText, GA.Panel, data.yml, DOM declared in index.html
- * [OUTPUT]: the running application: stage, state, search, selection and tooltip
+ * [OUTPUT]: the running application: stage, state, search, selection, untrusted-mode link interception and tooltip
  * [POS]: orchestration layer. It owns user intent; world-map.js, star-field.js and panel.js own rendering.
  * [PROTOCOL]: Update this header on change, then check CLAUDE.md
  */
@@ -13,39 +13,13 @@
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
   const REGION_ORDER = ['Europe', 'North America', 'East Asia', 'Southeast Asia & Oceania', 'Middle East & Africa', 'Latin America'];
 
-  // Shared-host platforms: hovering any site on one of these hosts lights every
-  // institution that has a site on the same platform, the way a shared site id
-  // already connects jointly maintained entries such as Kubikat.
-  const PLATFORM_HOSTS = new Set([
-    'arca.irht.cnrs.fr',
-    'e-codices.unifr.ch',
-    'manuscriptorium.com',
-    'manuscripta.at',
-    'search.digital-scriptorium.org',
-    'isos.dias.ie',
-    'diglib.hab.de',
-    'mmdc.nl',
-    'openn.library.upenn.edu',
-    'alvin-portal.org',
-    'internetculturale.it',
-    'handschriftenportal.de',
-    'erfgoedparels.be'
-  ]);
-
-  function platformForUrl(url) {
-    try {
-      const host = new URL(url).hostname.replace(/^www\./i, '').toLowerCase();
-      return PLATFORM_HOSTS.has(host) ? host : '';
-    } catch {
-      return '';
-    }
-  }
-
   const els = {
     scene: $('#scene'),
     brand: $('#brand'),
     search: $('#search'),
     searchWrap: $('#search-wrap'),
+    mobileSearchBtn: $('#mobile-search-btn'),
+    mobileMenuBtn: $('#mobile-menu-btn'),
     searchIcon: $('.search-icon'),
     searchKbd: $('.search-kbd'),
     searchClear: $('#search-clear'),
@@ -64,6 +38,8 @@
     stageToggle: $('#stage-toggle'),
     themeToggle: $('#theme-toggle'),
     terminatorToggle: $('#terminator-toggle'),
+    untrustedToggle: $('#untrusted-toggle'),
+    toast: $('#toast'),
     legend: $('.legend'),
     legendTitle: $('#legend-title'),
     legendScale: $('#legend-scale'),
@@ -72,6 +48,7 @@
     panelFoot: $('#panel-foot-text'),
     brandStrong: $('.brand-text strong'),
     brandEm: $('.brand-text em'),
+    brandText: $('.brand-text'),
     brandMark: $('.brand-mark')
   };
 
@@ -83,6 +60,8 @@
   const THEME_KEY = 'orbis:theme';
   const TERM_KEY = 'orbis:terminator';
   const STAGE_KEY = 'orbis:stage';
+  const UNTRUSTED_KEY = 'orbis:untrusted';
+  const mobileHeader = window.matchMedia('(max-width: 1000px)');
 
   const state = {
     mode: 'none',
@@ -92,7 +71,8 @@
     selectedStar: null,
     matched: new Map(),
     results: [],
-    total: 0
+    total: 0,
+    untrusted: false
   };
 
   let map = null;
@@ -109,6 +89,7 @@
   let tipW = 330;
   let tipH = 140;
   let toneAt = 0;
+  let toastTimer = 0;
 
   // ------------------------------------------------------------------------
   // Boot
@@ -146,10 +127,10 @@
         }
         site.zh = site.zh || '';
         site.desc = site.desc || '';
+        site.desc_zh = site.desc_zh || '';
         site.tags = Array.isArray(site.tags) ? site.tags : [];
         site.id = site.id == null ? '' : String(site.id);
         site.key = site.id || site.url || site.title;
-        site.platform = site.platform ? String(site.platform) : platformForUrl(site.url);
       });
     });
 
@@ -158,6 +139,36 @@
 
   async function boot() {
     if (!window.THREE) throw new Error('Three.js failed to load');
+
+    // The lockup is justified with measured tracking. Keep the tagline hidden
+    // until JSL Ancient is actually available, then fit and reveal it in one
+    // step, so it never paints at its natural width and snaps later.
+    let brandSettled = false;
+    const settleBrand = () => {
+      if (brandSettled) return;
+      brandSettled = true;
+      fitBrand();
+      if (els.brandText) els.brandText.classList.add('is-ready');
+    };
+    if (document.fonts && document.fonts.check &&
+        document.fonts.check('400 22px "JSL Ancient"')) {
+      settleBrand();
+    } else if (document.fonts && document.fonts.load) {
+      document.fonts.load('400 22px "JSL Ancient"').then(settleBrand, settleBrand);
+      setTimeout(settleBrand, 2000);
+    } else {
+      settleBrand();
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(settleBrand);
+    let brandFrame = 0;
+    window.addEventListener('resize', () => {
+      if (brandFrame) return;
+      brandFrame = requestAnimationFrame(() => {
+        brandFrame = 0;
+        fitBrand();
+      });
+    });
+
     institutions = await loadInstitutions();
 
     stats = {
@@ -209,18 +220,9 @@
 
     buildSkyLegend();
     bindUI();
-    fitBrand();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBrand);
-    let brandFrame = 0;
-    window.addEventListener('resize', () => {
-      if (brandFrame) return;
-      brandFrame = requestAnimationFrame(() => {
-        brandFrame = 0;
-        fitBrand();
-      });
-    });
     applyTheme(currentTheme(), false);
     applyTerminator(storedTerminator(), false);
+    applyUntrusted(storedUntrusted(), false);
     applyStage(storedStage(), false);
     if (!map.stars && els.stageToggle) els.stageToggle.hidden = true;
     window.__orbis = { map, panel, clusters, stats, institutions, state };
@@ -284,7 +286,7 @@
       for (const institution of cluster.institutions) {
         for (const site of institution.sites) {
           const hay = [
-            site.title, site.zh, site.desc, site.tags.join(' '),
+            site.title, site.zh, site.desc, site.desc_zh, site.tags.join(' '),
             institution.name, institution.zh, institution.city, institution.metro || '',
             institution.country, institution.region, site.url
           ].join(' ').toLowerCase();
@@ -339,6 +341,7 @@
     const place = [item.institution.city, item.institution.metro, item.institution.country, item.institution.region]
       .join(' ').toLowerCase();
     const desc = item.site.desc.toLowerCase();
+    const descZh = (item.site.desc_zh || '').toLowerCase();
 
     let score = 0;
     for (const t of tokens) {
@@ -348,6 +351,7 @@
       if (tags.includes(t)) score += 4;
       if (place.includes(t)) score += 3;
       if (desc.includes(t)) score += 1;
+      if (descZh.includes(t)) score += 1;
     }
     if (title.startsWith(q)) score += 8;
     if (zh.startsWith(q)) score += 6;
@@ -393,6 +397,7 @@
       panel.open();
       document.body.classList.add('panel-open');
       hideTip();
+      syncCatalogToggle();
       return;
     }
 
@@ -407,12 +412,13 @@
     panel.renderSearch(q, state.results);
     panel.open();
     hideTip();
+    syncCatalogToggle();
   }
 
   // ------------------------------------------------------------------------
   // Selection and views
   // ------------------------------------------------------------------------
-  function locateCluster(clusterId) {
+  function locateCluster(clusterId, resultKey) {
     const cluster = clusterById.get(clusterId);
     if (!cluster) return;
 
@@ -420,7 +426,7 @@
       map.setFilter(null);
       map.panTo(cluster.lat, cluster.lon);
       map.setHighlight('search', state.matched, cluster);
-      panel.markActive(cluster.id);
+      panel.markActive(resultKey);
       hideTip();
       return;
     }
@@ -442,6 +448,7 @@
     document.body.classList.add('panel-open');
     hideTip();
     els.panelBody.scrollTop = 0;
+    syncCatalogToggle();
   }
 
   // A star selection pans, marks the sprite with a ring and opens the record.
@@ -464,11 +471,18 @@
     document.body.classList.add('panel-open');
     hideTip();
     els.panelBody.scrollTop = 0;
+    syncCatalogToggle();
   }
 
   function focusStar(hr) {
     const star = map && map.findStar ? map.findStar(hr) : null;
     if (star) selectStar(star);
+  }
+
+  function syncCatalogToggle() {
+    if (els.catalogTop) {
+      els.catalogTop.setAttribute('aria-pressed', String(state.mode === 'catalog'));
+    }
   }
 
   function openCatalog() {
@@ -483,6 +497,7 @@
     panel.open();
     document.body.classList.add('panel-open');
     hideTip();
+    syncCatalogToggle();
   }
 
   function closeAll() {
@@ -501,6 +516,7 @@
     map.setSelectedStar(null);
     map.clearHover();
     hideTip();
+    syncCatalogToggle();
   }
 
   function clearSearchField() {
@@ -677,7 +693,7 @@
   function fitBrand() {
     const strong = els.brandStrong;
     const em = els.brandEm;
-    if (!strong || !em || !em.offsetWidth) return;  // the tagline hides below 860px
+    if (!strong || !em || !em.offsetWidth) return;  // the tagline hides on narrow screens
     em.style.letterSpacing = '0px';
     const target = brandInk(strong);
     const zero = brandInk(em);
@@ -741,7 +757,7 @@
   function refreshPanel() {
     if (!panel || state.mode === 'none') return;
     const top = els.panelBody.scrollTop;
-    const active = panel.activeClusterId;
+    const active = panel.activeResultKey;
     if (state.mode === 'region' && state.selected) panel.renderRegion(state.selected);
     else if (state.mode === 'search') panel.renderSearch(state.query, state.results);
     else if (state.mode === 'catalog') panel.renderCatalog(catalogGroups, stats);
@@ -915,6 +931,107 @@
   }
 
   // ------------------------------------------------------------------------
+  // Untrusted mode
+  // ------------------------------------------------------------------------
+  // In untrusted mode every external link is intercepted before the browser
+  // can follow it; the href is copied to the clipboard instead.
+  function storedUntrusted() {
+    try {
+      return localStorage.getItem(UNTRUSTED_KEY) === 'on';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function showToast(message) {
+    if (!els.toast) return;
+    els.toast.textContent = message;
+    els.toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => els.toast.classList.remove('is-on'), 1900);
+  }
+
+  function applyUntrusted(on, persist) {
+    const active = !!on;
+    state.untrusted = active;
+    document.body.classList.toggle('untrusted', active);
+    if (persist) {
+      try { localStorage.setItem(UNTRUSTED_KEY, active ? 'on' : 'off'); } catch (e) { /* private mode */ }
+    }
+    if (els.untrustedToggle) {
+      const label = active
+        ? '关闭不信任模式（当前外部链接只复制，不跳转）'
+        : '开启不信任模式（外部链接复制到剪贴板，不跳转）';
+      els.untrustedToggle.setAttribute('aria-pressed', String(active));
+      els.untrustedToggle.setAttribute('aria-label', label);
+      els.untrustedToggle.title = label;
+    }
+    if (els.panelFoot) {
+      els.panelFoot.textContent = active
+        ? '不信任模式：点击链接会复制到剪贴板'
+        : 'Links open in a new tab';
+    }
+  }
+
+  function externalHref(target) {
+    const anchor = target && target.closest ? target.closest('a[href]') : null;
+    if (!anchor) return null;
+    try {
+      const url = new URL(anchor.getAttribute('href'), location.href);
+      if (!/^https?:$/.test(url.protocol)) return null;
+      if (url.origin === location.origin) return null;
+      return url.href;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function fallbackCopy(text) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { /* ignored */ }
+    area.remove();
+    return ok;
+  }
+
+  async function copyLink(url) {
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        ok = await Promise.race([
+          navigator.clipboard.writeText(url).then(() => true, () => false),
+          new Promise((resolve) => setTimeout(() => resolve(false), 1500))
+        ]);
+      }
+    } catch (e) {
+      ok = false;
+    }
+    if (!ok) ok = fallbackCopy(url);
+    if (ok) {
+      showToast('链接已复制到剪贴板');
+    } else {
+      showToast('复制失败，请手动复制链接');
+      try { window.prompt('复制链接', url); } catch (e) { /* ignored */ }
+    }
+  }
+
+  function interceptExternal(e) {
+    if (!state.untrusted) return;
+    const href = externalHref(e.target);
+    if (!href) return;
+    e.preventDefault();
+    e.stopPropagation();
+    copyLink(href);
+  }
+
+  // ------------------------------------------------------------------------
   // UI wiring
   // ------------------------------------------------------------------------
   // Chrome ink takes the inverse of the sky colour beneath it, so a label that
@@ -947,12 +1064,9 @@
     const instIds = new Set();
     if (filter.type === 'institution') {
       instIds.add(filter.id);
-    } else if (filter.type === 'platform') {
-      for (const inst of institutions) {
-        if (inst.sites.some((site) => site.platform === filter.key)) instIds.add(inst.id);
-      }
     } else if (filter.type === 'site') {
       for (const inst of institutions) {
+        if (filter.inst && inst.id !== filter.inst) continue;
         if (inst.sites.some((site) => site.key === filter.key)) instIds.add(inst.id);
       }
     }
@@ -966,6 +1080,52 @@
       if (n) counts.set(cluster.id, n);
     }
     map.setFilter(counts);
+  }
+
+  // ------------------------------------------------------------------------
+  // Narrow header: search bar and the folded control tray
+  // ------------------------------------------------------------------------
+  function openMobileSearch() {
+    closeMobileMenu();
+    document.body.classList.add('mobile-search-open');
+    if (els.mobileSearchBtn) {
+      els.mobileSearchBtn.setAttribute('aria-expanded', 'true');
+      els.mobileSearchBtn.setAttribute('aria-label', 'Close search');
+    }
+    requestAnimationFrame(() => {
+      els.search.focus();
+      els.search.select();
+    });
+  }
+
+  function closeMobileSearch() {
+    document.body.classList.remove('mobile-search-open');
+    if (els.mobileSearchBtn) {
+      els.mobileSearchBtn.setAttribute('aria-expanded', 'false');
+      els.mobileSearchBtn.setAttribute('aria-label', 'Open search');
+    }
+  }
+
+  function openMobileMenu() {
+    closeMobileSearch();
+    document.body.classList.add('mobile-menu-open');
+    if (els.mobileMenuBtn) {
+      els.mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      els.mobileMenuBtn.setAttribute('aria-label', 'Close controls');
+    }
+  }
+
+  function closeMobileMenu() {
+    document.body.classList.remove('mobile-menu-open');
+    if (els.mobileMenuBtn) {
+      els.mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      els.mobileMenuBtn.setAttribute('aria-label', 'Open controls');
+    }
+  }
+
+  function closeMobileOverlays() {
+    closeMobileSearch();
+    closeMobileMenu();
   }
 
   function bindUI() {
@@ -987,7 +1147,34 @@
       if (map) map.resetView();
     });
 
-    els.catalogTop.addEventListener('click', openCatalog);
+    els.catalogTop.addEventListener('click', () => {
+      if (state.mode === 'catalog') closeAll();
+      else openCatalog();
+    });
+
+    if (els.mobileSearchBtn) {
+      els.mobileSearchBtn.addEventListener('click', () => {
+        if (document.body.classList.contains('mobile-search-open')) closeMobileSearch();
+        else openMobileSearch();
+      });
+    }
+
+    if (els.mobileMenuBtn) {
+      els.mobileMenuBtn.addEventListener('click', () => {
+        if (document.body.classList.contains('mobile-menu-open')) closeMobileMenu();
+        else openMobileMenu();
+      });
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      if (!document.body.classList.contains('mobile-search-open') &&
+          !document.body.classList.contains('mobile-menu-open')) return;
+      if (!e.target.closest('.topbar')) closeMobileOverlays();
+    });
+
+    mobileHeader.addEventListener('change', (e) => {
+      if (!e.matches) closeMobileOverlays();
+    });
 
     els.stageToggle.addEventListener('click', () => {
       applyStage(state.stage === 'sky' ? 'world' : 'sky', true);
@@ -999,6 +1186,23 @@
       applyTerminator(!document.body.classList.contains('terminator'), true);
     });
 
+    if (els.untrustedToggle) {
+      els.untrustedToggle.addEventListener('click', () => {
+        const next = !state.untrusted;
+        applyUntrusted(next, true);
+        showToast(next
+          ? '不信任模式已开启：外部链接将复制到剪贴板'
+          : '不信任模式已关闭：外部链接将在新标签页打开');
+      });
+    }
+
+    // Capture-phase interception beats target handlers and the browser's own
+    // target=_blank navigation, so an external link never opens in this mode.
+    document.addEventListener('click', interceptExternal, true);
+    document.addEventListener('auxclick', (e) => {
+      if (e.button === 1) interceptExternal(e);
+    }, true);
+
     // With no explicit choice, keep following the OS setting.
     const scheme = window.matchMedia('(prefers-color-scheme: light)');
     scheme.addEventListener('change', (e) => {
@@ -1009,11 +1213,20 @@
       const typing = e.target === els.search || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
       if (e.key === '/' && !typing) {
         e.preventDefault();
-        els.search.focus();
-        els.search.select();
+        if (mobileHeader.matches) {
+          openMobileSearch();
+        } else {
+          els.search.focus();
+          els.search.select();
+        }
         return;
       }
       if (e.key === 'Escape') {
+        if (document.body.classList.contains('mobile-search-open') ||
+            document.body.classList.contains('mobile-menu-open')) {
+          closeMobileOverlays();
+          return;
+        }
         if (typing && els.search.value) {
           clearSearchField();
           closeAll();

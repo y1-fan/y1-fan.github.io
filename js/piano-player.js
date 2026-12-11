@@ -1,7 +1,7 @@
 /**
  * [INPUT]: DOM declared in index.html (#piano-player and its .piano-toggle, .piano-progress-fill, .piano-time); data-midi-dir on the root and its manifest.json, or a single data-midi URL; assets/vendor/spessasynth/spessasynth.bundle.js + processor; assets/soundfonts/GeneralUser-GS.sf3
  * [OUTPUT]: GA.PianoPlayer — a shuffled MIDI playlist rendered by SpessaSynth: play/pause, elapsed time, read-only progress, automatic hand-off
- * [POS]: audio layer, independent of app.js. SpessaSynth's WorkletSynthesizer and Sequencer own parsing, voice allocation and timing; GA.LofiProcessor colours the mix. Instrument program/bank/SysEx changes are stripped from the playback copy only; every channel is forced to bank 0 / program 0 (Grand Piano). The parsed MIDI is stripped in place for playback.
+ * [POS]: audio layer, independent of app.js. SpessaSynth's WorkletSynthesizer and Sequencer own parsing, voice allocation and timing. Instrument program/bank/SysEx changes are stripped from the playback copy only, and every channel is forced to bank 0 / program 0 (Grand Piano).
  * [PROTOCOL]: Update this header on change, then check CLAUDE.md
  */
 (function () {
@@ -13,7 +13,7 @@
   const SOUNDFONT_URL = 'assets/soundfonts/GeneralUser-GS.sf3';
   const CACHE_NAME = 'eridane-audio-v1';
   const VOICE_CAP = 350;
-  const MASTER_GAIN = 1.5;
+  const MASTER_GAIN = 5;
 
   function clock(seconds) {
     const whole = Math.max(0, Math.floor(seconds));
@@ -60,10 +60,8 @@
 
     this.ctx = null;
     this.master = null;
-    this.lofi = null;
     this.synth = null;
     this.seq = null;
-    
 
     this.playing = false;
     this.ready = false;
@@ -91,7 +89,7 @@
   };
 
   // ------------------------------------------------------------------------
-  // Audio graph: synth -> master -> lo-fi -> existing compressor -> destination
+  // Audio graph: synth -> master -> existing compressor -> destination
   // ------------------------------------------------------------------------
   PianoPlayer.prototype._ensureAudio = async function () {
     if (!this.ctx) {
@@ -113,17 +111,7 @@
       this.master = this.ctx.createGain();
       this.master.gain.value = MASTER_GAIN;
 
-      if (typeof GA.LofiProcessor === 'function') {
-        try {
-          this.lofi = new GA.LofiProcessor(this.ctx, { preset: 'lofi', enabled: true });
-          this.master.connect(this.lofi.input);
-          this.lofi.output.connect(compressor);
-        } catch (error) {
-          console.warn('[piano] lo-fi insert unavailable:', error);
-          this.lofi = null;
-        }
-      }
-      if (!this.lofi) this.master.connect(compressor);
+      this.master.connect(compressor);
       compressor.connect(this.ctx.destination);
     }
 
@@ -197,7 +185,6 @@
       const midi = data && data.midiData;
       const displayName = midi && (midi.name || midi.fileName);
       if (displayName) self.root.title = 'Now playing · ' + displayName;
-      
       self._forceGrandPiano();
     });
     this.seq = seq;
@@ -235,9 +222,8 @@
       return { binary, fileName: name };
     }
 
-    // Parse once and strip the instrument changes in place.
+    // Parse once and strip the instrument changes from the playback copy.
     try {
-      
       const playback = lib.BasicMIDI.fromArrayBuffer(binary, name);
       preparePlaybackMidi(playback);
       return playback;
@@ -308,7 +294,7 @@
     this.playing = false;
     this._setPlaying(false);
     this._stopFrame();
-    // Suspending the context also silences the vinyl noise while paused.
+    // Suspending the context stops the transport clock while paused.
     if (this.ctx && this.ctx.state === 'running') {
       this.suspendTask = this.ctx.suspend().catch(function () { /* interrupted */ });
     }
@@ -347,8 +333,6 @@
     this.ready = true;
     await this.play();
   };
-
-  
 
 
   // ------------------------------------------------------------------------
