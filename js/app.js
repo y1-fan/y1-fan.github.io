@@ -811,6 +811,14 @@
     if (map) map.setStage(next, !persist);
     closeAll();
 
+    // The sky keeps its own zoom-layered stars; institution clusters were
+    // frozen at the world LOD in force when the sky opened. Rebuild them for
+    // the current camera before the world dots become visible again.
+    if (map && next === 'world') {
+      const step = map.getLodStep();
+      if (step !== currentLod) rebuildClusters(step);
+    }
+
     endStageSwap();
 
     // Boot and restores land in one piece; a click dissolves.

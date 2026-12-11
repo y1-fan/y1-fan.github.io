@@ -681,6 +681,17 @@ institutions:
           - Manuscripts
           - BiblioPhilly
           - Open Access
+      - id: the-digital-grave
+        title: The Digital Grave
+        zh: 数字版《坟墓》
+        url: https://dm-sims.herokuapp.com/12
+        desc: “The Grave” is a late Old English/early Middle English poem, which survives in the twelfth-/thirteenth-century manuscript Oxford, Bodleian Library, MS Bodley 343. This digital edition pioneers “poly-glossing” of word forms with respect to linguistic transition, providing multiple hyperlinked glosses that both look back toward Old English and look forward toward Middle English. This edition also includes teaching resources for British literature, history of the English language, and history of the book.
+        desc_zh: 《坟墓》（The Grave）是一首晚期古英语/早期中古英语诗歌，保存在 12/13 世纪手稿牛津博德利图书馆 MS Bodley 343 中。本数字版率先对词形进行“多重注解”（poly-glossing），以呈现语言过渡期的特点，提供同时回溯古英语、展望中古英语的多个超链接注释。该版本还包含面向英国文学、英语语言史和书籍史的教学资源。
+        tags:
+          - Literature
+          - Early English Studies
+          - Manuscript Studies
+          - "Text: Medieval"
   - id: stanford
     name: Stanford University
     zh: 斯坦福大学
@@ -859,12 +870,15 @@ institutions:
           - "Text: Medieval"
       - id: anglo-norman-dictionary
         title: Anglo-Norman Dictionary
-        zh: 盎格鲁-诺曼词典
-        url: https://anglo-norman.net
+        zh: 盎格鲁-诺曼语词典
+        url: https://anglo-norman.net/
+        desc: The Anglo-Norman Dictionary (AND) is the standard historical dictionary of Anglo-Norman, the variety of French brought to England after 1066 and later used in Wales, Scotland and Ireland. The online second edition offers entries, a searchable textbase and bibliography, and is maintained at Aberystwyth University.
+        desc_zh: 《盎格鲁-诺曼语词典》（AND）是盎格鲁-诺曼语的标准历史词典。盎格鲁-诺曼语是 1066 年后传入英格兰、后扩展至威尔士、苏格兰和爱尔兰的法语变体。在线第二版提供词条、可检索文本库与参考书目，由阿伯里斯特威斯大学维护。
         tags:
           - Dictionaries
           - French
           - Bibliography
+          - Open Access
       - id: dictionary-of-the-welsh-language
         title: Dictionary of the Welsh Language
         zh: 威尔士语词典
@@ -946,8 +960,8 @@ institutions:
         title: Wissensaggregator Mittelalter und Frühe Neuzeit (WIAG)
         zh: 中世纪与早期近代知识聚合平台（WIAG）
         url: https://wiag-vocab.adw-goe.de/
-        desc: The Knowledge Aggregator for the Middle Ages and Early Modern Period is a German-language website that brings together groups of datasets about the Middle Ages. Currently, the aggregator makes freely available four datasets based on inscriptions, seals, and other prosopographic sources.
-        desc_zh: 《中世纪与早期近代知识聚合平台》是一个德语网站，汇集了各类关于中世纪的数据集。目前，该平台免费提供四组基于铭文、印章及其他人物传记资料的数据集。
+        desc: The Knowledge Aggregator for the Middle Ages and Early Modern Period is a German-language website curated by the Niedersächsische Akademie der Wissenschaften zu Göttingen. It brings together groups of datasets about the Middle Ages and currently makes freely available four datasets based on inscriptions, seals and other prosopographic sources.
+        desc_zh: 《中世纪与早期近代知识聚合平台》是由下萨克森科学与人文学院（Niedersächsische Akademie der Wissenschaften zu Göttingen）策展的德语网站，汇集各类中世纪数据集。目前免费提供四组基于铭文、印章及其他人物志资料的数据集。
         tags:
           - Clergy
           - Government
@@ -1249,6 +1263,26 @@ institutions:
         tags:
           - Manuscript Studies
           - Catalog
+  - id: atilf
+    name: ATILF – Analyse et Traitement Informatique de la Langue Française
+    zh: ATILF · 法语语言计算机分析与处理实验室（CNRS/洛林大学）
+    city: Nancy
+    country: France
+    region: Europe
+    lat: 48.6933
+    lon: 6.1661
+    sites:
+      - id: dictionnaire-du-moyen-francais-1330-1500
+        title: Dictionnaire du Moyen Français (1330-1500)
+        zh: 中古法语词典（1330—1500）
+        url: http://zeus.atilf.fr/dmf/
+        desc: The Dictionnaire du Moyen Français (DMF) is a freely accessible electronic dictionary of French as used between 1330 and 1500. Developed at the ATILF laboratory (CNRS / Université de Lorraine) in Nancy, it contains more than 67,000 entries and 476,000 examples in its 2023 version, with the LGeRM lemmatiser helping users find entries from forms encountered in texts.
+        desc_zh: 《中古法语词典》（Dictionnaire du Moyen Français, DMF）是一部免费开放的网络词典，收录 1330—1500 年间使用的法语。该词典由南锡的 ATILF 实验室（法国国家科学研究中心 / 洛林大学）编纂，2023 年版已收录逾 67,000 个词条和 476,000 条例句，并提供 LGeRM 词形还原工具，便于根据文本中遇到的词形查找词条。
+        tags:
+          - Dictionaries
+          - French
+          - Dictionary/Glossary
+          - Medieval Studies
   - id: bcu
     name: Birmingham City University
     zh: 伯明翰城市大学
@@ -1283,6 +1317,212 @@ institutions:
         desc_zh: 《布鲁姆斯伯里中世纪研究》是一个基于订阅制的平台，为全球范围内各个中世纪子时期的相关研究提供大量资料资源。
         tags:
           - Audio Recording
+  - id: openbookpublishers
+    name: Open Book Publishers
+    zh: Open Book Publishers · 开放图书出版社
+    city: Cambridge
+    country: United Kingdom
+    region: Europe
+    lat: 52.1964
+    lon: 0.1371
+    sites:
+      - id: an-anglo-norman-reader
+        title: An Anglo-Norman Reader
+        zh: 盎格鲁-诺曼语读本
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0110
+        desc: An Anglo-Norman Reader is an anthology of Anglo-Norman works from the twelfth to the nineteenth century, with facing-page English translations. It covers a broad range of genres—Arthurian legend, crime and punishment, women’s voices, letters, law and medicine, Bible commentary and prayers—and is designed for students and general readers of Insular French literature.
+        desc_zh: 《盎格鲁-诺曼语读本》收录 12 至 19 世纪的盎格鲁-诺曼语作品，并附逐页对照英译。选集涵盖亚瑟王传说、罪与罚、女性声音、书信、法律与医学、圣经诠释及祈祷文等多种体裁，面向研习海岛法语文学的学生与普通读者。
+        tags:
+          - Literature
+          - French
+          - Open Access
+          - "Text: Medieval"
+      - id: how-divine-images-became-art-essays-on-the-rediscovery-study-and-collecting-of-medieval-icons-in-the-belle-epoque
+        title: "How Divine Images Became Art: Essays on the Rediscovery, Study and Collecting of Medieval Icons in the Belle Époque"
+        zh: 神圣图像如何成为艺术：美好时代中中世纪圣像的重新发现、研究与收藏论集
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0378
+        desc: Oleg Tarasov’s essays examine the parallel “discovery” of Russian medieval icons and Italian “primitives” in the Belle Époque, showing how formalist art theory and collecting reshaped the perception of religious images as works of art. Translated by Stella Rock.
+        desc_zh: 奥列格·塔拉索夫（Oleg Tarasov）的这组论文考察“美好时代”对俄罗斯中世纪圣像与意大利“原始派”绘画的平行“发现”，揭示形式主义艺术理论与收藏实践如何重塑人们将宗教图像视为艺术作品的观念。由 Stella Rock 英译。
+        tags:
+          - Art History
+          - Open Access
+          - Medieval Studies
+          - Images
+      - id: image-knife-and-gluepot-early-assemblage-in-manuscript-and-print
+        title: "Image, Knife, and Gluepot: Early Assemblage in Manuscript and Print"
+        zh: 图像、刀具与胶锅：手稿与印刷品中的早期组合形式
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0145
+        desc: Kathryn M. Rudy traces the birth, life and afterlife of a Netherlandish book of hours made around 1500, reconstructing how printed images were cut out and pasted into manuscript pages. She follows the book’s later dismemberment in the nineteenth century and her own archival detective work to locate its dispersed parts, combining book history, art history and material culture.
+        desc_zh: 凯瑟琳·M·鲁迪（Kathryn M. Rudy）追踪一部约 1500 年制作的尼德兰时祷书的诞生、流传与后世命运，重构印刷图像被剪下并粘贴进手稿页面的制作过程。作者还考察该书在 19 世纪被拆散的历史，以及自己为寻找散佚部件而进行的档案调查，融合书籍史、艺术史与物质文化研究。
+        tags:
+          - Manuscripts
+          - Codicology
+          - Material Culture
+          - Open Access
+      - id: insolubles-critical-edition-with-english-translation
+        title: "Insolubles: Critical Edition with English Translation"
+        zh: 《难解之书》：附英译校勘版
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0359
+        desc: A critical edition and English translation of Walter Segrave’s Insolubles (c. 1330), edited from the three extant manuscripts with an extensive introduction. The treatise defends a restrictivist solution to the Liar and other semantic paradoxes against Thomas Bradwardine.
+        desc_zh: 沃尔特·塞格雷夫（Walter Segrave）《难解之书》（约 1330 年）的校勘本与英译，依据现存三种抄本编订，并附长篇导论。该著作为“说谎者悖论”等语义悖论辩护一种限制论解决方案，并回应托马斯·布拉德沃丁的批评。
+        tags:
+          - Philosophy, Theology
+          - Open Access
+          - Medieval Studies
+      - id: jesus-and-the-making-of-the-modern-mind-1380-1520
+        title: Jesus and the Making of the Modern Mind, 1380-1520
+        zh: 耶稣与现代思维的形成，1380—1520 年
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0371
+        desc: Luke Clossey’s global history follows Jesus through fifteenth-century religious, social, cultural and intellectual life, from mystics and Renaissance artists to Muslim poets and the voyages of Columbus. It proposes the “deep ken” and “plain ken” as two ways of knowing that shaped pre-modern and modern minds.
+        desc_zh: 卢克·克洛西（Luke Clossey）的这部全球史考察 15 世纪宗教、社会、文化与思想生活中的耶稣形象，从神秘主义者、文艺复兴艺术家到穆斯林诗人与哥伦布的航行。作者提出“深层认知”（deep ken）与“平直认知”（plain ken）两种认识方式，用以理解前现代与现代心智的形成。
+        tags:
+          - History
+          - Religion - Institutional Church
+          - Open Access
+          - Medieval Studies
+      - id: make-we-merry-more-and-less-an-anthology-of-medieval-english-popular-literature
+        title: "Make We Merry More and Less: An Anthology of Medieval English Popular Literature"
+        zh: 让我们更加欢乐：中世纪英语通俗文学选集
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0170
+        desc: A comprehensive anthology of medieval English popular literature from the twelfth century onward, arranged by genre and spanning songs, drama, ballads, saints’ lives, letters and oral-derived texts. Selected and introduced by Douglas Gray, edited by Jane Bliss.
+        desc_zh: 一部收录 12 世纪以降中世纪英语通俗文学的综合选集，按体裁编排，涵盖歌曲、戏剧、谣曲、圣徒传、书信及源自口传的文本。由 Douglas Gray 选编并撰写导言，Jane Bliss 编辑。
+        tags:
+          - Literature
+          - Open Access
+          - Medieval Studies
+          - "Text: Medieval"
+      - id: piety-in-pieces-how-medieval-readers-customized-their-manuscripts
+        title: "Piety in Pieces: How Medieval Readers Customized their Manuscripts"
+        zh: 碎片中的虔诚：中世纪读者如何定制手稿
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0094
+        desc: Kathryn M. Rudy’s study examines how medieval readers customized their manuscripts, from marginal notes and inserted images to rebinding and adding quires. It argues that increasing modular production in the fifteenth century made books more standardized but also more open to personalization, and explores the intersection of codicology and human desire.
+        desc_zh: 凯瑟琳·M·鲁迪（Kathryn M. Rudy）的这项研究考察中世纪读者如何改造自己的手稿，从页边批注、插入图像到重新装订、增补册页。作者指出，15 世纪书籍生产日益模块化，使书籍更趋标准化，同时也为个性化改造提供了更多空间，并由此探讨手稿学与人的欲望之间的交汇。
+        tags:
+          - Manuscripts
+          - Codicology
+          - Material Culture
+          - Open Access
+      - id: points-of-contact-the-shared-intellectual-history-of-vocalisation-in-syriac-arabic-and-hebrew
+        title: "Points of Contact: The Shared Intellectual History of Vocalisation in Syriac, Arabic, and Hebrew"
+        zh: 接触点：叙利亚语、阿拉伯语与希伯来语发声的共享知识史
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0271
+        desc: Nick Posegay’s monograph traces the shared intellectual history of vocalisation in Syriac, Arabic and Hebrew from the seventh to the eleventh century. It examines how Christian, Muslim and Jewish scholars developed systems of vowel points and a common vocabulary for analysing vowel phonology, revealing cross-confessional exchange in the early medieval Middle East.
+        desc_zh: 尼克·波塞盖（Nick Posegay）的专著考察 7—11 世纪叙利亚语、阿拉伯语和希伯来语发声法（vocalisation）的共同思想史。书中分析基督教、穆斯林与犹太学者如何发展元音标点系统，并形成分析元音音系学的共同术语，揭示中世纪早期中东跨宗教的知识交流。
+        tags:
+          - Linguistics
+          - Arabic
+          - Hebrew
+          - Open Access
+      - id: reading-the-juggler-of-notre-dame-medieval-miracles-and-modern-remakings
+        title: "Reading the Juggler of Notre Dame: Medieval Miracles and Modern Remakings"
+        zh: 《解读诺特丹的杂技师》：中世纪奇迹与现代改编作品
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0284
+        desc: Jan M. Ziolkowski’s two-part anthology traces the medieval origins and modern afterlives of the Juggler of Notre Dame story. It gathers medieval miracle narratives alongside later poems, plays, music, film, ballet and other performing-arts adaptations, with introductions, translations and commentary.
+        desc_zh: 扬·M·齐奥尔科夫斯基（Jan M. Ziolkowski）的两部分选集追溯《诺特丹的杂技师》故事的中世纪源流与现代改编。书中汇集中世纪奇迹故事，以及后来的诗歌、戏剧、音乐、电影、芭蕾等表演艺术改编，并附导言、译文与评论。
+        tags:
+          - Literature
+          - Medieval Studies
+          - Open Access
+          - "Text: Medieval"
+      - id: sefer-ha-pardes-by-jedaiah-ha-penini-a-critical-edition-with-english-translation
+        title: "Sefer ha-Pardes by Jedaiah ha-Penini: A Critical Edition with English Translation"
+        zh: Jedaiah ha-Penini《Sefer ha-Pardes》：附英译校勘版
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0299
+        desc: David Torollo’s critical edition and English translation of Sefer ha-Pardes (The Book of the Orchard), written at the end of the thirteenth century by the Provençal Jewish author Jedaiah ha-Penini. Based on three manuscripts and a sixteenth-century Constantinople printed edition, it presents a facing Hebrew-English text and a study of the work’s transmission, structure, and place in Provençal literary culture.
+        desc_zh: 大卫·托罗略（David Torollo）对 13 世纪末普罗旺斯犹太作家 Jedaiah ha-Penini《Sefer ha-Pardes》（《果园之书》）的校勘本与英译。该书依据三种抄本及 16 世纪君士坦丁堡印本，提供希伯来文—英文对照文本，并研究其流传、结构及在普罗旺斯文学文化中的位置。
+        tags:
+          - Jews, Judaism
+          - Hebrew
+          - Literature
+          - Open Access
+      - id: studies-in-semitic-vocalisation-and-reading-traditions
+        title: Studies in Semitic Vocalisation and Reading Traditions
+        zh: 闪米特语发音与诵读传统研究
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0207
+        desc: Edited by Aaron D. Hornkohl and Geoffrey Khan, this volume collects studies on the pronunciation of Semitic languages and its written representation from late antiquity to the Middle Ages. It focuses especially on the vocalisation systems of Biblical Hebrew and also treats Punic, Biblical Aramaic, Syriac, Arabic and later Hebrew traditions.
+        desc_zh: 本书由 Aaron D. Hornkohl 与 Geoffrey Khan 主编，收录从古代晚期到中世纪闪米特诸语言发音及其书面表示方式的研究。内容尤其关注圣经希伯来语的元音标点系统，也涉及布匿语、圣经阿拉姆语、叙利亚语、阿拉伯语及后世希伯来语传统。
+        tags:
+          - Linguistics
+          - Hebrew
+          - Arabic
+          - Open Access
+      - id: the-bavarian-commentary-and-ovid
+        title: "The Bavarian Commentary and Ovid: Clm 4610, The Earliest Documented Commentary on the ‘Metamorphoses’"
+        zh: 《巴伐利亚注释与奥维德：Clm 4610，现存最早的〈变形记〉注释》
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0154
+        desc: Robin Wahlsten Böckerman’s book is the first complete critical edition and English translation of the earliest preserved commentary on Ovid’s Metamorphoses, preserved in Munich, Bayerische Staatsbibliothek, Clm 4610 and dating from around 1100. The study situates the commentary in its historical, geographical and linguistic contexts and analyses its form and function.
+        desc_zh: 罗宾·瓦尔斯特恩·伯克曼（Robin Wahlsten Böckerman）的这部著作首次完整校勘并英译现存最早的奥维德《变形记》注释。该注释保存于慕尼黑巴伐利亚州立图书馆 Clm 4610 抄本，约成于 1100 年。书中还将其置于历史、地理与语言背景中，分析其形式与功能。
+        tags:
+          - Literature
+          - Classics, Humanism
+          - Medieval Studies
+          - Open Access
+      - id: the-juggler-of-notre-dame-and-the-medievalizing-of-modernity
+        title: "The Juggler of Notre Dame and the Medievalizing of Modernity: Volume 1: The Middle Ages"
+        zh: 《诺特丹的杂技师与现代性的中世纪化》第一卷：中世纪
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0132
+        desc: Jan M. Ziolkowski’s six-volume study traces the Juggler of Notre Dame story from its medieval origins through its reception and reinvention in modern culture, from the Franco-Prussian War to the present. Volume 1 (The Middle Ages) examines the story’s medieval sources and its place in medieval revivalism.
+        desc_zh: 扬·M·齐奥尔科夫斯基（Jan M. Ziolkowski）的六卷本研究考察《诺特丹的杂技师》故事从中世纪源流到现代文化中的接受与再造，时间跨度从普法战争至今。第一卷《中世纪》梳理该故事的中世纪文本源流及其在中世纪复兴运动中的位置。
+        tags:
+          - Literature
+          - Medieval Studies
+          - Open Access
+          - History
+      - id: the-life-of-nuns-love-politics-and-religion-in-medieval-german-convents
+        title: "The Life of Nuns: Love, Politics, and Religion in Medieval German Convents"
+        zh: 修女们的生活：中世纪德国修道院中的爱情、政治与宗教
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0397
+        desc: Henrike Lähnemann and Eva Schlotheuber draw on diaries, letters, art, architecture and music to reconstruct the lives of nuns in fifteenth- and sixteenth-century German convents. They show the nuns as educated, influential and active participants in medieval society, running complex economies, teaching girls, producing manuscripts and resisting the Reformation.
+        desc_zh: 亨丽克·莱内曼（Henrike Lähnemann）与埃娃·施洛特霍伊贝尔（Eva Schlotheuber）利用日记、书信、艺术作品、建筑与音乐，重构 15—16 世纪德国修道院中修女的生活。书中呈现她们作为受过教育、具有影响力且积极参与中世纪社会的人群：管理修道院经济、教育女孩、制作手稿，并在宗教改革中予以抵制。
+        tags:
+          - History
+          - Monasticism
+          - Gender
+          - Open Access
+      - id: the-marvels-found-in-the-great-cities-and-in-the-seas-and-on-the-islands-a-representative-of-aǧaib-literature-in-syriac
+        title: "The Marvels Found in the Great Cities and in the Seas and on the Islands: A Representative of ‘Aǧā’ib Literature in Syriac"
+        zh: 大都市、海洋与岛屿中的奇观：叙利亚语“阿贾伊布”文学的代表作
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0237
+        desc: This volume presents the original text, an English translation and commentary of a previously unpublished Syriac composition, the Marvels Found in the Great Cities and in the Seas and on the Islands. Written by an unknown East Syrian Christian author in the late medieval or early modern period, it catalogues marvellous events, phenomena and objects and shows Syriac Christians’ adoption of the Arabic-Persian ‘aǧā’ib literary mode.
+        desc_zh: 本书收录一部此前未刊布的叙利亚语作品《大都市、海洋与岛屿中的奇观》原文，并附英译与注释。该作品由一位不详的东叙利亚基督教作者写于中世纪晚期或近代早期，罗列世界各地的奇异物象与事件，体现了叙利亚基督徒对阿拉伯—波斯“阿贾伊布”（ʿajāʾib）志怪文学传统的创造性吸收。
+        tags:
+          - Literature
+          - History
+          - Religion - Institutional Church
+          - Open Access
+      - id: the-waning-sword-conversion-imagery-and-celestial-myth-in-beowulf
+        title: "The Waning Sword: Conversion Imagery and Celestial Myth in ‘Beowulf’"
+        zh: 衰刃：《贝奥武夫》中的转化意象与天界神话
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0190
+        desc: Edward Pettit investigates the giant sword in Beowulf—its golden hilt, its melting blade and its analogues in Old English and Old Norse literature—and argues that the image fuses pre-Christian Germanic and Christian symbolism. He also explores the possibility that the sword and related episodes reflect an underlying myth of a struggle between the sun and the moon.
+        desc_zh: 爱德华·佩蒂特（Edward Pettit）考察《贝奥武夫》中的巨剑——其金柄、熔化的剑刃以及在古英语和古诺斯语文学中的对应物，认为这一意象融合了前基督教日耳曼传统与基督教象征。作者还探讨巨剑及相关情节是否反映了一个关于日月争夺光明的底层神话。
+        tags:
+          - Literature
+          - Early English Studies
+          - Religion - Institutional Church
+          - Open Access
+      - id: touching-parchment-how-medieval-users-rubbed-handled-and-kissed-their-manuscripts
+        title: "Touching Parchment: How Medieval Users Rubbed, Handled, and Kissed Their Manuscripts: Volume 1: Officials and Their Books"
+        zh: 触摸羊皮纸：中世纪人们如何抚摸、处理与亲吻他们的手稿（第一卷：官员及其书籍）
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0337
+        desc: Kathryn M. Rudy’s study examines how medieval users physically handled manuscripts—rubbing, kissing, swearing on, displaying and otherwise touching books—and what traces of wear reveal about ritual, emotion and social practice. This first volume focuses on officials and their books.
+        desc_zh: 凯瑟琳·M·鲁迪（Kathryn M. Rudy）的研究考察中世纪使用者如何以身体接触手稿——抚摸、亲吻、按书起誓、公开展示等——以及这些磨损痕迹如何揭示仪式、情感与社会实践。本卷聚焦官员及其书籍。
+        tags:
+          - Manuscripts
+          - Codicology
+          - Material Culture
+          - Open Access
+      - id: vertical-readings-in-dantes-comedy
+        title: "Vertical Readings in Dante’s Comedy: Volume 1"
+        zh: 《神曲》纵向阅读（第一卷）
+        url: https://www.openbookpublishers.com/books/10.11647/obp.0066
+        desc: The first volume of a three-volume reappraisal of Dante’s Comedy by thirty-four international scholars. Each essay reads three same-numbered cantos across Inferno, Purgatorio and Paradiso, revealing connections between the three canticles and opening new approaches to the poem.
+        desc_zh: 三卷本《神曲》重读的第一卷，汇集三十四位国际学者的论文。每篇文章平行阅读《地狱篇》《炼狱篇》《天国篇》中编号相同的三章，揭示三部曲之间的关联，并为理解《神曲》提供新的路径。
+        tags:
+          - Literature
+          - Medieval Studies
+          - Open Access
+          - "Text: Medieval"
   - id: bc
     name: Boston College
     zh: 波士顿学院
@@ -1781,6 +2021,17 @@ institutions:
     lat: 54.7672
     lon: -1.5722
     sites:
+      - id: corpus-of-anglo-saxon-stone-sculpture
+        title: Corpus of Anglo-Saxon Stone Sculpture
+        zh: 盎格鲁-撒克逊石刻雕塑全集
+        url: https://corpus.webspace.durham.ac.uk/
+        desc: The Corpus of Anglo-Saxon Stone Sculpture identifies, records and publishes in a consistent format English sculpture dating from the 7th to the 11th centuries. The project has published fifteen volumes covering all fragments of early medieval carved stone from 37 historic counties, with one volume remaining; the data are being released online as a searchable catalogue with digital images. The project is based in the Department of Archaeology, Durham University.
+        desc_zh: 《盎格鲁-撒克逊石刻雕塑全集》以统一体例识别、记录并出版 7—11 世纪的英格兰石刻雕塑，涵盖早期中世纪至诺曼征服前的十字架、墓碑与装饰构件等。项目已出版 15 卷，覆盖 37 个历史郡的早期中世纪雕刻石构件，尚余 1 卷即可完成全国覆盖；近年正将各卷资料整理为可检索的在线目录并配以数字图像。项目现设于杜伦大学考古系。
+        tags:
+          - Archaeology
+          - Art
+          - Material Culture
+          - Images
       - id: durham-priory-library-recreated
         title: Durham Priory Library Recreated
         zh: 达勒姆修道院图书馆复原版
@@ -2479,28 +2730,12 @@ institutions:
   - id: maa
     name: Medieval Academy of America
     zh: 美国中世纪研究院
-    city: Cambridge
+    city: Boston
     country: United States
     region: North America
-    lat: 42.3736
-    lon: -71.1097
+    lat: 42.358
+    lon: -71.0615
     sites:
-      - id: a-lexicon-of-medieval-nordic-law
-        title: A Lexicon of Medieval Nordic Law
-        zh: 中世纪北欧法律词汇表
-        url: https://mdr-maa.org/resource/a-lexicon-of-medieval-nordic-law/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: an-anglo-norman-reader
-        title: An Anglo-Norman Reader
-        zh: 盎格鲁-诺曼语读本
-        url: https://mdr-maa.org/resource/an-anglo-norman-reader/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
       - id: arabic-documents-from-medieval-nubia
         title: Arabic Documents from Medieval Nubia
         zh: 中世纪努比亚的阿拉伯语文献
@@ -2517,50 +2752,10 @@ institutions:
         desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
         tags:
           - Withdrawn
-      - id: borromei-bank-research-project
-        title: Borromei Bank Research Project
-        zh: 博罗梅奥银行研究项目
-        url: https://mdr-maa.org/resource/borromei-bank-research-project/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
       - id: chant-discography
         title: Chant Discography
         zh: 圣歌曲目列表
         url: https://mdr-maa.org/resource/chant-discography/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: corpus-of-anglo-saxon-stone-sculpture
-        title: Corpus of Anglo-Saxon Stone Sculpture
-        zh: 盎格鲁-撒克逊石雕语料库
-        url: https://mdr-maa.org/resource/corpus-of-anglo-saxon-stone-sculpture/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: cpi-conductus-thirteenth-century-music-and-poetry
-        title: "CPI Conductus: Thirteenth-Century Music and Poetry"
-        zh: 《CPI Conductus：13世纪的音乐与诗歌》
-        url: https://mdr-maa.org/resource/cpi-conductus-thirteenth-century-music-and-poetry/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: dictionnaire-du-moyen-francais-1330-1500
-        title: Dictionnaire du Moyen Français (1330-1500)
-        zh: 中古法语词典（1330-1500年）
-        url: https://mdr-maa.org/resource/dictionnaire-du-moyen-francais-1330-1500/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: 4996-2
-        title: Digital Camino de Santiago
-        zh: 圣地亚哥朝圣之路数字地图
-        url: https://mdr-maa.org/resource/4996-2/
         desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
         desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
         tags:
@@ -2581,42 +2776,10 @@ institutions:
         desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
         tags:
           - Withdrawn
-      - id: how-divine-images-became-art-essays-on-the-rediscovery-study-and-collecting-of-medieval-icons-in-the-belle-epoque
-        title: "How Divine Images Became Art: Essays on the Rediscovery, Study and Collecting of Medieval Icons in the Belle Époque"
-        zh: 神圣图像如何成为艺术：美好时代中中世纪圣像的重新发现、研究与收藏论集
-        url: https://mdr-maa.org/resource/how-divine-images-became-art-essays-on-the-rediscovery-study-and-collecting-of-medieval-icons-in-the-belle-epoque/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
       - id: iconodansa
         title: ICONODANSA
         zh: ICONODANSA · 中世纪艺术图像索引
         url: https://mdr-maa.org/resource/iconodansa/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: image-knife-and-gluepot-early-assemblage-in-manuscript-and-print
-        title: "Image, Knife, and Gluepot: Early Assemblage in Manuscript and Print"
-        zh: 图像、刀具与胶锅：手稿与印刷品中的早期组合形式
-        url: https://mdr-maa.org/resource/image-knife-and-gluepot-early-assemblage-in-manuscript-and-print/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: insolubles-critical-edition-with-english-translation
-        title: "Insolubles: Critical Edition with English Translation"
-        zh: 《难解之书》：附英译校勘版
-        url: https://mdr-maa.org/resource/insolubles-critical-edition-with-english-translation/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: jesus-and-the-making-of-the-modern-mind-1380-1520
-        title: Jesus and the Making of the Modern Mind, 1380-1520
-        zh: 耶稣与现代思维的形成，1380-1520年
-        url: https://mdr-maa.org/resource/jesus-and-the-making-of-the-modern-mind-1380-1520/
         desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
         desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
         tags:
@@ -2629,22 +2792,6 @@ institutions:
         desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
         tags:
           - Withdrawn
-      - id: make-we-merry-more-and-less-an-anthology-of-medieval-english-popular-literature
-        title: "Make We Merry More and Less: An Anthology of Medieval English Popular Literature"
-        zh: 让我们更加欢乐：中世纪英语通俗文学选集
-        url: https://mdr-maa.org/resource/make-we-merry-more-and-less-an-anthology-of-medieval-english-popular-literature/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: metascripta
-        title: METAscripta
-        zh: METAscripta · 手稿残片数据库
-        url: https://mdr-maa.org/resource/metascripta/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
       - id: new-york-public-library-digital-collections
         title: New York Public Library Digital Collections
         zh: 纽约公共图书馆数字馆藏
@@ -2653,138 +2800,21 @@ institutions:
         desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
         tags:
           - Withdrawn
-      - id: piety-in-pieces-how-medieval-readers-customized-their-manuscripts
-        title: "Piety in Pieces: How Medieval Readers Customized their Manuscripts"
-        zh: 碎片中的虔诚：中世纪读者如何定制手稿
-        url: https://mdr-maa.org/resource/piety-in-pieces-how-medieval-readers-customized-their-manuscripts/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
+      - id: reconstructing-the-beauvais-missal
+        title: Reconstructing the Beauvais Missal
+        zh: Reconstructing the Beauvais Missal · 博韦弥撒书数字重构
+        url: https://brokenbooks2.omeka.net/
+        desc: The Beauvais Missal, written in or near Beauvais in the last quarter of the thirteenth century, was later dismembered and its leaves scattered; it is one of the best-known victims of twentieth-century American biblioclasm. This Omeka site documents the ongoing digital reconstruction of the manuscript, whose reconstructed form is hosted on the Fragmentarium platform, and presents findings, reconstructed quires and a bibliography. The project is led by Lisa Fagin Davis.
+        desc_zh: 《博韦弥撒书》（Beauvais Missal）约写于13世纪最后25年的法国博韦或其附近，后来被拆散、散叶流散，是20世纪美国“毁书”风潮中最著名的案例之一。该 Omeka 网站记录这部手稿正在进行的数字重构工作，重建成果托管于 Fragmentarium 平台，并展示研究发现、重构的册页与参考书目。项目由 Lisa Fagin Davis 主持。
         tags:
-          - Withdrawn
-      - id: points-of-contact-the-shared-intellectual-history-of-vocalisation-in-syriac-arabic-and-hebrew
-        title: "Points of Contact: The Shared Intellectual History of Vocalisation in Syriac, Arabic, and Hebrew"
-        zh: 接触点：叙利亚语、阿拉伯语与希伯来语发声的共享知识史
-        url: https://mdr-maa.org/resource/points-of-contact-the-shared-intellectual-history-of-vocalisation-in-syriac-arabic-and-hebrew/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: reading-the-juggler-of-notre-dame-medieval-miracles-and-modern-remakings
-        title: "Reading the Juggler of Notre Dame: Medieval Miracles and Modern Remakings"
-        zh: 《解读诺特丹的杂技师》：中世纪奇迹与现代改编作品
-        url: https://mdr-maa.org/resource/reading-the-juggler-of-notre-dame-medieval-miracles-and-modern-remakings/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: reti-medievali-iniziative-on-line-per-gli-studi-medievistici
-        title: Reti medievali. Iniziative on line per gli studi medievistici
-        zh: 中世纪网络：中世纪研究在线平台
-        url: https://mdr-maa.org/resource/reti-medievali-iniziative-on-line-per-gli-studi-medievistici/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: sefer-ha-pardes-by-jedaiah-ha-penini-a-critical-edition-with-english-translation
-        title: "Sefer ha-Pardes by Jedaiah ha-Penini: A Critical Edition with English Translation"
-        zh: Jedaiah ha-Penini《Sefer ha-Pardes》：附英译校勘版
-        url: https://mdr-maa.org/resource/sefer-ha-pardes-by-jedaiah-ha-penini-a-critical-edition-with-english-translation/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: studies-in-semitic-vocalisation-and-reading-traditions
-        title: Studies in Semitic Vocalisation and Reading Traditions
-        zh: 闪米特语发音与诵读传统研究
-        url: https://mdr-maa.org/resource/studies-in-semitic-vocalisation-and-reading-traditions/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: the-anglo-norman-dictionary
-        title: The Anglo-Norman Dictionary
-        zh: 《盎格鲁-诺曼词典》
-        url: https://mdr-maa.org/resource/the-anglo-norman-dictionary/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: the-bavarian-commentary-and-ovid
-        title: The Bavarian Commentary and Ovid
-        zh: 《巴伐利亚注释与奥维德作品》
-        url: https://mdr-maa.org/resource/the-bavarian-commentary-and-ovid/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
+          - Manuscripts
+          - Codicology
+          - Liturgy
+          - Images
       - id: the-corpus-of-romanesque-sculpture-in-britain-and-ireland
         title: The Corpus of Romanesque Sculpture in Britain and Ireland
         zh: 不列颠及爱尔兰的罗马式雕塑语料库
         url: https://mdr-maa.org/resource/the-corpus-of-romanesque-sculpture-in-britain-and-ireland/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: the-digital-grave
-        title: The Digital Grave
-        zh: 数字坟墓
-        url: https://mdr-maa.org/resource/the-digital-grave/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: the-juggler-of-notre-dame-and-the-medievalizing-of-modernity
-        title: The Juggler of Notre Dame and the Medievalizing of Modernity
-        zh: 巴黎圣母院的杂技师与现代性的中世纪化
-        url: https://mdr-maa.org/resource/the-juggler-of-notre-dame-and-the-medievalizing-of-modernity/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: the-life-of-nuns-love-politics-and-religion-in-medieval-german-convents
-        title: "The Life of Nuns: Love, Politics, and Religion in Medieval German Convents"
-        zh: 修女们的生活：中世纪德国修道院中的爱情、政治与宗教
-        url: https://mdr-maa.org/resource/the-life-of-nuns-love-politics-and-religion-in-medieval-german-convents/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: the-marvels-found-in-the-great-cities-and-in-the-seas-and-on-the-islands-a-representative-of-aǧaib-literature-in-syriac
-        title: "The Marvels Found in the Great Cities and in the Seas and on the Islands: A Representative of ‘Aǧā’ib Literature in Syriac"
-        zh: 大都市、海洋与岛屿中的奇观：叙利亚语“阿贾伊布”文学的代表作
-        url: https://mdr-maa.org/resource/the-marvels-found-in-the-great-cities-and-in-the-seas-and-on-the-islands-a-representative-of-a%c7%a7aib-literature-in-syriac/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: the-waning-sword-conversion-imagery-and-celestial-myth-in-beowulf
-        title: "The Waning Sword: Conversion Imagery and Celestial Myth in ‘Beowulf’"
-        zh: 衰刃：《贝奥武夫》中的转化意象与天界神话
-        url: https://mdr-maa.org/resource/the-waning-sword-conversion-imagery-and-celestial-myth-in-beowulf/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: touching-parchment-how-medieval-users-rubbed-handled-and-kissed-their-manuscripts
-        title: "Touching Parchment: How Medieval Users Rubbed, Handled, and Kissed Their Manuscripts"
-        zh: 触摸羊皮纸：中世纪人们如何抚摸、处理与亲吻他们的手稿
-        url: https://mdr-maa.org/resource/touching-parchment-how-medieval-users-rubbed-handled-and-kissed-their-manuscripts/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: vertical-readings-in-dantes-comedy
-        title: Vertical Readings in Dante’s Comedy
-        zh: 《神曲》纵向阅读
-        url: https://mdr-maa.org/resource/vertical-readings-in-dantes-comedy/
-        desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
-        desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
-        tags:
-          - Withdrawn
-      - id: wissensaggregator-mittelalter-und-fruhe-neuzeit-wiag-2
-        title: Wissensaggregator Mittelalter und Frühe Neuzeit (WIAG)
-        zh: 中世纪与早期近代知识聚合平台（WIAG）
-        url: https://mdr-maa.org/resource/wissensaggregator-mittelalter-und-fruhe-neuzeit-wiag-2/
         desc: Withdrawn from the MDR catalogue; the record is preserved by the Medieval Academy of America.
         desc_zh: 该资源已从MDR目录中移除，其相关记录由美国中世纪学院保存。
         tags:
@@ -3031,6 +3061,26 @@ institutions:
         tags:
           - Manuscripts
           - Digital Scriptorium
+  - id: wrightlibrary
+    name: Wright Library, Princeton Theological Seminary
+    zh: 普林斯顿神学院赖特图书馆
+    city: Princeton
+    country: United States
+    region: North America
+    lat: 40.3459
+    lon: -74.6664
+    sites:
+      - id: digital-camino-de-santiago
+        title: Digital Camino de Santiago
+        zh: 圣地亚哥朝圣之路数字指南
+        url: https://digitalcaminodesantiago.com/
+        desc: Digital Camino de Santiago is an online guide to the pilgrimage to the tomb of the apostle St. James in the Cathedral of Santiago de Compostela. A work in progress, it presents historical sites along the route and in Galicia, medieval archbishops and other figures, thematic essays, excerpts and translations of primary sources from the High and Late Middle Ages, images and bibliographical information, with plans for interactive maps.
+        desc_zh: 《圣地亚哥朝圣之路数字指南》是一部关于前往圣地亚哥-德孔波斯特拉主教座堂、使徒圣雅各墓朝圣之路的在线指南。项目仍在持续建设中，介绍沿途及加利西亚地区的历史遗址、中世纪大主教等人物、专题文章、盛期与晚期中世纪原始史料的摘录和译文、图像与书目信息，并计划加入互动地图。
+        tags:
+          - History
+          - Religion - Institutional Church
+          - Images
+          - Map
   - id: gutenberg
     name: Project Gutenberg Literary Archive Foundation
     zh: 古腾堡计划文学档案基金会
@@ -3050,6 +3100,26 @@ institutions:
           - Chivalry
           - Classics, Humanism
           - Catalog
+  - id: qmul
+    name: Queen Mary University of London
+    zh: 伦敦玛丽女王大学
+    city: London
+    country: United Kingdom
+    region: Europe
+    lat: 51.5244
+    lon: -0.0393
+    sites:
+      - id: borromei-bank-research-project
+        title: Borromei Bank Research Project
+        zh: 博罗梅奥银行研究项目
+        url: https://search.queenmaryhistoricalresearch.org
+        desc: An ESRC-funded project based at Queen Mary University of London, the Borromei Bank Research Project has digitised two fifteenth-century ledgers of the Bruges and London branches of the Milanese bank Filippo Borromei and partners. Its free searchable database contains more than 23,000 transactions translated from the original Italian, covering some 750 account holders and over 1,200 additional participants, with indexes of people, places, currencies and commodities.
+        desc_zh: 博罗梅奥银行研究项目由伦敦玛丽女王大学主持，获英国经济与社会研究理事会（ESRC）资助，数字化了米兰银行家菲利波·博罗梅奥及其合伙人在布鲁日和伦敦分行的两册 15 世纪账簿。其免费检索数据库收录逾 23,000 条由意大利语原文翻译的交易记录，涉及约 750 名账户持有人及 1,200 多名相关参与者，并提供人物、地点、货币与商品索引。
+        tags:
+          - Economy
+          - History
+          - Searchable Database
+          - Open Access
   - id: qub
     name: Queen's University Belfast
     zh: 贝尔法斯特女王大学
@@ -3115,6 +3185,26 @@ institutions:
           - Courtly Love
           - French
           - Audio Recording
+  - id: unina
+    name: University of Naples Federico II
+    zh: 那不勒斯费德里科二世大学
+    city: Naples
+    country: Italy
+    region: Europe
+    lat: 40.8455
+    lon: 14.2577
+    sites:
+      - id: reti-medievali-iniziative-on-line-per-gli-studi-medievistici
+        title: Reti medievali. Iniziative on line per gli studi medievistici
+        zh: 中世纪网络：中世纪研究在线平台
+        url: https://www.rm.unina.it/
+        desc: Reti Medievali is an online initiative for medieval studies launched in 1998 by scholars from the universities of Florence, Naples, Palermo, Venice and Verona. It publishes the open-access journal Reti Medievali Rivista, e-books, a teaching portal and an open archive, and its home page is hosted by the University of Naples Federico II.
+        desc_zh: Reti Medievali 是一个中世纪研究在线平台，1998 年由佛罗伦萨、那不勒斯、巴勒莫、威尼斯和维罗纳等大学的学者发起。平台出版开放获取期刊《Reti Medievali Rivista》，并提供电子书、教学门户与开放档案；其主页由那不勒斯费德里科二世大学服务器托管。
+        tags:
+          - Medieval Studies
+          - Open Access
+          - Portal/Gateway
+          - History
   - id: sexcodicology
     name: SexyCodicology
     zh: SexyCodicology 手稿学博客
@@ -4297,6 +4387,17 @@ institutions:
     lat: 53.373
     lon: -1.506
     sites:
+      - id: a-lexicon-of-medieval-nordic-law
+        title: A Lexicon of Medieval Nordic Law
+        zh: 中世纪北欧法律词典（LMNL）
+        url: https://www.dhi.ac.uk/lmnl/
+        desc: A Lexicon of Medieval Nordic Law (LMNL) is a multilingual dictionary covering legal terminology in medieval Nordic law texts. It contains over 7,000 Nordic headwords, more than 10,000 English equivalents and approximately 13,200 cross-references, drawing on 31 legal texts in Old Swedish, Old Icelandic, Old Norwegian, Old Danish, Old Gutnish and Old Faroese. The digital edition is maintained by the Digital Humanities Institute at the University of Sheffield.
+        desc_zh: 《中世纪北欧法律词典》（A Lexicon of Medieval Nordic Law, LMNL）是一部多语种词典，收录中世纪北欧法律文本中的法律术语，包含 7,000 多个北欧语词目、10,000 多条英文对应词和约 13,200 条交叉参照，取材于古瑞典语、古冰岛语、古挪威语、古丹麦语、古哥特兰语和古法罗语的 31 部法律文本。数字版由谢菲尔德大学数字人文研究所维护。
+        tags:
+          - Dictionaries
+          - Law
+          - Dictionary/Glossary
+          - Medieval Studies
       - id: manuscripts-of-the-west-midlands
         title: Manuscripts of the West Midlands
         zh: 西米德兰兹的手稿
@@ -4327,13 +4428,13 @@ institutions:
     lon: -1.3975
     sites:
       - id: cpi-conductus-cantum-pulcriorem-invenire
-        title: "CPI: Conductus, Cantum pulcriorem invenire"
-        zh: 《CPI：探寻更优美的歌唱旋律》
-        url: https://catalogue.conductus.ac.uk/#/
-        desc: CPI is a database of conductus, sacred but non-liturgical chants used in the processions; conductus were especially popular in France from the 12th to the 13th century. The database is presented in a column arrangement through which one can search by conductus, manuscript, form, “syllabic/melismatic,” and the stanzas transmitted.
-        desc_zh: CPI是一个收录了各种行进圣歌的数据库，这类圣歌属于宗教性质但并非用于礼拜仪式，尤其在12至13世纪的法国极为流行。该数据库采用列式结构，用户可依据行进圣歌名称、手稿编号、曲式、“音节式/分节式”以及传抄的诗节来进行检索。
+        title: "CPI Conductus: Thirteenth-Century Music and Poetry"
+        zh: CPI Conductus：13世纪的音乐与诗歌
+        url: https://catalogue.conductus.ac.uk/
+        desc: CPI Conductus (Cantum pulcriorem invenire) is a database of conductus, sacred but non-liturgical Latin songs used in processions and especially popular in France from the twelfth to the thirteenth century. It allows searching by conductus, manuscript, form, syllabic/melismatic style and transmitted stanzas, and is maintained by the University of Southampton.
+        desc_zh: CPI Conductus（Cantum pulcriorem invenire）是一个收录行进圣歌的数据库，这类圣歌属于宗教性质但并非用于礼拜仪式，尤其在 12—13 世纪的法国十分流行。用户可按圣歌名称、手稿、曲式、音节式/分节式风格及传抄诗节进行检索。该数据库由南安普顿大学维护。
         tags:
-          - Clergy
+          - Music
           - Literature
           - Catalog
       - id: medieval-soldier-database
@@ -12433,12 +12534,24 @@ institutions:
           - Herzog August Bibliothek Wolfenbüttel Handschriftendatenbank
   - id: dmm-566
     name: Saint Louis University
+    zh: 圣路易斯大学
     city: St. Louis
     country: United States
     region: North America
     lat: 38.6273
     lon: -90.1979
     sites:
+      - id: broken-books
+        title: Broken Books
+        zh: Broken Books · 散佚手稿虚拟重构
+        url: https://brokenbooks.omeka.net/
+        desc: Broken Books is a web-based environment for the virtual reconstruction of pre-modern manuscript books that were at some point taken apart, “broken” into pieces and dispersed. Its first project reconstructs the Llangattock Breviary (the Breviary of Leonello d’Este) by gathering images and cataloguing metadata for surviving leaves; a second Broken Books project is hosted separately. Created by Debra Taylor Cashion (Saint Louis University).
+        desc_zh: Broken Books 是一个用于虚拟重构前现代手稿书籍的网络环境，这些书籍曾在历史上被拆散、“破碎”为若干部分并流散各地。项目的首个案例是重构 Llangattock 祈祷书（即 Leonello d’Este 的祈祷书），通过汇集现存散叶的图像与编目元数据，力图还原手稿原貌；第二个 Broken Books 项目另设站点。项目由圣路易斯大学的 Debra Taylor Cashion 创建。
+        tags:
+          - Manuscripts
+          - Codicology
+          - Manuscript Studies
+          - Images
       - id: dmm-566
         title: Digital Scriptorium collection
         url: https://search.digital-scriptorium.org/?f%5Binstitution_facet%5D%5B%5D=Saint%20Louis%20University
@@ -12447,6 +12560,16 @@ institutions:
           - Manuscripts
           - Digital Scriptorium
           - IIIF
+      - id: metascripta
+        title: METAscripta
+        zh: METAscripta · 梵蒂冈影片图书馆手稿元数据项目
+        url: https://metascripta.omeka.net/
+        desc: METAscripta is the digitization and metadata project of the Knights of Columbus Vatican Film Library, Department of Special Collections, Saint Louis University. It uses summary indexing, embedded image tagging, controlled vocabulary and crowdsourcing to support study of the library’s microfilm collection of manuscripts from the Biblioteca Apostolica Vaticana; a separate site, METAscripta.org, hosts the digital library, crowd-cataloging system and Scholar’s Workbench.
+        desc_zh: METAscripta 是圣路易斯大学特藏部“哥伦布骑士会梵蒂冈影片图书馆”的数字化与元数据项目。项目通过概要索引、图像内嵌标注、受控词表与众包方式，支持研究该馆收藏的梵蒂冈宗座图书馆手稿缩微胶片；其数字图书馆、众包编目系统与 Scholar’s Workbench 另见 METAscripta.org。
+        tags:
+          - Manuscripts
+          - Manuscript Studies
+          - Catalog
   - id: dmm-346
     name: Santa Maria della Fava
     city: Venice
