@@ -1,7 +1,7 @@
 /**
- * [INPUT]: DOM declared in index.html (#piano-player and its .piano-toggle, .piano-progress-fill, .piano-time); data-midi-dir on the root and its manifest.json, or a single data-midi URL; assets/vendor/spessasynth/spessasynth.bundle.js + processor; assets/soundfonts/GeneralUser-GS.sf3
- * [OUTPUT]: GA.PianoPlayer — a shuffled MIDI playlist rendered by SpessaSynth: play/pause, elapsed time, read-only progress, automatic hand-off
- * [POS]: audio layer, independent of app.js. SpessaSynth's WorkletSynthesizer and Sequencer own parsing, voice allocation and timing. Instrument program/bank/SysEx changes are stripped from the playback copy only, and every channel is forced to bank 0 / program 0 (Grand Piano).
+ * [INPUT]: DOM declared on any page (#piano-player and its .piano-toggle, .piano-progress-fill, .piano-time); data-midi-dir on the root and its manifest.json, or a single data-midi URL; assets/vendor/spessasynth/spessasynth.bundle.js + processor; assets/soundfonts/GeneralUser-GS.sf3
+ * [OUTPUT]: GA.PianoPlayer — a shuffled MIDI playlist rendered by SpessaSynth: play/pause, elapsed time, read-only progress, automatic hand-off; load(url) switches to a single file and announces it with a piano:track event; the SpessaSynth bundle is fetched on first playback, not at page load
+ * [POS]: audio layer, independent of app.js and of the standard edition. Asset URLs are resolved from this script's own location, so the same file serves the atlas at / and the site under /standard/. SpessaSynth's WorkletSynthesizer and Sequencer own parsing, voice allocation and timing. Instrument program/bank/SysEx changes are stripped from the playback copy only, and every channel is forced to bank 0 / program 0 (Grand Piano).
  * [PROTOCOL]: Update this header on change, then check CLAUDE.md
  */
 (function () {
@@ -9,11 +9,36 @@
 
   const GA = window.GA = window.GA || {};
 
-  const WORKLET_URL = 'assets/vendor/spessasynth/spessasynth_processor.min.js';
-  const SOUNDFONT_URL = 'assets/soundfonts/GeneralUser-GS.sf3';
+  // Resolve assets from the script, not the page: /js/piano-player.js -> /.
+  const SELF = document.currentScript;
+  const BASE = SELF ? new URL('../', SELF.src).href : new URL('./', location.href).href;
+  const WORKLET_URL = BASE + 'assets/vendor/spessasynth/spessasynth_processor.min.js';
+  const SOUNDFONT_URL = BASE + 'assets/soundfonts/GeneralUser-GS.sf3';
+  const BUNDLE_URL = BASE + 'assets/vendor/spessasynth/spessasynth.bundle.js';
   const CACHE_NAME = 'eridane-audio-v1';
   const VOICE_CAP = 350;
   const MASTER_GAIN = 5;
+
+  let bundlePromise = null;
+
+  // The atlas loads the bundle with a <script> tag; the standard edition does
+  // not, so the first play fetches it. Either way _initSynth awaits this.
+  function loadBundle() {
+    if (window.SpessaSynth) return Promise.resolve(window.SpessaSynth);
+    if (!bundlePromise) {
+      bundlePromise = new Promise(function (resolve, reject) {
+        const script = document.createElement('script');
+        script.src = BUNDLE_URL;
+        script.onload = function () {
+          if (window.SpessaSynth) resolve(window.SpessaSynth);
+          else reject(new Error('SpessaSynth bundle did not initialise'));
+        };
+        script.onerror = function () { reject(new Error('SpessaSynth bundle could not be loaded')); };
+        document.head.appendChild(script);
+      });
+    }
+    return bundlePromise;
+  }
 
   function clock(seconds) {
     const whole = Math.max(0, Math.floor(seconds));
@@ -70,6 +95,8 @@
     this.raf = 0;
     this.suspendTask = null;
     this.lastRatio = -1;
+    this.currentUrl = '';
+    this.urlByName = {};
 
     this._bind();
     this._setPlaying(false);
@@ -148,12 +175,12 @@
 
   PianoPlayer.prototype._initSynth = async function () {
     if (this.synth) return;
-    const lib = window.SpessaSynth;
-    if (!lib || !lib.WorkletSynthesizer || !lib.Sequencer) {
-      throw new Error('SpessaSynth bundle is missing');
-    }
     if (!this.ctx || !this.ctx.audioWorklet) {
       throw new Error('AudioWorklet is not supported');
+    }
+    const lib = await loadBundle();
+    if (!lib || !lib.WorkletSynthesizer || !lib.Sequencer) {
+      throw new Error('SpessaSynth bundle is missing');
     }
 
     this._writeTime(0, true);
@@ -184,8 +211,15 @@
     seq.eventHandler.addEvent('songChange', 'eridane-player', function (data) {
       const midi = data && data.midiData;
       const displayName = midi && (midi.name || midi.fileName);
-      if (displayName) self.root.title = 'Now playing · ' + displayName;
+      const named = (midi && midi._eridaneUrl) || (displayName && self.urlByName[displayName]) || '';
+      if (named) self.currentUrl = named;
+      // A manually loaded track has its own title from load(); only the
+      // playlist needs the sequencer's file label.
+      if (displayName && (self.midiDir || named)) self.root.title = 'Now playing · ' + displayName;
       self._forceGrandPiano();
+      self.root.dispatchEvent(new CustomEvent('piano:track', {
+        detail: { url: named || '', name: displayName || '' }
+      }));
     });
     this.seq = seq;
   };
@@ -226,10 +260,11 @@
     try {
       const playback = lib.BasicMIDI.fromArrayBuffer(binary, name);
       preparePlaybackMidi(playback);
+      playback._eridaneUrl = url;
       return playback;
     } catch (error) {
       console.warn('[piano] could not prepare ' + name + ':', error);
-      return { binary, fileName: name };
+      return { binary, fileName: name, _eridaneUrl: url };
     }
   };
 
@@ -271,6 +306,13 @@
     if (!list.length) throw new Error('No MIDI files available');
 
     this.seq.shuffleSongs = !!this.midiDir && list.length > 1;
+    this.urlByName = {};
+    for (let i = 0; i < list.length; i++) {
+      const item = list[i];
+      if (!item || !item._eridaneUrl) continue;
+      if (item.name) this.urlByName[item.name] = item._eridaneUrl;
+      if (item.fileName) this.urlByName[item.fileName] = item._eridaneUrl;
+    }
     this.seq.loadNewSongList(list);
     this.seq.loopCount = 0;
     this._forceGrandPiano();
@@ -319,19 +361,38 @@
   };
 
   PianoPlayer.prototype.load = async function (url) {
-    if (this.playing) this.pause();
-    this.midiUrl = url || '';
-    this.midiDir = '';
-    await this._ensureAudio();
-    if (!this.synth) await this._initSynth();
-    if (!this.midiUrl) return;
-    const track = await this._fetchMidi(this.midiUrl);
-    this.seq.shuffleSongs = false;
-    this.seq.loadNewSongList([track]);
-    this.seq.loopCount = 0;
-    this._forceGrandPiano();
-    this.ready = true;
-    await this.play();
+    if (!url) return;
+    // Serialise loads: a second click while the first is still fetching or
+    // building the synth replaces the pending request instead of racing it.
+    if (this.busy) { this.queuedUrl = url; return; }
+    this.busy = true;
+    this.queuedUrl = '';
+    this.button.setAttribute('aria-busy', 'true');
+    try {
+      if (this.playing) this.pause();
+      this.midiUrl = url;
+      this.midiDir = '';
+      await this._ensureAudio();
+      if (!this.synth) await this._initSynth();
+      const track = await this._fetchMidi(url);
+      this.seq.shuffleSongs = false;
+      this.seq.loadNewSongList([track]);
+      this.seq.loopCount = 0;
+      this._forceGrandPiano();
+      this.ready = true;
+      this.currentUrl = url;
+      this.root.title = 'Now playing · ' + (track.fileName || track.name || trackLabel(url));
+      this.root.dispatchEvent(new CustomEvent('piano:track', {
+        detail: { url: url, name: track.fileName || '' }
+      }));
+      await this.play();
+    } finally {
+      this.busy = false;
+      this.button.removeAttribute('aria-busy');
+      const next = this.queuedUrl;
+      this.queuedUrl = '';
+      if (next) this.load(next);
+    }
   };
 
 

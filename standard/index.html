@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<!--
+  [INPUT]: standard.css, standard.js, ../assets/vendor/js-yaml.min.js, ../data.yml, ../logo.svg
+  [OUTPUT]: standard edition home: hero, live counts, three ways into the collection, featured resources, regional index
+  [POS]: standard edition entry page; linked from the atlas HUD door
+  [PROTOCOL]: Update this header on change, then check CLAUDE.md
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERIDANE · Standard Edition</title>
+  <meta name="description" content="The standard edition of ERIDANE: a reading room for a digital atlas of international academic resources, with research search, projects, and teaching materials.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('orbis:theme'); } catch (e) {}
+      var light = saved ? saved === 'light' : !window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = light ? 'light' : 'dark';
+    })();
+  </script>
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/literata-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="standard.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="ERIDANE academic resource atlas — standard edition home">
+        <span class="brand-mark" aria-hidden="true"><img src="../logo.svg" alt=""></span>
+        <span class="brand-text"><strong>ERIDANE</strong><em>Academic Atlas</em></span>
+      </a>
+      <nav class="site-nav" aria-label="Standard edition">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="research.html">Start Research</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="books.html">Books</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <!-- Same piano player as the atlas: data-midi-dir shuffles the .mid files in its manifest.json. -->
+        <div class="piano-player" id="piano-player" role="group" aria-label="Piano player" data-midi-dir="../assets/midi">
+          <button class="piano-toggle" type="button" aria-label="Play the piano playlist" aria-pressed="false">
+            <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.4 3.3l7.2 4.7-7.2 4.7z" fill="currentColor"/></svg>
+            <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.4 3.4h2.4v9.2H4.4zM9.2 3.4h2.4v9.2H9.2z" fill="currentColor"/></svg>
+          </button>
+          <span class="piano-progress" aria-hidden="true"><span class="piano-progress-fill"></span></span>
+          <span class="piano-time">0:00</span>
+        </div>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M10 1.6v2.2M10 16.2v2.2M1.6 10h2.2M16.2 10h2.2M4.1 4.1l1.6 1.6M14.3 14.3l1.6 1.6M15.9 4.1l-1.6 1.6M5.7 14.3l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M15.4 12.2A6.2 6.2 0 0 1 7.8 4.6a6.4 6.4 0 1 0 7.6 7.6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <a class="atlas-link" href="../index.html">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7 9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Open the atlas</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <p class="kicker">The standard edition</p>
+          <h1>A reading room for the <em>atlas</em>.</h1>
+          <p class="lede">ERIDANE Academic Atlas brings together online resources on the <em style="color:#c74332;">Ancient</em>, <em style="color:#c74332;">Medieval</em>, and <em style="color:#c74332;">Renaissance</em> worlds from across the globe. This standard edition transforms the map into a traditional library website, allowing users to search digitized resources, explore the projects behind them, and discover materials for further reading.
+          </p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="research.html">Start research
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button--ghost" href="projects.html">Browse projects</a>
+          </div>
+        </div>
+        <aside class="stats-card" aria-label="Collection at a glance">
+          <h2>Collection at a glance</h2>
+          <div class="stat-grid">
+            <div class="stat"><b data-stat="institutions">—</b><span>Institutions</span></div>
+            <div class="stat"><b data-stat="resources">—</b><span>Resources</span></div>
+            <div class="stat"><b data-stat="countries">—</b><span>Countries</span></div>
+            <div class="stat"><b data-stat="regions">—</b><span>Regions</span></div>
+          </div>
+          <p class="small muted" style="margin:16px 0 0">Updated from <code>data.yml</code> at load time.</p>
+        </aside>
+      </section>
+
+      <div data-data-error class="empty-state" role="alert" hidden></div>
+
+      <section class="section" aria-labelledby="ways-in">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Three ways in</p>
+            <h2 id="ways-in">What would you like to do?</h2>
+          </div>
+        </div>
+        <div class="entry-cards">
+          <a class="entry-card" href="research.html">
+            <span class="entry-no">01</span>
+            <h3>Start Research</h3>
+            <p>Search every listed collection by institution, region, theme and digital format — IIIF, open access, images, full text.</p>
+            <span class="entry-go">Search the collection →</span>
+          </a>
+          <a class="entry-card" href="projects.html">
+            <span class="entry-no">02</span>
+            <h3>Projects</h3>
+            <p>Meet the corpora, gazetteers, databases and digital editions that hold the collection together.</p>
+            <span class="entry-go">See the projects →</span>
+          </a>
+          <a class="entry-card" href="books.html">
+            <span class="entry-no">03</span>
+            <h3>Books</h3>
+            <p>Open-access books, anthologies and reading editions from the institutions in the atlas.</p>
+            <span class="entry-go">Browse books →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="featured">
+        <div class="section-head">
+          <div>
+            <p class="kicker">From the collection</p>
+            <h2 id="featured">Start with these</h2>
+          </div>
+          <a class="section-link" href="projects.html">Browse all projects →</a>
+        </div>
+        <div class="resource-grid" id="home-featured" aria-live="polite"></div>
+      </section>
+
+      <section class="section section--regions" aria-labelledby="regions">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Geographies</p>
+            <h2 id="regions">Where the collection lives</h2>
+          </div>
+        </div>
+        <div class="region-grid" id="home-regions"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ERIDANE academic resource atlas — standard edition home">
+          <span class="brand-mark" aria-hidden="true"><img src="../logo.svg" alt=""></span>
+          <span class="brand-text"><strong>ERIDANE</strong><em>Academic Atlas</em></span>
+        </a>
+        <p>An atlas of international academic resources, indexed by graticule and readable as a library.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="research.html">Start Research</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="books.html">Books</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a href="../index.html">Interactive atlas</a></li>
+          <li><a href="about.html#data">Data and sources</a></li>
+          <li><a href="about.html#colophon">Colophon</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© <span id="year">2026</span> ERIDANE · Standard edition</span>
+      <span>Built from <code>data.yml</code> · no tracking</span>
+    </div>
+  </footer>
+
+  <noscript><div class="wrap empty-state">This edition needs JavaScript to read the collection. Enable JavaScript and reload.</div></noscript>
+  <script src="../assets/vendor/js-yaml.min.js"></script>
+  <script src="../js/piano-player.js"></script>
+  <script src="standard.js"></script>
+</body>
+</html>

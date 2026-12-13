@@ -49,12 +49,13 @@
     brandStrong: $('.brand-text strong'),
     brandEm: $('.brand-text em'),
     brandText: $('.brand-text'),
-    brandMark: $('.brand-mark')
+    brandMark: $('.brand-mark'),
+    doorLink: $('.door-link')
   };
 
   const toneTargets = [
     els.brandStrong, els.brandEm, els.brandMark,
-    els.legendTitle, els.counter
+    els.legendTitle, els.counter, els.doorLink
   ].filter(Boolean);
 
   const THEME_KEY = 'orbis:theme';
