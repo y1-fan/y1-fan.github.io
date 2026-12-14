@@ -21232,3 +21232,26 @@ institutions:
             - Digital Library
           tech:
             - Open Access
+  - id: bibliotheque-assemblee-nationale
+    name: Bibliothèque de l'Assemblée Nationale
+    zh: 法国国民议会图书馆
+    city: Paris
+    country: France
+    region: Europe
+    lat: 48.8600
+    lon: 2.3185
+    sites:
+      - id: arca-assemblee-nationale
+        title: ARCA collection
+        zh: ARCA 藏品
+        url: https://arca.irht.cnrs.fr/collection/2292/manuscripts
+        type: digires
+        desc: "Digitised manuscripts and early printed books of the Bibliothèque de l'Assemblée Nationale in Paris, available through ARCA. The catalogue records 85 digitised items, chiefly from the 15th to 18th centuries, including parliamentary proceedings, royal portraits and incunabula. IIIF manifests are available."
+        desc_zh: "法国国民议会图书馆藏品的数字化版本，通过 ARCA 发布，收录 85 件数字化藏品，主要为 15–18 世纪的议会记录、王室肖像与摇篮本，并提供 IIIF 清单。"
+        tags:
+          fields:
+            - Manuscripts
+            - Early Printed Books
+          tech:
+            - ARCA
+            - IIIF
