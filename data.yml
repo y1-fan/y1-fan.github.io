@@ -45,6 +45,23 @@ institutions:
           kind:
             - Courses
           tech: []
+      - id: corpus-corporum
+        title: Corpus Corporum
+        zh: Corpus Corporum · 拉丁文本语料库
+        url: https://mlat.uzh.ch/
+        type: project
+        desc: "Corpus Corporum is a Latin text repository and research platform developed at the University of Zurich. TEI XML files of Latin texts can be published, searched (including proximity and lemmatised search), analysed metrically and downloaded; the corpus ranges from biblical versions to medieval and Neo-Latin works."
+        desc_zh: "Corpus Corporum 是苏黎世大学开发的拉丁文本语料库与研究平台，可发布、检索（包括邻近检索与词形还原检索）、进行韵律分析并下载 TEI XML 文本，内容涵盖圣经版本、中世纪与近现代拉丁著作。"
+        tags:
+          fields:
+            - Latin
+            - Medieval Studies
+            - Digital Humanities
+          kind:
+            - Digital Library
+            - Searchable Database
+          tech:
+            - Downloadable data
   - id: khi
     name: Kunsthistorisches Institut in Florenz
     zh: KHI · 佛罗伦萨艺术史研究所
@@ -21162,3 +21179,56 @@ institutions:
         type: book
         desc: "What did it mean to be a stranger in sixteenth and seventeenth-century England? How were other nations, cultures, and religions perceived? What happened when individuals moved between languages, countries, religions, and spaces? Following the model of Raymond Williams’s classic Keywords: A Vocabulary of Culture and Society (1976), Keywords of Identity, Race, and Human Mobility analyses a selection of terms that were central to the conceptualisation of identity, race, migration, and transculturality in the early modern period. In many cases, the concepts, preconceptions, and debates that they embody – or sometimes subsume – came to play formative roles in the articulation of identity, rights, and power in subsequent periods. Together, the essays in this volume provide an invaluable resource for anyone interested in the development of issues of identity, belonging, and human mobility."
         tags: {}
+  - id: worth-media
+    name: Worth Media
+    city: Fort Worth
+    country: United States
+    region: North America
+    lat: 32.7555
+    lon: -97.3308
+    sites:
+      - id: ancient-library
+        title: Ancient Library
+        url: https://ancientlibrary.net/
+        type: project
+        desc: "The Greek and Latin classics in the original, with every word parsed: more than 5,300 works from Homer and Plato to Virgil and Cicero. Clicking a word shows its dictionary form, full morphology and the complete Liddell–Scott–Jones or Lewis & Short entry; Greek texts also carry Text-Critical Review developed with Princeton's Logion Project. Texts come from the Perseus Digital Library, with a free offline edition."
+        tags:
+          fields:
+            - Classics, Humanism
+            - Greek
+            - Latin
+          kind:
+            - Digital Library
+          tech:
+            - Open Access
+            - Downloadable data
+      - id: better-gutenberg
+        title: Better Gutenberg
+        url: https://bettergutenberg.org/
+        type: project
+        desc: "Nearly 22,000 public-domain books, from literature and history to art and philosophy, rebuilt as clean, modern EPUBs with new covers. Titles can be read online, downloaded one at a time, or taken as a complete offline library; texts come from Project Gutenberg."
+        tags:
+          fields:
+            - Literature
+            - Classics, Humanism
+            - History
+          kind:
+            - Digital Library
+          tech:
+            - Open Access
+            - E-book
+            - Downloadable data
+      - id: ancient-bible
+        title: The Ancient Bible
+        url: https://theancientbible.org/
+        type: project
+        desc: "The Hebrew, Aramaic and Greek Scriptures with every word parsed: the Hebrew Bible, the Septuagint, the New Testament, the intertestamental writings and the Dead Sea Scrolls. Each word shows its dictionary form, a plain-English grammatical analysis, a short definition and the full lexicon entry."
+        tags:
+          fields:
+            - Biblical studies
+            - Hebrew
+            - Greek
+          kind:
+            - Digital Library
+          tech:
+            - Open Access
