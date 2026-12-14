@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <!--
   [INPUT]: standard.css, standard.js, ../assets/vendor/js-yaml.min.js, ../data.yml, ../logo.svg
-  [OUTPUT]: books page: resources typed book, with descriptions and an on-page filter
+  [OUTPUT]: books page: resources typed book, with descriptions, a full-text filter and a theme filter built from the fields tag group
   [POS]: standard edition book shelf
   [PROTOCOL]: Update this header on change, then check CLAUDE.md
 -->
@@ -39,6 +39,7 @@
           <li><a href="research.html">Start Research</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="books.html" aria-current="page">Books</a></li>
+          <li><a href="curated.html">Curated</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
       </nav>
@@ -106,6 +107,9 @@
 
       <div class="toolbar-inline">
         <input type="search" id="learn-search" placeholder="Filter books, institutions, descriptions…" aria-label="Filter books">
+        <select class="filter-select" id="learn-theme" aria-label="Filter books by theme">
+          <option value="">All themes</option>
+        </select>
       </div>
 
       <section class="books-shelf" aria-labelledby="books-head">
@@ -114,6 +118,7 @@
           <p><span data-learn-count="books">—</span> resources typed <code>book</code>: open-access books, anthologies and reading editions.</p>
         </div>
         <ul class="books-grid" id="learn-books" aria-live="polite"></ul>
+        <p class="empty-state" id="books-empty" role="status" hidden><strong>No books match these filters.</strong>Try another theme or a broader search.</p>
       </section>
     </div>
   </main>
@@ -133,6 +138,7 @@
           <li><a href="research.html">Start Research</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="books.html">Books</a></li>
+          <li><a href="curated.html">Curated</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
       </div>

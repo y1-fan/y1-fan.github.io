@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <!--
   [INPUT]: standard.css, standard.js, ../assets/vendor/js-yaml.min.js, ../data.yml, ../logo.svg
-  [OUTPUT]: research page: free-text search, region/theme/format filters, digitisation summary, paginated results
+  [OUTPUT]: research page: free-text search, continent/country/city filters, sort, paginated results
   [POS]: standard edition search portal; the main answer to "what is digitised, and where?"
   [PROTOCOL]: Update this header on change, then check CLAUDE.md
 -->
@@ -10,7 +10,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Start Research · ERIDANE Standard Edition</title>
-  <meta name="description" content="Search the ERIDANE collection by institution, region, theme and digital format: IIIF manifests, open access, image collections and searchable databases.">
+  <meta name="description" content="Search the ERIDANE collection by place, institution or resource title, then narrow results by continent, country and city: IIIF manifests, open access, image collections and searchable databases.">
   <meta name="color-scheme" content="light dark">
   <script>
     (function () {
@@ -39,6 +39,7 @@
           <li><a href="research.html" aria-current="page">Start Research</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="books.html">Books</a></li>
+          <li><a href="curated.html">Curated</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
       </nav>
@@ -82,13 +83,21 @@
       <div class="research-layout">
         <aside class="filters" aria-label="Filters">
           <div class="filter-group">
-            <h2>Region</h2>
-            <div class="filter-list" id="filters-region"></div>
+            <h2>Continent</h2>
+            <select class="filter-select" id="filter-continent" aria-label="Filter by continent">
+              <option value="">All continents</option>
+            </select>
           </div>
           <div class="filter-group">
-            <h2>Theme</h2>
-            <select class="filter-select" id="filter-tag" aria-label="Filter by theme">
-              <option value="">Any theme</option>
+            <h2>Country</h2>
+            <select class="filter-select" id="filter-country" aria-label="Filter by country">
+              <option value="">All countries</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <h2>City</h2>
+            <select class="filter-select" id="filter-city" aria-label="Filter by city">
+              <option value="">All cities</option>
             </select>
           </div>
           <button class="filter-reset" id="filter-reset" type="button">Reset all filters</button>
@@ -97,7 +106,6 @@
         <section class="research-main" aria-label="Search results">
           <form class="search-bar" id="research-form" role="search">
             <input type="search" id="q" name="q" placeholder="Search places, cities, institutions, titles…" aria-label="Search the collection" autocomplete="off" spellcheck="false">
-            <button class="button button--primary" type="submit">Search</button>
           </form>
 
           <div class="results-toolbar">
@@ -105,7 +113,7 @@
             <label class="sort-label">Sort
               <select id="sort" aria-label="Sort results">
                 <option value="relevance">Institution A–Z</option>
-                <option value="region">Region A–Z</option>
+                <option value="region">Continent A–Z</option>
               </select>
             </label>
           </div>
@@ -135,6 +143,7 @@
           <li><a href="research.html">Start Research</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="books.html">Books</a></li>
+          <li><a href="curated.html">Curated</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
       </div>

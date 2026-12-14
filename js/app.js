@@ -129,7 +129,11 @@
         site.zh = site.zh || '';
         site.desc = site.desc || '';
         site.desc_zh = site.desc_zh || '';
-        site.tags = Array.isArray(site.tags) ? site.tags : [];
+        site.tags = Array.isArray(site.tags)
+          ? site.tags
+          : (site.tags && typeof site.tags === 'object'
+            ? [].concat(site.tags.fields || [], site.tags.kind || [], site.tags.tech || []).filter(Boolean)
+            : []);
         site.id = site.id == null ? '' : String(site.id);
         site.key = site.id || site.url || site.title;
       });

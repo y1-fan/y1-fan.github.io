@@ -8,7 +8,6 @@
   'use strict';
 
   var THEME_KEY = 'orbis:theme';
-  var FORMAT_TAGS = ['IIIF', 'Open Access', 'Images', 'E-book'];
   var PAGE = document.body.getAttribute('data-page') || 'home';
   var DATA_URL = '../data.yml';
 
@@ -103,17 +102,35 @@
     return dataPromise;
   }
 
+  // sites carry tags as { fields, kind, tech }; an old flat array is treated
+  // as fields so a half-migrated file still renders.
+  function tagGroups(raw) {
+    var groups = { fields: [], kind: [], tech: [] };
+    if (Array.isArray(raw)) {
+      groups.fields = raw.filter(Boolean);
+    } else if (raw && typeof raw === 'object') {
+      ['fields', 'kind', 'tech'].forEach(function (key) {
+        groups[key] = Array.isArray(raw[key]) ? raw[key].filter(Boolean) : [];
+      });
+    }
+    return groups;
+  }
+
   function normalizeData(list) {
     var institutions = list.filter(function (inst) { return inst && inst.id && inst.name; });
     var items = [];
     institutions.forEach(function (inst) {
       (inst.sites || []).forEach(function (site) {
         if (!site || !site.title || !site.url) return;
-        var tags = Array.isArray(site.tags) ? site.tags.filter(Boolean) : [];
+        var groups = tagGroups(site.tags);
+        var tags = groups.fields.concat(groups.kind, groups.tech);
         items.push({
           inst: inst,
           site: site,
           type: site.type || '',
+          fields: groups.fields,
+          kind: groups.kind,
+          tech: groups.tech,
           tags: tags,
           // Start Research searches only the place, city, institution and
           // resource title; Projects and Books search everything below.
@@ -142,14 +159,6 @@
     };
   }
 
-  function tagCounts(items) {
-    var counts = new Map();
-    items.forEach(function (item) {
-      item.tags.forEach(function (tag) { counts.set(tag, (counts.get(tag) || 0) + 1); });
-    });
-    return counts;
-  }
-
   function regionCounts(items) {
     var counts = new Map();
     items.forEach(function (item) {
@@ -168,9 +177,10 @@
   /* ------------------------------------------------------------------ */
   /* Fragments                                                          */
   /* ------------------------------------------------------------------ */
-  function tagLinks(tags, limit) {
+  // Tags are descriptive only now that the theme filter is gone.
+  function tagChips(tags, limit) {
     return (tags || []).slice(0, limit || 3).map(function (tag) {
-      return '<a class="tag" href="research.html?tag=' + encodeURIComponent(tag) + '">' + escapeHtml(tag) + '</a>';
+      return '<span class="tag">' + escapeHtml(tag) + '</span>';
     }).join('');
   }
 
@@ -179,12 +189,14 @@
     var site = item.site;
     var url = safeUrl(site.url);
     var place = [inst.name, inst.city, inst.country].filter(Boolean).join(' · ');
+    var kind = item.kind && item.kind.length ? item.kind[0] : '';
     return '' +
       '<article class="resource-card">' +
         '<p class="meta">' + escapeHtml(place) + '</p>' +
         '<h3><a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(site.title) + '</a></h3>' +
         (site.desc ? '<p>' + escapeHtml(site.desc) + '</p>' : '') +
-        (item.tags.length ? '<div class="tag-row">' + tagLinks(item.tags, 3) + '</div>' : '') +
+        (item.fields.length ? '<div class="tag-row">' + tagChips(item.fields, 3) + '</div>' : '') +
+        (kind ? '<span class="kind-mark">' + escapeHtml(kind) + '</span>' : '') +
       '</article>';
   }
 
@@ -217,7 +229,7 @@
     var image = id
       ? '<img src="covers/web/' + encodeURIComponent(id) + '.jpg" data-cover="' + escapeHtml(id) + '" data-step="0" alt="" loading="lazy" decoding="async" onerror="window.eridaneCoverError&&window.eridaneCoverError(this)">'
       : '';
-    return '<li class="book-card" data-search="' + escapeHtml(item.haystack || '') + '">' +
+    return '<li class="book-card" data-search="' + escapeHtml(item.haystack || '') + '" data-fields="' + escapeHtml((item.fields || []).join('|')) + '">' +
       '<div class="book-cover">' + image +
         '<span class="cover-fallback" aria-hidden="true">' + escapeHtml(coverInitials(site.title)) + '</span>' +
       '</div>' +
@@ -272,8 +284,9 @@
     var params = new URLSearchParams(location.search);
     var state = {
       q: params.get('q') || '',
-      region: params.get('region') || '',
-      tag: params.get('tag') || '',
+      continent: params.get('region') || '',
+      country: params.get('country') || '',
+      city: params.get('city') || '',
       sort: params.get('sort') || 'relevance',
       limit: 24
     };
@@ -281,8 +294,9 @@
 
     var form = $('#research-form');
     var input = $('#q');
-    var regionBox = $('#filters-region');
-    var tagSelect = $('#filter-tag');
+    var continentSelect = $('#filter-continent');
+    var countrySelect = $('#filter-country');
+    var citySelect = $('#filter-city');
     var sortSelect = $('#sort');
     var results = $('#results');
     var summary = $('#results-summary');
@@ -292,36 +306,86 @@
     if (input) input.value = state.q;
     if (sortSelect) sortSelect.value = state.sort;
 
-    var regions = sortEntries(regionCounts(pool));
-    if (regionBox) {
-      regionBox.innerHTML = '<label class="filter-option' + (state.region === '' ? ' is-active' : '') + '">' +
-        '<span><input type="radio" name="region" value=""' + (state.region === '' ? ' checked' : '') + '> All regions</span>' +
-        '<span class="n">' + number(pool.length) + '</span></label>' +
-        regions.map(function (entry) {
-          return '<label class="filter-option' + (state.region === entry[0] ? ' is-active' : '') + '">' +
-            '<span><input type="radio" name="region" value="' + escapeHtml(entry[0]) + '"' +
-            (state.region === entry[0] ? ' checked' : '') + '> ' + escapeHtml(entry[0]) + '</span>' +
-            '<span class="n">' + number(entry[1]) + '</span></label>';
-        }).join('');
+    function countBy(items, keyOf) {
+      var counts = new Map();
+      items.forEach(function (item) {
+        var key = keyOf(item);
+        if (key) counts.set(key, (counts.get(key) || 0) + 1);
+      });
+      return counts;
     }
 
-    var globalTags = tagCounts(pool);
-
-    if (tagSelect) {
-      var options = sortEntries(globalTags).filter(function (entry) {
-        return FORMAT_TAGS.indexOf(entry[0]) === -1;
+    function sortAlpha(map) {
+      return Array.from(map.entries()).sort(function (a, b) {
+        return a[0].localeCompare(b[0], 'en');
       });
-      tagSelect.innerHTML = '<option value="">Any theme</option>' + options.map(function (entry) {
-        return '<option value="' + escapeHtml(entry[0]) + '"' + (entry[0] === state.tag ? ' selected' : '') + '>' +
-          escapeHtml(entry[0]) + ' (' + entry[1] + ')</option>';
+    }
+
+    function options(entries, current, allLabel) {
+      return '<option value="">' + escapeHtml(allLabel) + '</option>' + entries.map(function (entry) {
+        return '<option value="' + escapeHtml(entry[0]) + '"' + (entry[0] === current ? ' selected' : '') + '>' +
+          escapeHtml(entry[0]) + ' (' + number(entry[1]) + ')</option>';
       }).join('');
+    }
+
+    // Continents narrow countries, countries narrow cities; city options carry
+    // their country so picking a city without a country stays unambiguous.
+    function buildGeography() {
+      if (continentSelect) {
+        continentSelect.innerHTML = options(sortAlpha(countBy(pool, function (item) {
+          return item.inst.region;
+        })), state.continent, 'All continents');
+      }
+
+      var inContinent = state.continent
+        ? pool.filter(function (item) { return item.inst.region === state.continent; })
+        : pool;
+      var countries = sortAlpha(countBy(inContinent, function (item) { return item.inst.country; }));
+      if (state.country && !countries.some(function (entry) { return entry[0] === state.country; })) {
+        state.country = '';
+      }
+      if (countrySelect) {
+        countrySelect.innerHTML = options(countries, state.country, 'All countries');
+      }
+
+      var cityPool = state.country
+        ? inContinent.filter(function (item) { return item.inst.country === state.country; })
+        : inContinent;
+      var cities = new Map();
+      cityPool.forEach(function (item) {
+        var city = item.inst.city;
+        if (!city) return;
+        var key = city + '\u0000' + (item.inst.country || '');
+        var entry = cities.get(key);
+        if (!entry) {
+          entry = { city: city, country: item.inst.country || '', region: item.inst.region || '', count: 0 };
+          cities.set(key, entry);
+        }
+        entry.count++;
+      });
+      var cityList = Array.from(cities.values()).sort(function (a, b) {
+        return a.city.localeCompare(b.city, 'en') || a.country.localeCompare(b.country, 'en');
+      });
+      if (state.city && !cityList.some(function (entry) { return entry.city === state.city; })) {
+        state.city = '';
+      }
+      if (citySelect) {
+        citySelect.innerHTML = '<option value="">All cities</option>' + cityList.map(function (entry) {
+          var label = state.country ? entry.city : entry.city + ' — ' + entry.country;
+          return '<option value="' + escapeHtml(entry.city) + '" data-country="' + escapeHtml(entry.country) +
+            '" data-continent="' + escapeHtml(entry.region) + '"' +
+            (entry.city === state.city ? ' selected' : '') + '>' +
+            escapeHtml(label) + ' (' + number(entry.count) + ')</option>';
+        }).join('');
+      }
     }
 
     function filtered() {
       var tokens = normalize(state.q).split(/\s+/).filter(Boolean);
       return pool.filter(function (item) {
-        if (state.region && item.inst.region !== state.region) return false;
-        if (state.tag && item.tags.indexOf(state.tag) === -1) return false;
+        if (state.continent && item.inst.region !== state.continent) return false;
+        if (state.country && item.inst.country !== state.country) return false;
+        if (state.city && item.inst.city !== state.city) return false;
         if (tokens.length && !tokens.every(function (token) { return item.placeHaystack.indexOf(token) !== -1; })) return false;
         return true;
       });
@@ -364,8 +428,9 @@
     function syncUrl() {
       var query = new URLSearchParams();
       if (state.q) query.set('q', state.q);
-      if (state.region) query.set('region', state.region);
-      if (state.tag) query.set('tag', state.tag);
+      if (state.continent) query.set('region', state.continent);
+      if (state.country) query.set('country', state.country);
+      if (state.city) query.set('city', state.city);
       if (state.sort !== 'relevance') query.set('sort', state.sort);
       var next = location.pathname + (query.toString() ? '?' + query.toString() : '');
       history.replaceState(null, '', next);
@@ -413,22 +478,37 @@
       });
     }
 
-    if (regionBox) {
-      regionBox.addEventListener('change', function (event) {
-        if (event.target.name !== 'region') return;
-        state.region = event.target.value;
+    if (continentSelect) {
+      continentSelect.addEventListener('change', function () {
+        state.continent = continentSelect.value;
+        state.country = '';
+        state.city = '';
         state.limit = 24;
-        $$('.filter-option', regionBox).forEach(function (label) {
-          label.classList.toggle('is-active', !!label.querySelector('input:checked'));
-        });
+        buildGeography();
         render();
       });
     }
 
-    if (tagSelect) {
-      tagSelect.addEventListener('change', function () {
-        state.tag = tagSelect.value;
+    if (countrySelect) {
+      countrySelect.addEventListener('change', function () {
+        state.country = countrySelect.value;
+        state.city = '';
         state.limit = 24;
+        buildGeography();
+        render();
+      });
+    }
+
+    if (citySelect) {
+      citySelect.addEventListener('change', function () {
+        var option = citySelect.options[citySelect.selectedIndex];
+        state.city = citySelect.value;
+        if (state.city && option) {
+          if (!state.country) state.country = option.getAttribute('data-country') || '';
+          if (!state.continent) state.continent = option.getAttribute('data-continent') || '';
+        }
+        state.limit = 24;
+        buildGeography();
         render();
       });
     }
@@ -451,21 +531,15 @@
     var reset = $('#filter-reset');
     if (reset) {
       reset.addEventListener('click', function () {
-        state = { q: '', region: '', tag: '', sort: 'relevance', limit: 24 };
+        state = { q: '', continent: '', country: '', city: '', sort: 'relevance', limit: 24 };
         if (input) input.value = '';
         if (sortSelect) sortSelect.value = 'relevance';
-        if (tagSelect) tagSelect.value = '';
-        if (regionBox) {
-          var all = $('input[name="region"]', regionBox);
-          if (all) all.checked = true;
-          $$('.filter-option', regionBox).forEach(function (label) {
-            label.classList.toggle('is-active', !!label.querySelector('input:checked'));
-          });
-        }
+        buildGeography();
         render();
       });
     }
 
+    buildGeography();
     render();
   }
 
@@ -478,14 +552,41 @@
     var grid = $('#project-grid');
     var count = $('#project-count');
     var search = $('#project-search');
+    var fieldSelect = $('#project-field');
+    var kindSelect = $('#project-kind');
     var moreWrap = $('#project-more');
     var moreBtn = moreWrap ? $('button', moreWrap) : null;
     var limit = 24;
 
+    function countValues(key) {
+      var counts = new Map();
+      projects.forEach(function (item) {
+        item[key].forEach(function (value) {
+          counts.set(value, (counts.get(value) || 0) + 1);
+        });
+      });
+      return Array.from(counts.entries()).sort(function (a, b) {
+        return a[0].localeCompare(b[0], 'en');
+      });
+    }
+
+    function fillSelect(select, entries, allLabel) {
+      if (!select) return;
+      select.innerHTML = '<option value="">' + escapeHtml(allLabel) + '</option>' + entries.map(function (entry) {
+        return '<option value="' + escapeHtml(entry[0]) + '">' + escapeHtml(entry[0]) + ' (' + number(entry[1]) + ')</option>';
+      }).join('');
+    }
+
+    fillSelect(fieldSelect, countValues('fields'), 'All fields');
+    fillSelect(kindSelect, countValues('kind'), 'All types');
+
     function filtered() {
       var tokens = normalize(search ? search.value.trim() : '').split(/\s+/).filter(Boolean);
-      if (!tokens.length) return projects;
+      var field = fieldSelect ? fieldSelect.value : '';
+      var kind = kindSelect ? kindSelect.value : '';
       return projects.filter(function (item) {
+        if (field && item.fields.indexOf(field) === -1) return false;
+        if (kind && item.kind.indexOf(kind) === -1) return false;
         return tokens.every(function (token) { return item.haystack.indexOf(token) !== -1; });
       });
     }
@@ -495,7 +596,7 @@
       if (count) count.textContent = number(items.length) + ' projects';
       if (!grid) return;
       if (!items.length) {
-        grid.innerHTML = '<div class="empty-state"><strong>Nothing matches that search.</strong>Try a different word.</div>';
+        grid.innerHTML = '<div class="empty-state"><strong>Nothing matches these filters.</strong>Try another word or a broader field.</div>';
       } else {
         grid.innerHTML = items.slice(0, limit).map(card).join('');
       }
@@ -511,6 +612,12 @@
         clearTimeout(timer);
         timer = setTimeout(function () { limit = 24; render(); }, 180);
       });
+    }
+    if (fieldSelect) {
+      fieldSelect.addEventListener('change', function () { limit = 24; render(); });
+    }
+    if (kindSelect) {
+      kindSelect.addEventListener('change', function () { limit = 24; render(); });
     }
     if (moreBtn) {
       moreBtn.addEventListener('click', function () { limit += 24; render(); });
@@ -530,17 +637,363 @@
     if (count) count.textContent = number(books.length);
 
     var search = $('#learn-search');
-    if (search) {
-      search.addEventListener('input', function () {
-        var tokens = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
-        $$('.book-card', box).forEach(function (cardEl) {
-          var haystack = normalize(cardEl.getAttribute('data-search') || cardEl.textContent);
-          cardEl.hidden = tokens.length > 0 && !tokens.every(function (token) {
-            return haystack.indexOf(token) !== -1;
-          });
+    var theme = $('#learn-theme');
+    var empty = $('#books-empty');
+
+    if (theme) {
+      var counts = new Map();
+      books.forEach(function (item) {
+        item.fields.forEach(function (field) {
+          counts.set(field, (counts.get(field) || 0) + 1);
+        });
+      });
+      var options = Array.from(counts.entries()).sort(function (a, b) {
+        return a[0].localeCompare(b[0], 'en');
+      });
+      theme.innerHTML = '<option value="">All themes</option>' + options.map(function (entry) {
+        return '<option value="' + escapeHtml(entry[0]) + '">' + escapeHtml(entry[0]) + ' (' + number(entry[1]) + ')</option>';
+      }).join('');
+    }
+
+    function applyFilters() {
+      if (!box) return;
+      var tokens = normalize(search ? search.value.trim() : '').split(/\s+/).filter(Boolean);
+      var selected = theme ? theme.value : '';
+      var shown = 0;
+      $$('.book-card', box).forEach(function (cardEl) {
+        var fields = (cardEl.getAttribute('data-fields') || '').split('|');
+        var themeMatch = !selected || fields.indexOf(selected) !== -1;
+        var haystack = normalize(cardEl.getAttribute('data-search') || cardEl.textContent);
+        var searchMatch = !tokens.length || tokens.every(function (token) {
+          return haystack.indexOf(token) !== -1;
+        });
+        cardEl.hidden = !(themeMatch && searchMatch);
+        if (!cardEl.hidden) shown++;
+      });
+      if (empty) empty.hidden = shown !== 0;
+    }
+
+    if (search) search.addEventListener('input', applyFilters);
+    if (theme) theme.addEventListener('change', applyFilters);
+    applyFilters();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Curated essays                                                     */
+  /* ------------------------------------------------------------------ */
+  var curatedHashHandler = null;
+
+  function essayDate(value) {
+    if (!value) return '';
+    var date = new Date(value + 'T00:00:00Z');
+    if (isNaN(date.getTime())) return value;
+    return new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+    }).format(date);
+  }
+
+  // Curated carries marked.min.js as a script tag, but soft navigation never
+  // executes scripts inside the fetched page, so load it on demand too.
+  function loadMarked() {
+    if (window.marked) return Promise.resolve(window.marked);
+    if (window.__curatedMarked) return window.__curatedMarked;
+    window.__curatedMarked = new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = '../assets/vendor/marked.min.js';
+      script.onload = function () {
+        if (window.marked) resolve(window.marked);
+        else reject(new Error('the Markdown renderer did not initialise'));
+      };
+      script.onerror = function () { reject(new Error('the Markdown renderer could not be loaded')); };
+      document.head.appendChild(script);
+    });
+    return window.__curatedMarked;
+  }
+
+  function initCurated(data) {
+    var toc = $('#curated-toc');
+    var main = $('#curated-articles');
+    var empty = $('#curated-empty');
+    if (!toc || !main) return;
+
+    $$('.curated-article', main).forEach(function (article) { article.remove(); });
+    toc.innerHTML = '';
+    if (empty) { empty.hidden = false; empty.textContent = 'Loading essays…'; }
+
+    var byId = Object.create(null);
+    data.items.forEach(function (item) {
+      var id = item.site.id;
+      if (!id) return;
+      (byId[id] = byId[id] || []).push(item);
+    });
+
+    var tip = $('#ref-tip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'ref-tip';
+      tip.className = 'ref-tip';
+      tip.hidden = true;
+      document.body.appendChild(tip);
+    }
+
+    function message(text) {
+      if (!empty) return;
+      empty.hidden = false;
+      empty.textContent = text;
+    }
+
+    function hideTip() { tip.hidden = true; }
+
+    function showTip(link) {
+      var id = link.getAttribute('data-ref');
+      var items = byId[id];
+      if (!items || !items.length) return;
+      var first = items[0];
+      var meta = [first.inst.name, first.inst.city].filter(Boolean).join(' · ');
+      var note = first.site.desc || first.site.desc_zh || '';
+      if (note.length > 240) note = note.slice(0, 237).replace(/\s+\S*$/, '') + '…';
+      tip.innerHTML = '<b>' + escapeHtml(first.site.title) + '</b>' +
+        (meta ? '<span class="ref-tip-meta">' + escapeHtml(meta) + '</span>' : '') +
+        (note ? '<span class="ref-tip-desc">' + escapeHtml(note) + '</span>' : '') +
+        (items.length > 1
+          ? '<span class="ref-tip-note">Also listed at ' +
+            escapeHtml(items.slice(1).map(function (item) { return item.inst.name; }).join(', ')) + '</span>'
+          : '');
+      tip.hidden = false;
+      var rect = link.getBoundingClientRect();
+      var width = tip.offsetWidth;
+      var height = tip.offsetHeight;
+      var left = Math.max(12, Math.min(rect.left, window.innerWidth - width - 12));
+      var top = rect.bottom + 8;
+      if (top + height > window.innerHeight - 12) top = rect.top - height - 8;
+      tip.style.left = left + 'px';
+      tip.style.top = Math.max(12, top) + 'px';
+    }
+
+    // [[site-id]] or [[site-id|label]] -> red bold link with a hover card.
+    function linkifyRefs(root) {
+      var pattern = /\[\[([^\[\]|]+)(?:\|([^\[\]]+))?\]\]/g;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      var node;
+      while ((node = walker.nextNode())) {
+        if (!pattern.test(node.nodeValue)) continue;
+        pattern.lastIndex = 0;
+        if (node.parentElement && node.parentElement.closest('pre, code, a')) continue;
+        nodes.push(node);
+      }
+      nodes.forEach(function (textNode) {
+        var text = textNode.nodeValue;
+        var fragment = document.createDocumentFragment();
+        var last = 0;
+        var match;
+        pattern.lastIndex = 0;
+        while ((match = pattern.exec(text))) {
+          if (match.index > last) fragment.appendChild(document.createTextNode(text.slice(last, match.index)));
+          var id = match[1].trim();
+          var label = (match[2] || id).trim();
+          var items = byId[id] || byId[id.toLowerCase()];
+          var ref;
+          if (items && items.length && safeUrl(items[0].site.url)) {
+            ref = document.createElement('a');
+            ref.href = safeUrl(items[0].site.url);
+            ref.target = '_blank';
+            ref.rel = 'noopener';
+          } else {
+            ref = document.createElement('span');
+          }
+          ref.className = 'ref-link' + (items && items.length ? '' : ' is-missing');
+          if (items && items.length) {
+            ref.setAttribute('data-ref', id);
+            if (items.length > 1) {
+              ref.title = items.map(function (item) { return item.inst.name; }).join(' / ');
+            }
+          } else {
+            ref.title = 'Unknown resource id: ' + id;
+          }
+          ref.textContent = label;
+          fragment.appendChild(ref);
+          last = match.index + match[0].length;
+        }
+        if (last < text.length) fragment.appendChild(document.createTextNode(text.slice(last)));
+        textNode.parentNode.replaceChild(fragment, textNode);
+      });
+    }
+
+    var entries = Object.create(null);
+
+    function highlight(slug) {
+      $$('.curated-toc-link', toc).forEach(function (link) {
+        link.classList.toggle('is-current', link.getAttribute('href') === '#essay-' + slug);
+      });
+    }
+
+    function setOpen(article, open) {
+      article.classList.toggle('is-open', open);
+      var button = $('.curated-toggle', article);
+      var caret = $('.curated-caret', article);
+      if (button) button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (caret) caret.textContent = open ? '−' : '+';
+    }
+
+    function openFromHash() {
+      var hash = location.hash.replace(/^#/, '');
+      if (!hash || !entries[hash]) return;
+      var entry = entries[hash];
+      setOpen(entry.article, true);
+      highlight(hash.replace(/^essay-/, ''));
+      entry.article.scrollIntoView({ block: 'start' });
+    }
+
+    function renderEssays(essays) {
+      if (empty) empty.hidden = true;
+      essays.forEach(function (essay, index) {
+        var slug = 'essay-' + essay.slug;
+        var article = document.createElement('article');
+        article.className = 'curated-article';
+        article.id = slug;
+
+        var head = document.createElement('header');
+        head.className = 'curated-article-head';
+        var date = document.createElement('p');
+        date.className = 'curated-date';
+        date.textContent = essayDate(essay.date);
+        var title = document.createElement('h2');
+        title.className = 'curated-title';
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'curated-toggle';
+        button.setAttribute('aria-expanded', index === 0 ? 'true' : 'false');
+        button.setAttribute('aria-controls', slug + '-body');
+        button.appendChild(document.createTextNode(essay.title));
+        var caret = document.createElement('span');
+        caret.className = 'curated-caret';
+        caret.setAttribute('aria-hidden', 'true');
+        caret.textContent = index === 0 ? '−' : '+';
+        button.appendChild(caret);
+        title.appendChild(button);
+        head.appendChild(date);
+        head.appendChild(title);
+
+        var body = document.createElement('div');
+        body.className = 'curated-body';
+        body.id = slug + '-body';
+        if (window.marked) {
+          body.innerHTML = window.marked.parse(essay.md, { gfm: true, breaks: false });
+        } else {
+          body.innerHTML = '<p>The Markdown renderer did not load.</p>';
+        }
+        linkifyRefs(body);
+
+        if (index === 0) article.classList.add('is-open');
+        article.appendChild(head);
+        article.appendChild(body);
+        main.appendChild(article);
+
+        entries[slug] = { article: article, button: button };
+        var tocLink = document.createElement('a');
+        tocLink.className = 'curated-toc-link' + (index === 0 ? ' is-current' : '');
+        tocLink.href = '#' + slug;
+        var tocDate = document.createElement('span');
+        tocDate.className = 'curated-toc-date';
+        tocDate.textContent = essayDate(essay.date);
+        var tocTitle = document.createElement('span');
+        tocTitle.className = 'curated-toc-title';
+        tocTitle.textContent = essay.title;
+        tocLink.appendChild(tocDate);
+        tocLink.appendChild(tocTitle);
+        var item = document.createElement('li');
+        item.appendChild(tocLink);
+        toc.appendChild(item);
+
+        button.addEventListener('click', function () {
+          var open = !article.classList.contains('is-open');
+          setOpen(article, open);
+          if (open) highlight(essay.slug);
+          else if ($('.curated-toc-link.is-current', toc) &&
+            $('.curated-toc-link.is-current', toc).getAttribute('href') === '#' + slug) {
+            highlight('');
+          }
+        });
+        tocLink.addEventListener('click', function (event) {
+          event.preventDefault();
+          setOpen(article, true);
+          highlight(essay.slug);
+          history.replaceState(null, '', '#' + slug);
+          article.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
     }
+
+    function bindTipEvents() {
+      main.addEventListener('mouseover', function (event) {
+        var link = event.target.closest ? event.target.closest('.ref-link[data-ref]') : null;
+        if (link) showTip(link);
+      });
+      main.addEventListener('mouseout', function (event) {
+        var link = event.target.closest ? event.target.closest('.ref-link[data-ref]') : null;
+        if (link) hideTip();
+      });
+      main.addEventListener('focusin', function (event) {
+        var link = event.target.closest ? event.target.closest('.ref-link[data-ref]') : null;
+        if (link) showTip(link);
+      });
+      main.addEventListener('focusout', function (event) {
+        var link = event.target.closest ? event.target.closest('.ref-link[data-ref]') : null;
+        if (link) hideTip();
+      });
+      if (!window.__curatedTipScroll) {
+        window.__curatedTipScroll = true;
+        window.addEventListener('scroll', function () {
+          var box = document.getElementById('ref-tip');
+          if (box) box.hidden = true;
+        }, { passive: true });
+      }
+    }
+
+    bindTipEvents();
+
+    if (curatedHashHandler) window.removeEventListener('hashchange', curatedHashHandler);
+    curatedHashHandler = function () { openFromHash(); };
+    window.addEventListener('hashchange', curatedHashHandler);
+
+    loadMarked()
+      .then(function () {
+        return fetch('curated/manifest.json', { cache: 'no-cache' });
+      })
+      .then(function (response) {
+        if (!response.ok) throw new Error('manifest returned ' + response.status);
+        return response.json();
+      })
+      .then(function (manifest) {
+        var list = (manifest && manifest.articles) || [];
+        if (!list.length) {
+          message('No curated essays yet.');
+          return null;
+        }
+        return Promise.all(list.map(function (essay) {
+          return fetch('curated/' + encodeURIComponent(essay.file), { cache: 'no-cache' })
+            .then(function (response) {
+              if (!response.ok) throw new Error(essay.file + ' returned ' + response.status);
+              return response.text();
+            })
+            .then(function (md) {
+              return {
+                slug: essay.slug,
+                title: essay.title,
+                date: essay.date,
+                // Drop the front matter again: the raw file still carries it.
+                md: md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '')
+              };
+            });
+        })).then(function (essays) {
+          renderEssays(essays);
+          openFromHash();
+        });
+      })
+      .catch(function (error) {
+        message('The curated essays could not be loaded. ' + error.message + '.');
+      });
   }
 
   /* ------------------------------------------------------------------ */
@@ -646,6 +1099,7 @@
     else if (page === 'research') initResearch(data);
     else if (page === 'projects') initProjects(data);
     else if (page === 'books') initBooks(data);
+    else if (page === 'curated') initCurated(data);
     else fillStats(data);
     if (page === 'about') initMusic();
     window.__eridaneStandard = data;
@@ -715,6 +1169,8 @@
     }
     document.body.setAttribute('data-page', page);
     PAGE = page;
+    var refTip = document.getElementById('ref-tip');
+    if (refTip) refTip.hidden = true;
     updateNav(target.pathname);
     renderPage(page, data);
     settleScroll(target.hash);

@@ -1,46 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="obelisk" data-name="obelisk" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="24 24 52 52">
-  <defs>
-    <style>
-      .gray {
-        fill: #b9b8ba;
-      }
+<svg viewBox="0 0 520 520" role="img" aria-label="logo.svg，带印刷边缘起伏与油墨质感" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520" height="520">
+          <defs>
+            <!-- 黑版 -->
+            <filter id="inkBlack" x="-22%" y="-22%" width="144%" height="144%" color-interpolation-filters="sRGB">
+              <feTurbulence class="coarse" type="fractalNoise" baseFrequency="0.0147" numOctaves="3" seed="255" result="coarse"/>
+              <feTurbulence class="fine" type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="786" result="fine"/>
+              <feDisplacementMap class="dx-coarse" in="SourceGraphic" in2="coarse" scale="10.00" xChannelSelector="R" yChannelSelector="G" result="wobble"/>
+              <feDisplacementMap class="dx-fine" in="wobble" in2="fine" scale="4.00" xChannelSelector="R" yChannelSelector="B" result="crumble"/>
+              <feMorphology class="spread" in="crumble" operator="dilate" radius="2.000" result="spread"/>
+              <feGaussianBlur in="spread" stdDeviation="0.32" result="soft"/>
+              <feComponentTransfer in="soft" result="shaped">
+                <feFuncA type="gamma" amplitude="1.12" exponent="0.86" offset="0"/>
+              </feComponentTransfer>
+              <feTurbulence class="grain-noise" type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="718" result="grainNoise"/>
+              <feColorMatrix in="grainNoise" type="matrix" values="0 0 0 0 0.86  0 0 0 0 0.82  0 0 0 0 0.72  0 0 0 0.9 0" result="grainTint"/>
+              <feComponentTransfer in="grainTint" class="grain-alpha" result="grainAlpha">
+                <feFuncA type="linear" slope="0.000" intercept="0"/>
+              </feComponentTransfer>
+              <feComposite in="grainAlpha" in2="shaped" operator="in" result="grainClip"/>
+              <feBlend in="shaped" in2="grainClip" mode="screen"/>
+            </filter>
 
-      .red {
-        fill: #C74332;
-      }
+            <!-- 红版（第二块印版，略有套印误差） -->
+            <filter id="inkRed" x="-22%" y="-22%" width="144%" height="144%" color-interpolation-filters="sRGB">
+              <feTurbulence class="coarse" type="fractalNoise" baseFrequency="0.0147" numOctaves="3" seed="918" result="coarse"/>
+              <feTurbulence class="fine" type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="449" result="fine"/>
+              <feDisplacementMap class="dx-coarse" in="SourceGraphic" in2="coarse" scale="10.00" xChannelSelector="R" yChannelSelector="G" result="wobble"/>
+              <feDisplacementMap class="dx-fine" in="wobble" in2="fine" scale="4.00" xChannelSelector="R" yChannelSelector="B" result="crumble"/>
+              <feMorphology class="spread" in="crumble" operator="dilate" radius="2.000" result="spread"/>
+              <feGaussianBlur in="spread" stdDeviation="0.32" result="soft"/>
+              <feComponentTransfer in="soft" result="shaped">
+                <feFuncA type="gamma" amplitude="1.12" exponent="0.86" offset="0"/>
+              </feComponentTransfer>
+              <feTurbulence class="grain-noise" type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="63" result="grainNoise"/>
+              <feColorMatrix in="grainNoise" type="matrix" values="0 0 0 0 0.82  0 0 0 0 0.55  0 0 0 0 0.42  0 0 0 0.9 0" result="grainTint"/>
+              <feComponentTransfer in="grainTint" class="grain-alpha" result="grainAlpha">
+                <feFuncA type="linear" slope="0.000" intercept="0"/>
+              </feComponentTransfer>
+              <feComposite in="grainAlpha" in2="shaped" operator="in" result="grainClip"/>
+              <feBlend in="shaped" in2="grainClip" mode="screen"/>
+            </filter>
 
-      .yellow {
-        fill: #F5C75E;
-      }
-
-      .blue {
-        fill: #5289DC;
-      }
-
-    </style>
+            <!-- 换 logo：替换这个组里的绘制内容即可（保持 currentColor） -->
+            <g id="logoArt"><g class="imported-logo" id="impsknj37-obelisk" style="fill: rgb(0, 0, 0); stroke: none; fill-opacity: 1; fill-rule: nonzero; stroke-opacity: 1; stroke-width: 1px; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 4; stroke-dasharray: none; opacity: 1; font-family: &quot;Segoe UI&quot;, Inter, system-ui, -apple-system, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; letter-spacing: normal; text-anchor: start; paint-order: normal; vector-effect: none;" transform="translate(-172.000 -172.000) scale(8.64000)"><g style="fill: rgb(0, 0, 0); stroke: none; fill-opacity: 1; fill-rule: nonzero; stroke-opacity: 1; stroke-width: 1px; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 4; stroke-dasharray: none; opacity: 1; font-family: &quot;Segoe UI&quot;, Inter, system-ui, -apple-system, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; letter-spacing: normal; text-anchor: start; paint-order: normal; vector-effect: none;">
+  <defs style="fill: rgb(0, 0, 0); stroke: none; fill-opacity: 1; fill-rule: nonzero; stroke-opacity: 1; stroke-width: 1px; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 4; stroke-dasharray: none; opacity: 1; font-family: &quot;Segoe UI&quot;, Inter, system-ui, -apple-system, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; letter-spacing: normal; text-anchor: start; paint-order: normal; vector-effect: none;">
+    
   </defs>
 
-  <polygon class="red" points="
-    25 25
-    35 35
-    35 75
-    25 65
-  "/>
+  <polygon class="red" points="     25 25     35 35     35 75     25 65   " style="fill: rgb(199, 67, 50); stroke: none; fill-opacity: 1; fill-rule: nonzero; stroke-opacity: 1; stroke-width: 1px; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 4; stroke-dasharray: none; opacity: 1; font-family: &quot;Segoe UI&quot;, Inter, system-ui, -apple-system, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; letter-spacing: normal; text-anchor: start; paint-order: normal; vector-effect: none;"/>
 
-  <polygon class="yellow" points="
-    45 25
-    55 35
-    55 75
-    45 65
-  "/>
+  <polygon class="yellow" points="     45 25     55 35     55 75     45 65   " style="fill: rgb(245, 199, 94); stroke: none; fill-opacity: 1; fill-rule: nonzero; stroke-opacity: 1; stroke-width: 1px; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 4; stroke-dasharray: none; opacity: 1; font-family: &quot;Segoe UI&quot;, Inter, system-ui, -apple-system, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; letter-spacing: normal; text-anchor: start; paint-order: normal; vector-effect: none;"/>
 
-  <polygon class="blue" points="
-    65 25
-    75 35
-    75 75
-    65 65
-  "/>
+  <polygon class="blue" points="     65 25     75 35     75 75     65 65   " style="fill: rgb(82, 137, 220); stroke: none; fill-opacity: 1; fill-rule: nonzero; stroke-opacity: 1; stroke-width: 1px; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 4; stroke-dasharray: none; opacity: 1; font-family: &quot;Segoe UI&quot;, Inter, system-ui, -apple-system, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 400; letter-spacing: normal; text-anchor: start; paint-order: normal; vector-effect: none;"/>
   
 
-</svg>
+</g></g></g>
+          </defs>
+
+          <g class="plate plate--red" filter="url(#inkRed)" transform="translate(1.78 -0.25) rotate(0.09 260 260)" style="opacity: 0.94; color: rgb(174, 65, 40);"><use href="#logoArt" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#logoArt"/></g>
+          <g class="plate plate--ink" filter="url(#inkBlack)" style="color: rgb(34, 30, 24);"><use href="#logoArt" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#logoArt"/></g>
+        </svg>

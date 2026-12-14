@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <!--
   [INPUT]: standard.css, standard.js, ../assets/vendor/js-yaml.min.js, ../data.yml, ../logo.svg
-  [OUTPUT]: projects page: three featured projects plus a searchable grid of project-like resources
+  [OUTPUT]: projects page: a searchable, filterable directory of project-like resources (field and kind/type selects)
   [POS]: standard edition showcase of corpora, databases, gazetteers and digital editions
   [PROTOCOL]: Update this header on change, then check CLAUDE.md
 -->
@@ -39,6 +39,7 @@
           <li><a href="research.html">Start Research</a></li>
           <li><a href="projects.html" aria-current="page">Projects</a></li>
           <li><a href="books.html">Books</a></li>
+          <li><a href="curated.html">Curated</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
       </nav>
@@ -89,6 +90,12 @@
         </div>
         <div class="toolbar-inline">
           <input type="search" id="project-search" placeholder="Search projects, institutions, descriptions…" aria-label="Search projects">
+          <select class="filter-select" id="project-field" aria-label="Filter by field">
+            <option value="">All fields</option>
+          </select>
+          <select class="filter-select" id="project-kind" aria-label="Filter by type">
+            <option value="">All types</option>
+          </select>
         </div>
         <div class="resource-grid" id="project-grid" aria-live="polite"></div>
         <div class="load-more" id="project-more" hidden><button class="button button--ghost" type="button">Load more</button></div>
@@ -111,6 +118,7 @@
           <li><a href="research.html">Start Research</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="books.html">Books</a></li>
+          <li><a href="curated.html">Curated</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
       </div>
