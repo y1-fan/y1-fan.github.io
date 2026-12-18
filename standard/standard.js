@@ -1,7 +1,7 @@
 /**
- * [INPUT]: ../data.yml (fetched at runtime), ../assets/vendor/js-yaml.min.js, page DOM hooks
- * [OUTPUT]: the standard edition: theme switching, data loading, home stats and features, research filtering, project and reading lists; internal page switches are soft-navigated by swapping <main> so the header piano keeps playing across pages
- * [POS]: single script shared by standard/*.html; renders page-specific sections from data.yml
+ * [INPUT]: ../data-digires.yml, ../data-projects.yml, ../data-books.yml (fetched at runtime), ../assets/vendor/js-yaml.min.js, page DOM hooks
+ * [OUTPUT]: the standard edition: theme switching, data loading, home stats and features, research filtering (with red institution names on DigiRes whose manual_filter flag is true), project and reading lists, hover-expanded card overlays on Projects and Books, series-grouped book shelf with red frames and whole-series filtering, virtual-institution entries rendered without institution meta; internal page switches are soft-navigated by swapping <main> so the header piano keeps playing across pages
+ * [POS]: single script shared by standard/*.html; merges the three split data files and renders page-specific sections
  * [PROTOCOL]: Update this header on change, then check CLAUDE.md
  */
 (function () {
@@ -9,7 +9,11 @@
 
   var THEME_KEY = 'orbis:theme';
   var PAGE = document.body.getAttribute('data-page') || 'home';
-  var DATA_URL = '../data.yml';
+  var DATA_FILES = [
+    { url: '../data-digires.yml', type: 'digires' },
+    { url: '../data-projects.yml', type: 'project' }
+  ];
+  var BOOKS_URL = '../data-books.yml';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -80,16 +84,58 @@
 
   function loadData() {
     if (dataPromise) return dataPromise;
-    dataPromise = fetch(DATA_URL, { cache: 'no-cache' })
+    var institutionDocs = Promise.all(DATA_FILES.map(function (dataset) {
+      return fetch(dataset.url, { cache: 'no-cache' })
+        .then(function (response) {
+          if (!response.ok) throw new Error(dataset.url + ' returned ' + response.status);
+          return response.text();
+        })
+        .then(function (text) {
+          var parsed = window.jsyaml ? window.jsyaml.load(text) : null;
+          var list = parsed && Array.isArray(parsed.institutions) ? parsed.institutions : [];
+          if (!list.length) throw new Error(dataset.url + ' has no institutions');
+          return { dataset: dataset, list: list };
+        });
+    }));
+    var booksDoc = fetch(BOOKS_URL, { cache: 'no-cache' })
       .then(function (response) {
-        if (!response.ok) throw new Error('data.yml returned ' + response.status);
+        if (!response.ok) throw new Error(BOOKS_URL + ' returned ' + response.status);
         return response.text();
       })
       .then(function (text) {
         var parsed = window.jsyaml ? window.jsyaml.load(text) : null;
-        var list = parsed && Array.isArray(parsed.institutions) ? parsed.institutions : [];
-        if (!list.length) throw new Error('data.yml has no institutions');
-        return normalizeData(list);
+        var books = parsed && Array.isArray(parsed.books) ? parsed.books : [];
+        if (!books.length) throw new Error(BOOKS_URL + ' has no books');
+        return books;
+      });
+    dataPromise = Promise.all([institutionDocs, booksDoc])
+      .then(function (pair) {
+        var docs = pair[0];
+        var books = pair[1];
+        var byId = [];
+        var map = Object.create(null);
+        docs.forEach(function (doc) {
+          doc.list.forEach(function (inst) {
+            if (!inst || !inst.id) return;
+            var base = map[inst.id];
+            if (!base) {
+              base = {};
+              Object.keys(inst).forEach(function (key) {
+                if (key !== 'sites') base[key] = inst[key];
+              });
+              base.sites = [];
+              map[inst.id] = base;
+              byId.push(base);
+            }
+            (inst.sites || []).forEach(function (site) {
+              if (!site) return;
+              if (!site.type) site.type = doc.dataset.type;
+              base.sites.push(site);
+            });
+          });
+        });
+        if (!byId.length) throw new Error('no institutions in the data files');
+        return normalizeData(byId, books);
       })
       .catch(function (error) {
         var box = $('[data-data-error]');
@@ -116,7 +162,7 @@
     return groups;
   }
 
-  function normalizeData(list) {
+  function normalizeData(list, books) {
     var institutions = list.filter(function (inst) { return inst && inst.id && inst.name; });
     var items = [];
     institutions.forEach(function (inst) {
@@ -145,13 +191,30 @@
         });
       });
     });
-    var countries = new Set(institutions.map(function (i) { return i.country; }).filter(Boolean));
-    var regions = new Set(institutions.map(function (i) { return i.region; }).filter(Boolean));
+    (books || []).forEach(function (book) {
+      if (!book || !book.title || !book.url) return;
+      var groups = tagGroups(book.tags);
+      var tags = groups.fields.concat(groups.kind, groups.tech);
+      items.push({
+        inst: null,
+        site: book,
+        type: 'book',
+        fields: groups.fields,
+        kind: groups.kind,
+        tech: groups.tech,
+        tags: tags,
+        placeHaystack: normalize([book.title, book.author].join(' ')),
+        haystack: normalize([book.title, book.author, book.desc, tags.join(' ')].join(' '))
+      });
+    });
+    var placed = institutions.filter(function (inst) { return !inst.virtual; });
+    var countries = new Set(placed.map(function (i) { return i.country; }).filter(Boolean));
+    var regions = new Set(placed.map(function (i) { return i.region; }).filter(Boolean));
     return {
       institutions: institutions,
       items: items,
       stats: {
-        institutions: institutions.length,
+        institutions: placed.length,
         resources: items.length,
         countries: countries.size,
         regions: regions.size
@@ -162,6 +225,7 @@
   function regionCounts(items) {
     var counts = new Map();
     items.forEach(function (item) {
+      if (!item.inst || item.inst.virtual) return;
       var region = item.inst.region || 'Other';
       counts.set(region, (counts.get(region) || 0) + 1);
     });
@@ -188,11 +252,11 @@
     var inst = item.inst;
     var site = item.site;
     var url = safeUrl(site.url);
-    var place = [inst.name, inst.city, inst.country].filter(Boolean).join(' · ');
+    var place = inst.virtual ? '' : [inst.name, inst.city, inst.country].filter(Boolean).join(' · ');
     var kind = item.kind && item.kind.length ? item.kind[0] : '';
     return '' +
       '<article class="resource-card">' +
-        '<p class="meta">' + escapeHtml(place) + '</p>' +
+        (place ? '<p class="meta">' + escapeHtml(place) + '</p>' : '') +
         '<h3><a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(site.title) + '</a></h3>' +
         (site.desc ? '<p>' + escapeHtml(site.desc) + '</p>' : '') +
         (item.fields.length ? '<div class="tag-row">' + tagChips(item.fields, 3) + '</div>' : '') +
@@ -220,25 +284,109 @@
     }
   };
 
-  function bookCard(item) {
+  function bookCard(item, tag, unitIndex) {
     var site = item.site;
-    var inst = item.inst;
     var url = safeUrl(site.url);
-    var meta = [inst.name, inst.city].filter(Boolean).join(' · ');
+    var meta = site.author || '';
     var id = site.id || '';
+    var name = tag || 'li';
     var image = id
       ? '<img src="covers/web/' + encodeURIComponent(id) + '.jpg" data-cover="' + escapeHtml(id) + '" data-step="0" alt="" loading="lazy" decoding="async" onerror="window.eridaneCoverError&&window.eridaneCoverError(this)">'
       : '';
-    return '<li class="book-card" data-search="' + escapeHtml(item.haystack || '') + '" data-fields="' + escapeHtml((item.fields || []).join('|')) + '">' +
+    return '<' + name + ' class="book-card" data-search="' + escapeHtml(item.haystack || '') + '" data-fields="' + escapeHtml((item.fields || []).join('|')) + '"' +
+        (unitIndex == null ? '' : ' data-unit="' + unitIndex + '"') + '>' +
       '<div class="book-cover">' + image +
         '<span class="cover-fallback" aria-hidden="true">' + escapeHtml(coverInitials(site.title)) + '</span>' +
       '</div>' +
       '<div class="book-body">' +
         '<h3><a href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(site.title) + '</a></h3>' +
-        '<p class="book-meta">' + escapeHtml(meta) + '</p>' +
+        (meta ? '<p class="book-meta">' + escapeHtml(meta) + '</p>' : '') +
         (site.desc ? '<p class="book-desc" title="' + escapeHtml(site.desc) + '">' + escapeHtml(site.desc) + '</p>' : '') +
       '</div>' +
-      '</li>';
+      '</' + name + '>';
+  }
+
+  function seriesKey(item) {
+    var value = item && item.site ? item.site.series : '';
+    return value == null ? '' : String(value).trim();
+  }
+
+  function volumeNumber(item) {
+    var value = item && item.site ? item.site.volume : null;
+    var n = Number(value);
+    return value != null && value !== '' && isFinite(n) ? n : Number.MAX_SAFE_INTEGER;
+  }
+
+  // Collapse same-series books into one vertical unit at the position where the
+  // series first appears; volumes are ordered by their numeric volume field.
+  function groupBookUnits(books) {
+    var bySeries = Object.create(null);
+    var units = [];
+    books.forEach(function (item, index) {
+      var key = seriesKey(item);
+      if (!key) {
+        units.push({ type: 'single', item: item, items: [item], order: index });
+        return;
+      }
+      var unit = bySeries[key];
+      if (!unit) {
+        unit = { type: 'series', key: key, entries: [], order: index };
+        bySeries[key] = unit;
+        units.push(unit);
+      }
+      unit.entries.push({ item: item, order: index });
+    });
+    return units.map(function (unit) {
+      if (unit.type !== 'series') return unit;
+      if (unit.entries.length < 2) {
+        return { type: 'single', item: unit.entries[0].item, items: [unit.entries[0].item], order: unit.order };
+      }
+      unit.entries.sort(function (a, b) {
+        return volumeNumber(a.item) - volumeNumber(b.item) || a.order - b.order;
+      });
+      return {
+        type: 'series',
+        key: unit.key,
+        items: unit.entries.map(function (entry) { return entry.item; }),
+        order: unit.order
+      };
+    });
+  }
+
+  // Two-column placement: each single card takes one cell; a series takes N
+  // consecutive cells in one column, so it always stays together in a column.
+  // The first free cell in row-major order is used, matching CSS grid flow.
+  function placeBookUnits(units) {
+    var rows = [];
+    var totalSpan = units.reduce(function (sum, unit) {
+      return sum + (unit.type === 'series' ? unit.items.length : 1);
+    }, 0);
+    function cellFree(row, col) {
+      return !rows[row] || !rows[row][col];
+    }
+    units.forEach(function (unit) {
+      var span = unit.type === 'series' ? unit.items.length : 1;
+      var placed = false;
+      for (var row = 0; !placed && row <= totalSpan; row++) {
+        for (var col = 0; col < 2; col++) {
+          var fits = true;
+          for (var k = 0; k < span; k++) {
+            if (!cellFree(row + k, col)) { fits = false; break; }
+          }
+          if (!fits) continue;
+          for (var j = 0; j < span; j++) {
+            if (!rows[row + j]) rows[row + j] = [false, false];
+            rows[row + j][col] = true;
+          }
+          unit.row = row;
+          unit.col = col;
+          unit.span = span;
+          placed = true;
+          break;
+        }
+      }
+    });
+    return units;
   }
 
   function fillStats(data) {
@@ -246,6 +394,241 @@
       var key = el.getAttribute('data-stat');
       if (data.stats[key] != null) el.textContent = number(data.stats[key]);
     });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Hover-expanded cards (Projects + Books)                            */
+  /* ------------------------------------------------------------------ */
+  // A hovered card is cloned into a fixed overlay sitting exactly on top of
+  // its grid cell while the original cell keeps its hidden footprint, so the
+  // grid never reflows. Box height expansion, description height growth and
+  // the clamped/full layer cross-fade all run together; leaving reverses all
+  // three at once, then removes the overlay after the transition.
+  var HOVER_MS = 240;
+  var cardHover = null;
+
+  function applyCardHoverState(state, open) {
+    state.phase = open ? 'open' : 'closing';
+    state.overlay.style.height = (open ? state.expandedHeight : state.collapsedHeight) + 'px';
+    state.wrapper.style.height = (open ? state.fullHeight : state.clampedHeight) + 'px';
+    state.clampedLayer.style.opacity = open ? '0' : '1';
+    state.fullLayer.style.opacity = open ? '1' : '0';
+  }
+
+  function abortCardHover() {
+    var state = cardHover;
+    if (!state) return;
+    cardHover = null;
+    if (state.timer) clearTimeout(state.timer);
+    if (state.source && state.source.classList) state.source.classList.remove('is-card-expanded-source');
+    if (state.overlay && state.overlay.parentNode) state.overlay.parentNode.removeChild(state.overlay);
+  }
+
+  function closeCardHover(immediate) {
+    var state = cardHover;
+    if (!state) return;
+    if (immediate) { abortCardHover(); return; }
+    if (state.phase === 'closing') return;
+    if (state.timer) { clearTimeout(state.timer); state.timer = null; }
+    applyCardHoverState(state, false);
+    state.timer = setTimeout(function () {
+      if (cardHover === state && state.phase === 'closing') abortCardHover();
+    }, HOVER_MS + 30);
+  }
+
+  function positionCardHover() {
+    var state = cardHover;
+    if (!state) return;
+    var source = state.source;
+    if (!source || !source.isConnected || source.hidden) {
+      abortCardHover();
+      return;
+    }
+    var rect = source.getBoundingClientRect();
+    state.overlay.style.left = rect.left + 'px';
+    state.overlay.style.top = rect.top + 'px';
+    state.overlay.style.width = rect.width + 'px';
+  }
+
+  function openCardHover(source) {
+    if (!source || source.hidden) return;
+    if (cardHover && cardHover.source === source) return;
+    abortCardHover();
+    var rect = source.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return;
+
+    var clone = source.cloneNode(true);
+    clone.classList.remove('is-card-expanded-source');
+    clone.classList.add('card-hover');
+    clone.style.left = rect.left + 'px';
+    clone.style.top = rect.top + 'px';
+    clone.style.width = rect.width + 'px';
+    clone.style.minHeight = rect.height + 'px';
+    clone.style.height = 'auto';
+    clone.style.margin = '0';
+    clone.style.visibility = 'hidden';
+
+    var isBook = source.classList.contains('book-card');
+    var descSelector = isBook ? '.book-desc' : 'p:not(.meta)';
+    var cloneDesc = clone.querySelector(descSelector);
+
+    var host = document.getElementById('main') || document.body;
+    host.appendChild(clone);
+
+    var collapsed = rect.height;
+    var clampedHeight = cloneDesc ? cloneDesc.getBoundingClientRect().height : 0;
+    var clampedClamp = '';
+    var fullHeight = clampedHeight;
+    if (cloneDesc) {
+      clampedClamp = cloneDesc.style.webkitLineClamp ||
+        window.getComputedStyle(cloneDesc).webkitLineClamp || '';
+      // Measure the full description height with the clamp temporarily lifted.
+      cloneDesc.style.display = 'block';
+      cloneDesc.style.webkitLineClamp = 'unset';
+      cloneDesc.style.overflow = 'visible';
+      fullHeight = cloneDesc.getBoundingClientRect().height;
+    }
+    var expanded = Math.max(collapsed, clone.getBoundingClientRect().height);
+    if (!cloneDesc || expanded <= collapsed + 1 || fullHeight <= clampedHeight + 1) {
+      clone.remove();
+      return;
+    }
+
+    // Two stacked description layers: the full text sits underneath while the
+    // clamped layer (with its native ellipsis) sits on top. Growing the wrapper
+    // while cross-fading the layers makes the ellipsis fade out as the remaining
+    // lines fade in, together with the outer box expansion.
+    var wrapper = document.createElement('div');
+    wrapper.className = 'desc-swap';
+    wrapper.style.height = clampedHeight + 'px';
+    var baseClass = String(cloneDesc.className || '').trim();
+    var fullLayer = document.createElement('p');
+    fullLayer.className = (baseClass ? baseClass + ' ' : '') + 'desc-layer desc-layer-full';
+    fullLayer.textContent = cloneDesc.textContent;
+    fullLayer.setAttribute('aria-hidden', 'true');
+    fullLayer.style.opacity = '0';
+    var clampedLayer = document.createElement('p');
+    clampedLayer.className = (baseClass ? baseClass + ' ' : '') + 'desc-layer desc-layer-clamped';
+    clampedLayer.textContent = cloneDesc.textContent;
+    if (clampedClamp && clampedClamp !== 'none') {
+      clampedLayer.style.webkitLineClamp = clampedClamp;
+    }
+    clampedLayer.style.opacity = '1';
+    if (cloneDesc.getAttribute('title')) wrapper.title = cloneDesc.getAttribute('title');
+    wrapper.appendChild(fullLayer);
+    wrapper.appendChild(clampedLayer);
+    cloneDesc.parentNode.replaceChild(wrapper, cloneDesc);
+
+    clone.style.height = collapsed + 'px';
+    clone.style.visibility = 'visible';
+    source.classList.add('is-card-expanded-source');
+    void clone.offsetHeight;
+
+    var state = {
+      source: source,
+      overlay: clone,
+      wrapper: wrapper,
+      clampedLayer: clampedLayer,
+      fullLayer: fullLayer,
+      collapsedHeight: collapsed,
+      expandedHeight: expanded,
+      clampedHeight: clampedHeight,
+      fullHeight: fullHeight,
+      phase: 'open',
+      timer: null
+    };
+    cardHover = state;
+
+    // Start the box expansion, description growth and opacity cross-fade in
+    // the same frame so they animate together.
+    applyCardHoverState(state, true);
+
+    clone.addEventListener('mouseenter', function () {
+      if (cardHover !== state || state.phase !== 'closing') return;
+      if (state.timer) { clearTimeout(state.timer); state.timer = null; }
+      applyCardHoverState(state, true);
+    });
+    clone.addEventListener('mouseleave', function () {
+      if (cardHover === state) closeCardHover(false);
+    });
+  }
+
+  function bindCardHover(container, selector) {
+    if (!container || container.__eridaneCardHover) return;
+    container.__eridaneCardHover = true;
+    container.addEventListener('mouseover', function (event) {
+      var target = event.target;
+      var card = target && target.closest ? target.closest(selector) : null;
+      if (!card || !container.contains(card)) return;
+      openCardHover(card);
+    });
+  }
+
+  window.addEventListener('scroll', positionCardHover, true);
+  window.addEventListener('resize', positionCardHover);
+  document.addEventListener('mouseleave', function () { closeCardHover(false); });
+
+  // Books cards are stretched to their grid row height, which is usually set
+  // by the 144px cover or by the tallest card (title + 3-line description).
+  // Reset descriptions to the 3-line baseline, measure each row, then let each
+  // card use any spare vertical space for extra lines (never growing the row).
+  function fitBookDescriptions() {
+    var box = $('#learn-books');
+    if (!box) return;
+    var cards = $$('.book-card', box);
+    if (!cards.length) return;
+    cards.forEach(function (card) {
+      var desc = $('.book-desc', card);
+      if (!desc) return;
+      desc.style.webkitLineClamp = '';
+      desc.style.lineClamp = '';
+    });
+    var entries = cards.filter(function (card) {
+      return !card.hidden && card.getClientRects().length > 0;
+    }).map(function (card) {
+      var rect = card.getBoundingClientRect();
+      return { card: card, top: rect.top, height: rect.height };
+    });
+    if (!entries.length) return;
+    var rows = [];
+    entries.forEach(function (entry) {
+      var row = null;
+      for (var i = 0; i < rows.length; i++) {
+        if (Math.abs(rows[i].top - entry.top) <= 2) { row = rows[i]; break; }
+      }
+      if (!row) { row = { top: entry.top, height: 0 }; rows.push(row); }
+      if (entry.height > row.height) row.height = entry.height;
+    });
+    entries.forEach(function (entry) {
+      var desc = $('.book-desc', entry.card);
+      if (!desc) return;
+      var row = null;
+      for (var i = 0; i < rows.length; i++) {
+        if (Math.abs(rows[i].top - entry.top) <= 2) { row = rows[i]; break; }
+      }
+      if (!row) return;
+      var cardStyle = window.getComputedStyle(entry.card);
+      var descStyle = window.getComputedStyle(desc);
+      var lineHeight = parseFloat(descStyle.lineHeight);
+      if (!lineHeight) return;
+      var bottomInset = (parseFloat(cardStyle.paddingBottom) || 0) + (parseFloat(cardStyle.borderBottomWidth) || 0);
+      var available = (entry.top + row.height) - bottomInset - desc.getBoundingClientRect().top;
+      var lines = Math.max(3, Math.floor(available / lineHeight));
+      if (isFinite(lines)) desc.style.webkitLineClamp = String(lines);
+    });
+  }
+
+  var booksFitFrame = 0;
+  function queueFitBookDescriptions() {
+    if (booksFitFrame) return;
+    booksFitFrame = requestAnimationFrame(function () {
+      booksFitFrame = 0;
+      fitBookDescriptions();
+    });
+  }
+  window.addEventListener('resize', queueFitBookDescriptions);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(queueFitBookDescriptions);
   }
 
   /* ------------------------------------------------------------------ */
@@ -413,11 +796,15 @@
     function resourceRow(item) {
       var inst = item.inst;
       var url = safeUrl(item.site.url);
-      var place = [inst.city, inst.region].filter(Boolean).join(' · ');
+      var virtual = !!inst.virtual;
+      var manual = item.site && item.site.manual_filter === true;
+      var place = virtual ? '' : [inst.city, inst.region].filter(Boolean).join(' · ');
+      var title = item.site.title || '';
       return '<article class="result">' +
-        '<div><p class="inst">' + escapeHtml(place) + '</p>' +
-        '<h3>' + escapeHtml(inst.name) + '</h3>' +
-        (item.site.title ? '<p class="resource-title">' + escapeHtml(item.site.title) + '</p>' : '') +
+        '<div>' +
+        (place ? '<p class="inst">' + escapeHtml(place) + '</p>' : '') +
+        '<h3' + (manual ? ' class="is-manual"' : '') + '>' + escapeHtml(virtual ? title : inst.name) + '</h3>' +
+        (!virtual && title ? '<p class="resource-title">' + escapeHtml(title) + '</p>' : '') +
         '</div>' +
         '<a class="open-icon" href="' + escapeHtml(url) + '" target="_blank" rel="noopener" aria-label="Open resource" title="Open resource">' +
           '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7 9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
@@ -579,6 +966,7 @@
 
     fillSelect(fieldSelect, countValues('fields'), 'All fields');
     fillSelect(kindSelect, countValues('kind'), 'All types');
+    bindCardHover(grid, '.resource-card');
 
     function filtered() {
       var tokens = normalize(search ? search.value.trim() : '').split(/\s+/).filter(Boolean);
@@ -592,6 +980,7 @@
     }
 
     function render() {
+      abortCardHover();
       var items = filtered();
       if (count) count.textContent = number(items.length) + ' projects';
       if (!grid) return;
@@ -631,7 +1020,24 @@
   function initBooks(data) {
     var books = data.items.filter(function (item) { return item.type === 'book'; });
     var box = $('#learn-books');
-    if (box) box.innerHTML = books.map(bookCard).join('');
+    var shelfUnits = groupBookUnits(books);
+    if (box) {
+      box.innerHTML = shelfUnits.map(function (unit, unitIndex) {
+        if (unit.type === 'single') return bookCard(unit.item, 'li', unitIndex);
+        return '<li class="book-series" data-unit="' + unitIndex + '" data-series="' + escapeHtml(unit.key) + '">' +
+          unit.items.map(function (item) { return bookCard(item, 'div', unitIndex); }).join('') +
+          '</li>';
+      }).join('');
+      var elementsByUnit = Object.create(null);
+      $$('[data-unit]', box).forEach(function (el) {
+        var key = el.getAttribute('data-unit');
+        (elementsByUnit[key] = elementsByUnit[key] || []).push(el);
+      });
+      shelfUnits.forEach(function (unit, index) {
+        unit.elements = elementsByUnit[String(index)] || [];
+        unit.element = unit.elements[0] || null;
+      });
+    }
 
     var count = $('[data-learn-count="books"]');
     if (count) count.textContent = number(books.length);
@@ -639,6 +1045,7 @@
     var search = $('#learn-search');
     var theme = $('#learn-theme');
     var empty = $('#books-empty');
+    bindCardHover(box, '.book-card');
 
     if (theme) {
       var counts = new Map();
@@ -655,22 +1062,36 @@
       }).join('');
     }
 
+    function matchesBook(item, tokens, selected) {
+      if (selected && (item.fields || []).indexOf(selected) === -1) return false;
+      if (!tokens.length) return true;
+      var haystack = normalize(item.haystack || '');
+      return tokens.every(function (token) { return haystack.indexOf(token) !== -1; });
+    }
+
     function applyFilters() {
+      abortCardHover();
       if (!box) return;
       var tokens = normalize(search ? search.value.trim() : '').split(/\s+/).filter(Boolean);
       var selected = theme ? theme.value : '';
+      var visibleUnits = [];
+      shelfUnits.forEach(function (unit) {
+        unit.matched = unit.items.some(function (item) { return matchesBook(item, tokens, selected); });
+        if (unit.matched) visibleUnits.push(unit);
+      });
+      placeBookUnits(visibleUnits);
       var shown = 0;
-      $$('.book-card', box).forEach(function (cardEl) {
-        var fields = (cardEl.getAttribute('data-fields') || '').split('|');
-        var themeMatch = !selected || fields.indexOf(selected) !== -1;
-        var haystack = normalize(cardEl.getAttribute('data-search') || cardEl.textContent);
-        var searchMatch = !tokens.length || tokens.every(function (token) {
-          return haystack.indexOf(token) !== -1;
-        });
-        cardEl.hidden = !(themeMatch && searchMatch);
-        if (!cardEl.hidden) shown++;
+      shelfUnits.forEach(function (unit) {
+        (unit.elements || []).forEach(function (el) { el.hidden = !unit.matched; });
+        if (!unit.matched || !unit.element) return;
+        unit.element.style.gridColumn = String(unit.col + 1);
+        unit.element.style.gridRow = unit.type === 'series'
+          ? (unit.row + 1) + ' / span ' + unit.span
+          : String(unit.row + 1);
+        shown += unit.items.length;
       });
       if (empty) empty.hidden = shown !== 0;
+      fitBookDescriptions();
     }
 
     if (search) search.addEventListener('input', applyFilters);
@@ -749,15 +1170,16 @@
       var items = byId[id];
       if (!items || !items.length) return;
       var first = items[0];
-      var meta = [first.inst.name, first.inst.city].filter(Boolean).join(' · ');
+      var meta = first.inst && !first.inst.virtual ? [first.inst.name, first.inst.city].filter(Boolean).join(' · ') : (first.site.author || '');
+      var others = items.slice(1).filter(function (item) { return item.inst && !item.inst.virtual; });
       var note = first.site.desc || first.site.desc_zh || '';
       if (note.length > 240) note = note.slice(0, 237).replace(/\s+\S*$/, '') + '…';
       tip.innerHTML = '<b>' + escapeHtml(first.site.title) + '</b>' +
         (meta ? '<span class="ref-tip-meta">' + escapeHtml(meta) + '</span>' : '') +
         (note ? '<span class="ref-tip-desc">' + escapeHtml(note) + '</span>' : '') +
-        (items.length > 1
+        (others.length
           ? '<span class="ref-tip-note">Also listed at ' +
-            escapeHtml(items.slice(1).map(function (item) { return item.inst.name; }).join(', ')) + '</span>'
+            escapeHtml(others.map(function (item) { return item.inst.name; }).join(', ')) + '</span>'
           : '');
       tip.hidden = false;
       var rect = link.getBoundingClientRect();
@@ -805,8 +1227,9 @@
           ref.className = 'ref-link' + (items && items.length ? '' : ' is-missing');
           if (items && items.length) {
             ref.setAttribute('data-ref', id);
-            if (items.length > 1) {
-              ref.title = items.map(function (item) { return item.inst.name; }).join(' / ');
+            var otherNames = items.filter(function (item) { return item.inst && !item.inst.virtual; });
+            if (otherNames.length > 1) {
+              ref.title = otherNames.map(function (item) { return item.inst.name; }).join(' / ');
             }
           } else {
             ref.title = 'Unknown resource id: ' + id;
@@ -1095,6 +1518,7 @@
   /* Page rendering                                                     */
   /* ------------------------------------------------------------------ */
   function renderPage(page, data) {
+    abortCardHover();
     if (page === 'home') initHome(data);
     else if (page === 'research') initResearch(data);
     else if (page === 'projects') initProjects(data);

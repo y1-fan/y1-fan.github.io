@@ -1,6 +1,6 @@
 /**
  * [INPUT]: GA clusters + site dataset, GA.starText, DOM nodes declared in index.html
- * [OUTPUT]: GA.Panel — renders region, search-result, catalog, star-record and star-search views into the drawer, including the per-resource English/Chinese description toggle, the expandable search row and a per-row active highlight
+ * [OUTPUT]: GA.Panel — renders region, search-result, catalog, star-record and star-search views into the drawer, including the per-resource English/Chinese description toggle, the expandable search row, red institution names on DigiRes whose manual_filter flag is true, and a per-row active highlight; virtual-institution search rows omit the institution subtitle and have an empty locate id so clicking only expands the row without panning the map
  * [POS]: presentation layer between app state and the DOM; owns no application state
  * [PROTOCOL]: Update this header on change, then check CLAUDE.md
  */
@@ -77,7 +77,7 @@
       '      </span>',
       '      <p class="site-zh">' + esc(site.zh) + '</p>',
       '    </a>',
-      descMarkup(site),
+      (site.desc || site.desc_zh ? descMarkup(site) : ''),
       '    ' + tagsMarkup(site.tags),
       '  </div>',
       '</li>'
@@ -329,9 +329,12 @@
       this._head('GRID · ' + coord(cluster.lat, cluster.lon), '', meta);
 
       const html = cluster.institutions.map((inst) => {
+        // Red institution names mark sites whose manual_filter flag means the
+        // user has to search for the resource on the site themselves.
+        const manual = inst.sites.some((site) => site && site.manual_filter === true);
         return [
           '<section class="inst" data-inst="' + esc(inst.id) + '">',
-          '  <h3>' + esc(inst.name) + '</h3>',
+          '  <h3' + (manual ? ' class="is-manual"' : '') + '>' + esc(inst.name) + '</h3>',
           '  <p class="inst-zh">' + esc(inst.zh) + '</p>',
           '  <p class="inst-meta"><i style="--c:' + esc(cluster.color) + '"></i>' + esc(inst.city) + ' · ' + esc(inst.country),
           '    <span>· ' + plural(inst.sites.length, 'resource', 'resources') + '</span>',
@@ -349,9 +352,10 @@
       this.mode = 'search';
       this.activeResultKey = null;
       this._resetFilter();
-      const institutions = new Set(results.map((r) => r.institution.id));
+      const institutions = new Set(results.filter((r) => !r.institution.virtual).map((r) => r.institution.id));
       const clusterInstitutions = new Map();
       for (const r of results) {
+        if (!r.cluster) continue;
         let hits = clusterInstitutions.get(r.cluster.id);
         if (!hits) {
           hits = new Set();
@@ -359,10 +363,9 @@
         }
         hits.add(r.institution.id);
       }
-      this._head('SEARCH', '“' + query + '”', [
-        plural(results.length, 'resource', 'resources'),
-        plural(institutions.size, 'institution', 'institutions')
-      ].join(' · '));
+      const meta = [plural(results.length, 'resource', 'resources')];
+      if (institutions.size) meta.push(plural(institutions.size, 'institution', 'institutions'));
+      this._head('SEARCH', '“' + query + '”', meta.join(' · '));
 
       if (!results.length) {
         this.nodes.body.innerHTML = [
@@ -376,20 +379,28 @@
       }
 
       const rows = results.map((r) => {
-        const hits = clusterInstitutions.get(r.cluster.id).size;
+        const hits = r.cluster ? clusterInstitutions.get(r.cluster.id).size : 1;
         const color = GA.heatColor(hits);
         const detail = siteDetail(r.site);
+        const manual = r.site && r.site.manual_filter === true;
+        const instName = manual
+          ? '<span class="is-manual">' + esc(r.institution.name) + '</span>'
+          : esc(r.institution.name);
+        const subtitle = r.institution.virtual
+          ? ''
+          : '        <small>' + instName + ' · ' + esc(r.institution.city) + '</small>';
+        const locate = r.cluster ? r.cluster.id : '';
         return [
           '<li class="result-item" style="--c:' + esc(color) + '" data-site="' + esc(r.site.key) +
             '" data-inst="' + esc(r.institution.id) +
             '" data-result="' + esc(r.institution.id + '|' + r.site.key) + '">',
           '  <div class="result-frame" aria-hidden="true"></div>',
-          '  <div class="result" data-locate="' + esc(r.cluster.id) + '">',
+          '  <div class="result" data-locate="' + esc(locate) + '">',
           '    <button class="result-hit" type="button"' + (detail ? ' aria-expanded="false"' : '') + '>',
           '      <span class="result-dot"></span>',
           '      <span class="result-main">',
           '        <b>' + esc(r.site.title) + '</b>',
-          '        <small>' + esc(r.institution.name) + ' · ' + esc(r.institution.city) + '</small>',
+          subtitle,
           '      </span>',
           '    </button>',
           '    <a class="result-open" href="' + esc(r.site.url) + '" target="_blank" rel="noopener" aria-label="Open ' + esc(r.site.title) + '">',

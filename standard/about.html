@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <!--
-  [INPUT]: standard.css, standard.js, ../assets/vendor/js-yaml.min.js, ../data.yml, ../logo.svg
+  [INPUT]: standard.css, standard.js, ../assets/vendor/js-yaml.min.js, ../data-digires.yml, ../data-projects.yml, ../data-books.yml, ../logo.svg
   [OUTPUT]: about page: purpose, two editions, live counts, data sources, method, colophon, piano playlist
   [POS]: standard edition colophon and provenance page
   [PROTOCOL]: Update this header on change, then check CLAUDE.md
@@ -124,7 +124,7 @@
           </div>
         </div>
         <div class="prose">
-          <p>The site is deliberately small: static HTML, one CSS file for the map and one for the standard edition, and a handful of vanilla JavaScript files. There is no framework, no bundler and no analytics. The standard edition fetches <code>data.yml</code> in the browser and renders every list from it.</p>
+          <p>The site is deliberately small: static HTML, one CSS file for the map and one for the standard edition, and a handful of vanilla JavaScript files. There is no framework, no bundler and no analytics. The standard edition fetches <code>data-*.yml</code> in the browser and renders every list from it.</p>
           <p>The map uses Three.js for the globe, graticule and star layer; the reading site uses none of it. Both share the same typography and the same paper-and-ink palette, and both respect the light or dark theme chosen in the header.</p>
         </div>
       </section>
@@ -138,7 +138,7 @@
         </div>
         <div class="prose">
           <p>Text is set in Literata and Source Han Serif, with JSL Ancient for the wordmark. The palette is paper and ink, warmed by a rust accent; the interactive map adds the stellar heat spectrum used for its density dots.</p>
-          <p>Built as a static site and published from a generated <code>deploy/</code> directory. No cookies, no tracking, no third-party scripts. The only network requests are for the page's own files and <code>data.yml</code>.</p>
+          <p>Built as a static site and published from a generated <code>deploy/</code> directory. No cookies, no tracking, no third-party scripts. The only network requests are for the page's own files and <code>data-*.yml</code>.</p>
         </div>
       </section>
 
@@ -196,7 +196,7 @@
     </div>
     <div class="wrap footer-base">
       <span>© <span id="year">2026</span> ERIDANE · Standard edition</span>
-      <span>Built from <code>data.yml</code> · no tracking</span>
+      <span>Built from <code>data-*.yml</code> · no tracking</span>
     </div>
   </footer>
 

@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
-  [INPUT]: css/style.css; logo.svg; assets/vendor/three.min.js, js-yaml.min.js, spessasynth/spessasynth.bundle.js + spessasynth_processor.min.js; assets/soundfonts/GeneralUser-GS.sf3; data.yml; js/land-mask.js, star-catalog.js, world-map.js, star-field.js, panel.js, piano-player.js, app.js
-  [OUTPUT]: the page shell: stage, topbar with the SpessaSynth piano player, theme, terminator and untrusted-mode toggles, the narrow-screen search sheet and folded control tray, side panel, toast, tooltip and HUD, including the standard-edition door above the counter
+  [INPUT]: css/style.css; logo.svg; assets/vendor/three.min.js, js-yaml.min.js, spessasynth/spessasynth.bundle.js + spessasynth_processor.min.js; assets/soundfonts/GeneralUser-GS.sf3; data-digires.yml, data-projects.yml; js/opening.js, land-mask.js, star-catalog.js, world-map.js, star-field.js, panel.js, piano-player.js, app.js
+  [OUTPUT]: the page shell: opening splash, stage, topbar with the SpessaSynth piano player, DigiRes/Project atlas type switch, theme, terminator and untrusted-mode toggles, the narrow-screen search sheet and folded control tray, side panel, toast, tooltip and HUD, including the standard-edition door above the counter
   [POS]: entry document; every id consumed by app.js is declared here
   [PROTOCOL]: Update this header on change, then check CLAUDE.md
 -->
@@ -24,9 +24,16 @@
   <link rel="icon" href="logo.svg?v=59470fea" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/literata-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/jancient-regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=1c42a4ec">
+  <link rel="stylesheet" href="css/style.css?v=70e19a80">
+  <noscript><style>.opening { display: none; }</style></noscript>
 </head>
 <body>
+
+  <!-- Opening splash: theme-ink gyroscope bands sweeping around an accent core (js/opening.js). -->
+  <div class="opening" id="opening" role="status" aria-live="polite" aria-label="Loading ERIDANE">
+    <canvas class="opening__scene" id="opening-scene" aria-hidden="true"></canvas>
+  </div>
+  <script src="js/opening.js"></script>
 
   <!-- [POS]: atmosphere and WebGL host -->
   <div class="scene" id="scene"></div>
@@ -94,6 +101,11 @@
       </div>
 
       <div class="topbar-actions" id="topbar-actions">
+        <div class="type-switch" id="type-switch" role="group" aria-label="Atlas resource type">
+          <button type="button" data-atlas-type="digires" aria-pressed="true" title="Show DigiRes on the atlas">DigiRes</button>
+          <button type="button" data-atlas-type="project" aria-pressed="false" title="Show Project on the atlas">Project</button>
+        </div>
+
         <button class="round-toggle stage-toggle" id="stage-toggle" type="button" aria-label="Show the star chart" aria-pressed="false" title="Show the star chart">
           <svg viewBox="0 0 20 20" aria-hidden="true">
             <path d="M10 3.1l1.55 4.35L16 9l-4.45 1.55L10 14.9l-1.55-4.35L4 9l4.45-1.55z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>

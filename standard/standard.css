@@ -1,6 +1,6 @@
 /**
  * [INPUT]: ../assets/fonts/literata-*.ttf, ../assets/fonts/jancient-regular.ttf
- * [OUTPUT]: the standard-edition visual system: paper palette, header, cards, research filters, prose pages, footer
+ * [OUTPUT]: the standard-edition visual system: paper palette, header, cards with hover-expanded overlays, research filters, prose pages, footer
  * [POS]: stylesheet for standard/*.html; independent of css/style.css so the atlas and the reading site can evolve apart
  * [PROTOCOL]: Update this header on change, then check CLAUDE.md
  */
@@ -388,6 +388,7 @@ img, svg { max-width: 100%; }
 main { position: relative; z-index: 1; }
 .page-head { padding: clamp(44px, 7vw, 74px) 0 26px; }
 .page-head .lede { max-width: 720px; color: var(--muted); font-size: 1.06rem; }
+.page-head .lede .lede-flag { color: var(--accent); font-weight: 700; }
 .page-head--with-callout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
@@ -809,6 +810,7 @@ main { position: relative; z-index: 1; }
   align-items: center;
 }
 .result h3 { margin: 0; font-size: 1.04rem; line-height: 1.35; }
+.result h3.is-manual { color: var(--accent); }
 .result h3 a { text-decoration: none; }
 .result h3 a:hover { color: var(--accent); }
 .result .inst {
@@ -959,6 +961,25 @@ main { position: relative; z-index: 1; }
   border-radius: var(--radius);
   background: var(--surface);
 }
+/* A multi-volume series stays stacked in one grid column; subgrid keeps each
+   volume aligned with the rail of cards beside it. The red frame groups them. */
+.book-series {
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: inherit;
+  align-self: stretch;
+  border-radius: var(--radius);
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+@supports not (grid-template-rows: subgrid) {
+  .book-series {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .book-series > .book-card { flex: 1 1 auto; }
+}
 .book-cover {
   position: relative;
   width: 96px;
@@ -1011,6 +1032,52 @@ main { position: relative; z-index: 1; }
   color: var(--muted);
   font-size: 12.5px;
   line-height: 1.55;
+}
+
+/* Hover-expanded card overlay (Projects + Books). The fixed clone sits over
+   its hidden grid cell and grows downward over the rows below without
+   affecting grid layout. Box height, description height and the clamped/full
+   layer cross-fade all animate together over the same duration; leaving
+   reverses all three at once. */
+.card-hover {
+  position: fixed;
+  z-index: 150;
+  margin: 0;
+  overflow: hidden;
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+  transition: height 0.24s var(--ease), border-color 0.18s ease, box-shadow 0.18s ease;
+  will-change: height;
+}
+/* Keep every flex child at its natural height while the overlay height
+   animates, so the meta/title lines never squash or jump. */
+.resource-card.card-hover > * { flex-shrink: 0; }
+.desc-swap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: height 0.24s var(--ease);
+}
+.desc-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  transition: opacity 0.24s var(--ease);
+  will-change: opacity;
+}
+.resource-card.card-hover .desc-layer-full,
+.book-card.card-hover .desc-layer-full {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+}
+.resource-card.is-card-expanded-source,
+.book-card.is-card-expanded-source {
+  visibility: hidden;
 }
 
 .toolbar-inline {
@@ -1406,6 +1473,9 @@ body[data-page="home"] .site-footer { margin-top: 20px; }
   .entry-cards, .resource-grid, .feature-grid, .learn-grid { grid-template-columns: 1fr; }
   .region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .books-grid { grid-template-columns: 1fr; }
+  .books-grid > .book-card,
+  .books-grid > .book-series { grid-column: 1 !important; grid-row: auto !important; }
+  .book-series { display: flex; flex-direction: column; gap: 16px; }
   .book-cover { width: 84px; }
   .book-card { grid-template-columns: 84px minmax(0, 1fr); }
   .result { grid-template-columns: 1fr; }

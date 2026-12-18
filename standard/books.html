@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <!--
-  [INPUT]: standard.css, standard.js, ../assets/vendor/js-yaml.min.js, ../data.yml, ../logo.svg
+  [INPUT]: standard.css, standard.js, ../assets/vendor/js-yaml.min.js, ../data-digires.yml, ../data-projects.yml, ../data-books.yml, ../logo.svg
   [OUTPUT]: books page: resources typed book, with descriptions, a full-text filter and a theme filter built from the fields tag group
   [POS]: standard edition book shelf
   [PROTOCOL]: Update this header on change, then check CLAUDE.md
@@ -76,7 +76,7 @@
         <div class="page-head-copy">
           <p class="kicker">Books</p>
           <h1>Do some reading...</h1>
-          <p class="lede">Resources typed <code>book</code>: open-access books, anthologies and reading editions, listed with the institution that publishes them.</p>
+          <p class="lede">Here you’ll find open-access books, anthologies, and readings. It may not be the finest academic material, but reading itself can matter as well.</p>
         </div>
         <aside class="also-search" aria-labelledby="also-search-title">
           <p class="also-search-title" id="also-search-title">Also search on...</p>
@@ -106,7 +106,7 @@
       <div data-data-error class="empty-state" role="alert" hidden></div>
 
       <div class="toolbar-inline">
-        <input type="search" id="learn-search" placeholder="Filter books, institutions, descriptions…" aria-label="Filter books">
+        <input type="search" id="learn-search" placeholder="Filter books, authors, descriptions…" aria-label="Filter books">
         <select class="filter-select" id="learn-theme" aria-label="Filter books by theme">
           <option value="">All themes</option>
         </select>
@@ -115,7 +115,7 @@
       <section class="books-shelf" aria-labelledby="books-head">
         <div class="books-shelf-head">
           <h2 id="books-head">Books</h2>
-          <p><span data-learn-count="books">—</span> resources typed <code>book</code>: open-access books, anthologies and reading editions.</p>
+          <p><span data-learn-count="books">—</span> resources typed <code>book</code></p>
         </div>
         <ul class="books-grid" id="learn-books" aria-live="polite"></ul>
         <p class="empty-state" id="books-empty" role="status" hidden><strong>No books match these filters.</strong>Try another theme or a broader search.</p>
@@ -153,7 +153,7 @@
     </div>
     <div class="wrap footer-base">
       <span>© <span id="year">2026</span> ERIDANE · Standard edition</span>
-      <span>Built from <code>data.yml</code> · no tracking</span>
+      <span>Built from <code>data-*.yml</code> · no tracking</span>
     </div>
   </footer>
 

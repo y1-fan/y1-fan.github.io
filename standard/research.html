@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <!--
-  [INPUT]: standard.css, standard.js, ../assets/vendor/js-yaml.min.js, ../data.yml, ../logo.svg
+  [INPUT]: standard.css, standard.js, ../assets/vendor/js-yaml.min.js, ../data-digires.yml, ../data-projects.yml, ../data-books.yml, ../logo.svg
   [OUTPUT]: research page: free-text search, continent/country/city filters, sort, paginated results
   [POS]: standard edition search portal; the main answer to "what is digitised, and where?"
   [PROTOCOL]: Update this header on change, then check CLAUDE.md
@@ -75,7 +75,7 @@
       <header class="page-head">
         <p class="kicker">Start Research</p>
         <h1>Collection of collections...</h1>
-        <p class="lede">Search all digital resources tagged as <code>digires</code>. Browse by holding institution and check whether the corresponding list of digital resources contains the materials you need.</p>
+        <p class="lede">Search all digital resources tagged as <code>digires</code>. Browse by holding institution and check whether the corresponding list of digital resources contains the materials you need. <strong class="lede-flag">Institution names in red</strong> indicate resources that must be searched manually on the site.</p>
       </header>
 
       <div data-data-error class="empty-state" role="alert" hidden></div>
@@ -158,7 +158,7 @@
     </div>
     <div class="wrap footer-base">
       <span>© <span id="year">2026</span> ERIDANE · Standard edition</span>
-      <span>Built from <code>data.yml</code> · no tracking</span>
+      <span>Built from <code>data-*.yml</code> · no tracking</span>
     </div>
   </footer>
 

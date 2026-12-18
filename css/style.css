@@ -1,9 +1,49 @@
 /**
  * [INPUT]: none (design tokens only)
- * [OUTPUT]: the visual system for both stages, the topbar toggles, untrusted-mode link affordance, toast, tooltip, side panel and HUD
+ * [OUTPUT]: the visual system for both stages, the opening splash, the topbar toggles, untrusted-mode link affordance, toast, tooltip, side panel and HUD
  * [POS]: stylesheet for index.html; heat colors mirror HEAT in js/world-map.js
  * [PROTOCOL]: Update this header on change, then check CLAUDE.md
  */
+/* ----------------------------------------------------------------------
+   Opening splash (theme-token gyroscope animation, see js/opening.js)
+   ---------------------------------------------------------------------- */
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.55s ease, visibility 0s linear 0.55s;
+}
+.opening.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.opening *,
+.opening *::before,
+.opening *::after { box-sizing: border-box; }
+
+.opening__scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+.opening.is-ready .opening__scene { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .opening__scene { transition-duration: 0.2s; }
+  .opening { transition-duration: 0.2s; }
+}
 /* Literata ships from the workspace as the site's sole text face.
    Real regular / bold and their italics; the stacks below carry CJK and symbols. */
 @font-face {
@@ -456,6 +496,46 @@ body.stage-swapping .hud-right {
   color: var(--muted);
   transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.35s var(--ease);
 }
+
+/* Atlas mode resource switch: digires or project. It sits with the other
+   topbar controls and folds into the mobile tray like them. */
+.type-switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  color: #FFFFFF;
+}
+.type-switch button {
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  opacity: 0.72;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, opacity 0.2s;
+}
+.type-switch button:hover { opacity: 1; }
+.type-switch button[aria-pressed="true"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  opacity: 1;
+}
+:root[data-theme="light"] .type-switch { color: #000000; }
+body.stage-sky .type-switch { display: none; }
 .round-toggle:hover {
   color: var(--ink);
   background: var(--chip-strong);
@@ -702,7 +782,9 @@ body.panel-open .hud { opacity: 0.45; }
 body:not(.terminator) .door-link { color: #ffffff; }
 :root[data-theme="light"] body:not(.terminator) .door-link { color: #000000; }
 body:not(.terminator) .door-link:hover,
-body:not(.terminator) .door-link:focus-visible { color: var(--accent); }
+body:not(.terminator) .door-link:focus-visible,
+:root[data-theme="light"] body:not(.terminator) .door-link:hover,
+:root[data-theme="light"] body:not(.terminator) .door-link:focus-visible { color: var(--accent); }
 .door-link-label {
   font-family: var(--sans, inherit);
   font-size: 9px;
@@ -862,6 +944,7 @@ body:not(.terminator) .door-link:focus-visible { color: var(--accent); }
   letter-spacing: 0.01em;
   line-height: 1.4;
 }
+.inst h3.is-manual { color: var(--accent); }
 .inst-zh {
   margin: 3px 0 0;
   font-size: 10.5px;
@@ -1055,6 +1138,7 @@ body:not(.terminator) .door-link:focus-visible { color: var(--accent); }
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.result-main .is-manual { color: var(--accent); }
 .result-open {
   flex: none;
   display: grid;
@@ -1372,6 +1456,8 @@ body.untrusted .result-open { cursor: copy; }
 @media (max-width: 1120px) {
   .search { width: 272px; }
   .search:focus-within { width: 320px; }
+  .type-switch { height: 36px; }
+  .type-switch button { padding: 0 8px; font-size: 10px; }
 }
 
 @media (max-width: 860px) {

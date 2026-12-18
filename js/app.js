@@ -1,6 +1,6 @@
 /**
- * [INPUT]: GA.WorldMap, GA.StarField/GA.starText, GA.Panel, data.yml, DOM declared in index.html
- * [OUTPUT]: the running application: stage, state, search, selection, untrusted-mode link interception and tooltip
+ * [INPUT]: GA.WorldMap, GA.StarField/GA.starText, GA.Panel, data-digires.yml, data-projects.yml, DOM declared in index.html
+ * [OUTPUT]: the running application: stage, resource-type switch (DigiRes / Project; data-atlas-type digires / project), state, search, selection, untrusted-mode link interception and tooltip, and dismissal of the opening splash after the first painted frame or a boot error; virtual institutions are accepted without coordinates, left out of map clusters and stats, but indexed for search with null clusters
  * [POS]: orchestration layer. It owns user intent; world-map.js, star-field.js and panel.js own rendering.
  * [PROTOCOL]: Update this header on change, then check CLAUDE.md
  */
@@ -35,6 +35,7 @@
     tipFoot: $('#tip-foot'),
     counter: $('#counter'),
     catalogTop: $('#catalog-btn-top'),
+    typeSwitch: $('#type-switch'),
     stageToggle: $('#stage-toggle'),
     themeToggle: $('#theme-toggle'),
     terminatorToggle: $('#terminator-toggle'),
@@ -62,11 +63,13 @@
   const TERM_KEY = 'orbis:terminator';
   const STAGE_KEY = 'orbis:stage';
   const UNTRUSTED_KEY = 'orbis:untrusted';
+  const TYPE_KEY = 'orbis:atlas-type';
   const mobileHeader = window.matchMedia('(max-width: 1000px)');
 
   const state = {
     mode: 'none',
     stage: 'world',
+    type: 'digires',
     query: '',
     selected: null,
     selectedStar: null,
@@ -78,6 +81,7 @@
 
   let map = null;
   let panel = null;
+  let allInstitutions = [];
   let institutions = [];
   let clusters = [];
   let clusterById = new Map();
@@ -95,36 +99,77 @@
   // ------------------------------------------------------------------------
   // Boot
   // ------------------------------------------------------------------------
+  const DATA_FILES = [
+    { url: 'data-digires.yml', type: 'digires' },
+    { url: 'data-projects.yml', type: 'project' }
+  ];
+
   async function loadInstitutions() {
     if (!window.jsyaml) throw new Error('js-yaml failed to load');
-    const res = await fetch('data.yml', { cache: 'no-store' });
-    if (!res.ok) throw new Error('data.yml ' + res.status);
-    const parsed = window.jsyaml.load(await res.text());
-    const list = Array.isArray(parsed) ? parsed : parsed && parsed.institutions;
-    if (!Array.isArray(list) || !list.length) throw new Error('data.yml has no institutions');
+    const docs = await Promise.all(DATA_FILES.map(async (dataset) => {
+      const res = await fetch(dataset.url, { cache: 'no-store' });
+      if (!res.ok) throw new Error(dataset.url + ' ' + res.status);
+      const parsed = window.jsyaml.load(await res.text());
+      const list = Array.isArray(parsed) ? parsed : parsed && parsed.institutions;
+      if (!Array.isArray(list) || !list.length) throw new Error(dataset.url + ' has no institutions');
+      return { dataset, list };
+    }));
 
-    const seenIds = new Set();
+    const byId = new Map();
+    const list = [];
+    docs.forEach(({ dataset, list: group }) => {
+      const inFile = new Set();
+      group.forEach((inst) => {
+        if (!inst || !inst.id) throw new Error(dataset.url + ': institution is missing id');
+        if (inFile.has(inst.id)) throw new Error(dataset.url + ': duplicate institution id: ' + inst.id);
+        inFile.add(inst.id);
+        let base = byId.get(inst.id);
+        if (!base) {
+          base = {};
+          Object.keys(inst).forEach((key) => {
+            if (key !== 'sites') base[key] = inst[key];
+          });
+          base.sites = [];
+          byId.set(inst.id, base);
+          list.push(base);
+        } else {
+          ['name', 'zh', 'city', 'country', 'region', 'lat', 'lon', 'virtual', 'metro'].forEach((key) => {
+            if (base[key] == null && inst[key] != null) base[key] = inst[key];
+          });
+        }
+        if (!Array.isArray(inst.sites)) throw new Error(dataset.url + ': ' + inst.id + ' has no sites list');
+        inst.sites.forEach((site) => {
+          if (site && !site.type) site.type = dataset.type;
+          base.sites.push(site);
+        });
+      });
+    });
+
     list.forEach((inst, i) => {
       const at = inst && inst.id ? 'institution ' + inst.id : 'institution #' + (i + 1);
       if (!inst || !inst.id || !inst.name || !inst.city || !inst.country) {
-        throw new Error('data.yml: ' + at + ' is missing id / name / city / country');
+        throw new Error('data: ' + at + ' is missing id / name / city / country');
       }
-      if (seenIds.has(inst.id)) throw new Error('data.yml: duplicate institution id: ' + inst.id);
-      seenIds.add(inst.id);
-      inst.lat = Number(inst.lat);
-      inst.lon = Number(inst.lon);
-      if (!Number.isFinite(inst.lat) || !Number.isFinite(inst.lon)) {
-        throw new Error('data.yml: ' + at + ' has an invalid lat / lon');
+      inst.virtual = inst.virtual === true;
+      if (inst.virtual) {
+        inst.lat = null;
+        inst.lon = null;
+      } else {
+        inst.lat = Number(inst.lat);
+        inst.lon = Number(inst.lon);
+        if (!Number.isFinite(inst.lat) || !Number.isFinite(inst.lon)) {
+          throw new Error('data: ' + at + ' has an invalid lat / lon');
+        }
       }
-      if (!Array.isArray(inst.sites) || !inst.sites.length) {
-        throw new Error('data.yml: ' + at + ' has no sites list');
+      if (!Array.isArray(inst.sites) || (!inst.sites.length && !inst.virtual)) {
+        throw new Error('data: ' + at + ' has no sites list');
       }
       inst.zh = inst.zh || '';
       inst.region = inst.region || 'Other';
       inst.sites.forEach((site, j) => {
         const where = at + ' resource #' + (j + 1);
         if (!site || !site.title || !site.url) {
-          throw new Error('data.yml: ' + where + ' is missing title / url');
+          throw new Error('data: ' + where + ' is missing title / url');
         }
         site.zh = site.zh || '';
         site.desc = site.desc || '';
@@ -135,11 +180,69 @@
             ? [].concat(site.tags.fields || [], site.tags.kind || [], site.tags.tech || []).filter(Boolean)
             : []);
         site.id = site.id == null ? '' : String(site.id);
+        site.manual_filter = site.manual_filter === true;
         site.key = site.id || site.url || site.title;
       });
     });
 
     return list;
+  }
+
+  function storedAtlasType() {
+    try {
+      const saved = localStorage.getItem(TYPE_KEY);
+      return saved === 'project' || saved === 'digires' ? saved : 'digires';
+    } catch (e) {
+      return 'digires';
+    }
+  }
+
+  function filterInstitutions(type) {
+    const out = [];
+    for (const inst of allInstitutions) {
+      const sites = inst.sites.filter((site) => site.type === type);
+      if (!sites.length) continue;
+      const copy = {};
+      Object.keys(inst).forEach((key) => {
+        if (key !== 'sites') copy[key] = inst[key];
+      });
+      copy.sites = sites;
+      out.push(copy);
+    }
+    return out;
+  }
+
+  function updateTypeButtons() {
+    if (!els.typeSwitch) return;
+    els.typeSwitch.querySelectorAll('[data-atlas-type]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-atlas-type') === state.type));
+    });
+  }
+
+  function updateWorldStats() {
+    stats = {
+      institutions: institutions.filter((inst) => !inst.virtual).length,
+      sites: institutions.reduce((n, i) => n + i.sites.length, 0)
+    };
+    worldCounter = plural(stats.institutions, 'institution', 'institutions') + ' · ' +
+      plural(stats.sites, 'resource', 'resources');
+  }
+
+  function applyAtlasType(type, persist) {
+    const next = type === 'project' ? 'project' : 'digires';
+    state.type = next;
+    if (persist) {
+      try { localStorage.setItem(TYPE_KEY, next); } catch (e) { /* private mode */ }
+    }
+    institutions = filterInstitutions(next);
+    updateWorldStats();
+    updateTypeButtons();
+    if (map) rebuildClusters(map.getLodStep());
+    updateChrome();
+    if (window.__orbis) {
+      window.__orbis.institutions = institutions;
+      window.__orbis.stats = stats;
+    }
   }
 
   async function boot() {
@@ -174,16 +277,12 @@
       });
     });
 
-    institutions = await loadInstitutions();
-
-    stats = {
-      institutions: institutions.length,
-      sites: institutions.reduce((n, i) => n + i.sites.length, 0)
-    };
-
-    worldCounter = plural(stats.institutions, 'institution', 'institutions') + ' · ' +
-      plural(stats.sites, 'resource', 'resources');
+    allInstitutions = await loadInstitutions();
+    state.type = storedAtlasType();
+    institutions = filterInstitutions(state.type);
+    updateWorldStats();
     els.counter.textContent = worldCounter;
+    updateTypeButtons();
 
     panel = new GA.Panel(
       {
@@ -287,17 +386,24 @@
 
   function buildIndex(list) {
     const out = [];
-    for (const cluster of list) {
-      for (const institution of cluster.institutions) {
-        for (const site of institution.sites) {
-          const hay = [
-            site.title, site.zh, site.desc, site.desc_zh, site.tags.join(' '),
-            institution.name, institution.zh, institution.city, institution.metro || '',
-            institution.country, institution.region, site.url
-          ].join(' ').toLowerCase();
-          out.push({ cluster, institution, site, hay });
-        }
+    const placed = new Set();
+    const pushInstitution = (institution, cluster) => {
+      placed.add(institution.id);
+      for (const site of institution.sites) {
+        const hay = [
+          site.title, site.zh, site.desc, site.desc_zh, site.tags.join(' '),
+          institution.name, institution.zh, institution.city, institution.metro || '',
+          institution.country, institution.region, site.url
+        ].join(' ').toLowerCase();
+        out.push({ cluster, institution, site, hay });
       }
+    };
+    for (const cluster of list) {
+      for (const institution of cluster.institutions) pushInstitution(institution, cluster);
+    }
+    // Virtual placeholder institutions have no map cluster but stay searchable.
+    for (const institution of institutions) {
+      if (!placed.has(institution.id)) pushInstitution(institution, null);
     }
     return out;
   }
@@ -366,6 +472,7 @@
   function matchedCounts(results) {
     const byCluster = new Map();
     for (const result of results) {
+      if (!result.cluster) continue;
       let institutions = byCluster.get(result.cluster.id);
       if (!institutions) {
         institutions = new Set();
@@ -424,17 +531,22 @@
   // Selection and views
   // ------------------------------------------------------------------------
   function locateCluster(clusterId, resultKey) {
-    const cluster = clusterById.get(clusterId);
-    if (!cluster) return;
+    const cluster = clusterId ? clusterById.get(clusterId) : null;
 
     if (state.mode === 'search') {
       map.setFilter(null);
-      map.panTo(cluster.lat, cluster.lon);
-      map.setHighlight('search', state.matched, cluster);
+      if (cluster) {
+        map.panTo(cluster.lat, cluster.lon);
+        map.setHighlight('search', state.matched, cluster);
+      } else {
+        // Virtual institution results have no map marker: only mark the row.
+        map.setHighlight('search', state.matched, null);
+      }
       panel.markActive(resultKey);
       hideTip();
       return;
     }
+    if (!cluster) return;
     selectCluster(cluster);
   }
 
@@ -1189,6 +1301,15 @@
       if (!e.matches) closeMobileOverlays();
     });
 
+    if (els.typeSwitch) {
+      els.typeSwitch.addEventListener('click', (e) => {
+        const button = e.target.closest('[data-atlas-type]');
+        if (!button || !els.typeSwitch.contains(button)) return;
+        const next = button.getAttribute('data-atlas-type');
+        if (next !== state.type) applyAtlasType(next, true);
+      });
+    }
+
     els.stageToggle.addEventListener('click', () => {
       applyStage(state.stage === 'sky' ? 'world' : 'sky', true);
     });
@@ -1262,11 +1383,21 @@
     title.textContent = 'Could not load the map data.';
     const detail = document.createElement('span');
     detail.textContent = (err && err.message ? err.message + ' · ' : '') +
-      'Check that data.yml is reachable and your browser supports WebGL, then open this page from a local server.';
+      'Check that data-digires.yml and data-projects.yml are reachable and your browser supports WebGL, then open this page from a local server.';
     box.append(title, detail);
     els.scene.appendChild(box);
     els.scene.classList.add('has-fallback');
   }
 
-  boot().catch(reportBootError);
+  function closeOpening() {
+    if (window.ERIDANE_OPENING && window.ERIDANE_OPENING.finish) window.ERIDANE_OPENING.finish();
+  }
+
+  boot().then(() => {
+    // Let the stage paint its first frame before lifting the splash.
+    requestAnimationFrame(() => requestAnimationFrame(closeOpening));
+  }).catch((err) => {
+    reportBootError(err);
+    closeOpening();
+  });
 })();

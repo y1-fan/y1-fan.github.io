@@ -1,7 +1,7 @@
 /**
  * [INPUT]: THREE (global), GA_LAND (0.25-degree land bitmap), GA.buildClusters institution clusters,
  *          GA.StarField + GA_STARS (star-field.js / star-catalog.js)
- * [OUTPUT]: GA.WorldMap — the flat equirectangular stage: land dots, heat points, star sprites
+ * [OUTPUT]: GA.WorldMap — the flat equirectangular stage: land dots, heat points, star sprites; buildClusters skips virtual institutions and any missing coordinates so they never get a map dot
  * [POS]: the visual core of the site. app.js owns state, world-map.js owns map space and pixels.
  *        One world unit equals one degree of longitude or latitude; the bitmap is 0.25 degree.
  *        The atlas and the sky share one camera and one sun; switching dissolves one layer into
@@ -209,6 +209,8 @@
   function buildClusters(institutions, step) {
     const groups = new Map();
     for (const inst of institutions) {
+      // Virtual placeholder institutions are searchable but never plotted.
+      if (inst.virtual || !Number.isFinite(inst.lat) || !Number.isFinite(inst.lon)) continue;
       const cell = nearestLandCell(inst.lat, inst.lon, step);
       const key = cell.row + ',' + cell.col;
       let g = groups.get(key);

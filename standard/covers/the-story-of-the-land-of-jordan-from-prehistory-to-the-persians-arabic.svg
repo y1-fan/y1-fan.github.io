@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#6b2f2a"/>
+  <rect x="18" y="18" width="364" height="564" fill="none" stroke="#f6ead7" stroke-opacity="0.28"/>
+  <rect x="0" y="0" width="8" height="600" fill="#e8b45a"/>
+  <text x="40" y="58" fill="#f6ead7" fill-opacity="0.72" font-family="Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="4">ERIDANE · BOOKS</text>
+  <line x1="40" y1="78" x2="360" y2="78" stroke="#e8b45a" stroke-width="2"/>
+  <text x="40" y="150" fill="#f6ead7" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="bold"><tspan x="40" dy="0">The Story of the</tspan><tspan x="40" dy="39">Land of Jordan from</tspan><tspan x="40" dy="39">Prehistory to the</tspan><tspan x="40" dy="39">Persians (Arabic)</tspan></text>
+  <text x="40" y="520" fill="#f6ead7" fill-opacity="0.78" font-family="Georgia, 'Times New Roman', serif" font-size="13"><tspan x="40" dy="0">Zeidan Kafafi</tspan></text>
+  <rect x="40" y="548" width="54" height="3" fill="#e8b45a"/>
+</svg>

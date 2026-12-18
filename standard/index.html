@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <!--
-  [INPUT]: standard.css, standard.js, ../assets/vendor/js-yaml.min.js, ../data.yml, ../logo.svg
+  [INPUT]: standard.css, standard.js, ../assets/vendor/js-yaml.min.js, ../data-digires.yml, ../data-projects.yml, ../data-books.yml, ../logo.svg
   [OUTPUT]: standard edition home: hero, live counts, three ways into the collection, featured resources, regional index
   [POS]: standard edition entry page; linked from the atlas HUD door
   [PROTOCOL]: Update this header on change, then check CLAUDE.md
@@ -93,7 +93,7 @@
             <div class="stat"><b data-stat="countries">—</b><span>Countries</span></div>
             <div class="stat"><b data-stat="regions">—</b><span>Regions</span></div>
           </div>
-          <p class="small muted" style="margin:16px 0 0">Updated from <code>data.yml</code> at load time.</p>
+          <p class="small muted" style="margin:16px 0 0">Updated from <code>data-*.yml</code> at load time.</p>
         </aside>
       </section>
 
@@ -122,7 +122,7 @@
           <a class="entry-card" href="books.html">
             <span class="entry-no">03</span>
             <h3>Books</h3>
-            <p>Open-access books, anthologies and reading editions from the institutions in the atlas.</p>
+            <p>Open-access books, anthologies and reading editions, listed by title and author.</p>
             <span class="entry-go">Browse books →</span>
           </a>
         </div>
@@ -181,7 +181,7 @@
     </div>
     <div class="wrap footer-base">
       <span>© <span id="year">2026</span> ERIDANE · Standard edition</span>
-      <span>Built from <code>data.yml</code> · no tracking</span>
+      <span>Built from <code>data-*.yml</code> · no tracking</span>
     </div>
   </footer>
 

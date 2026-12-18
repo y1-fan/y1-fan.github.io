@@ -5,6 +5,6 @@
   <text x="40" y="58" fill="#ece7da" fill-opacity="0.72" font-family="Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="4">ERIDANE · BOOKS</text>
   <line x1="40" y1="78" x2="360" y2="78" stroke="#8fb59b" stroke-width="2"/>
   <text x="40" y="150" fill="#ece7da" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="bold"><tspan x="40" dy="0">Zeitrechnung des</tspan><tspan x="40" dy="39">deutschen</tspan><tspan x="40" dy="39">Mittelalters und</tspan><tspan x="40" dy="39">der Neuzeit</tspan></text>
-  <text x="40" y="520" fill="#ece7da" fill-opacity="0.78" font-family="Georgia, 'Times New Roman', serif" font-size="13"><tspan x="40" dy="0">Heidelberg University</tspan></text>
+  <text x="40" y="520" fill="#ece7da" fill-opacity="0.78" font-family="Georgia, 'Times New Roman', serif" font-size="13"><tspan x="40" dy="0">Hermann Grotefend</tspan></text>
   <rect x="40" y="548" width="54" height="3" fill="#8fb59b"/>
 </svg>

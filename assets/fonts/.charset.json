@@ -1,15 +1,15 @@
 {
-  "hash": "cab3c110ecbea0b73487cf68931b74f2b9cf0f27",
-  "glyphs": 1464,
+  "hash": "2de6e0adcc38694b962265a52cf8041c85ff9f29",
+  "glyphs": 1345,
   "fonts": [
     {
       "name": "SourceHanSerifSC-Regular.otf",
-      "bytes": 856424
+      "bytes": 759332
     },
     {
       "name": "SourceHanSerifSC-Bold.otf",
-      "bytes": 879492
+      "bytes": 779084
     }
   ],
-  "updated": "2026-12-14T11:38:04.092Z"
+  "updated": "2026-12-18T09:22:25.353Z"
 }
