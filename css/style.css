@@ -944,7 +944,7 @@ body:not(.terminator) .door-link:focus-visible,
   letter-spacing: 0.01em;
   line-height: 1.4;
 }
-.inst h3.is-manual { color: var(--accent); }
+
 .inst-zh {
   margin: 3px 0 0;
   font-size: 10.5px;
@@ -996,6 +996,7 @@ body:not(.terminator) .door-link:focus-visible,
 }
 .site-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .site-name { font-size: 14px; font-weight: 600; line-height: 1.45; letter-spacing: 0.01em; }
+.site-name.is-manual { color: var(--accent); }
 .site-arrow {
   flex: none;
   width: 14px;
@@ -1138,7 +1139,7 @@ body:not(.terminator) .door-link:focus-visible,
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.result-main .is-manual { color: var(--accent); }
+.result-main b.is-manual { color: var(--accent); }
 .result-open {
   flex: none;
   display: grid;

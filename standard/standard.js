@@ -207,7 +207,7 @@
         haystack: normalize([book.title, book.author, book.desc, tags.join(' ')].join(' '))
       });
     });
-    var placed = institutions.filter(function (inst) { return !inst.virtual; });
+    var placed = institutions.filter(function (inst) { return !inst.virtual && hasCoords(inst); });
     var countries = new Set(placed.map(function (i) { return i.country; }).filter(Boolean));
     var regions = new Set(placed.map(function (i) { return i.region; }).filter(Boolean));
     return {
@@ -222,10 +222,14 @@
     };
   }
 
+  function hasCoords(inst) {
+    return !!inst && Number.isFinite(inst.lat) && Number.isFinite(inst.lon);
+  }
+
   function regionCounts(items) {
     var counts = new Map();
     items.forEach(function (item) {
-      if (!item.inst || item.inst.virtual) return;
+      if (!item.inst || item.inst.virtual || !hasCoords(item.inst)) return;
       var region = item.inst.region || 'Other';
       counts.set(region, (counts.get(region) || 0) + 1);
     });
@@ -252,7 +256,7 @@
     var inst = item.inst;
     var site = item.site;
     var url = safeUrl(site.url);
-    var place = inst.virtual ? '' : [inst.name, inst.city, inst.country].filter(Boolean).join(' · ');
+    var place = inst.virtual || !hasCoords(inst) ? '' : [inst.name, inst.city, inst.country].filter(Boolean).join(' · ');
     var kind = item.kind && item.kind.length ? item.kind[0] : '';
     return '' +
       '<article class="resource-card">' +
@@ -714,15 +718,16 @@
     // Continents narrow countries, countries narrow cities; city options carry
     // their country so picking a city without a country stays unambiguous.
     function buildGeography() {
+      var geoPool = pool.filter(function (item) { return hasCoords(item.inst); });
       if (continentSelect) {
-        continentSelect.innerHTML = options(sortAlpha(countBy(pool, function (item) {
+        continentSelect.innerHTML = options(sortAlpha(countBy(geoPool, function (item) {
           return item.inst.region;
         })), state.continent, 'All continents');
       }
 
       var inContinent = state.continent
-        ? pool.filter(function (item) { return item.inst.region === state.continent; })
-        : pool;
+        ? geoPool.filter(function (item) { return item.inst.region === state.continent; })
+        : geoPool;
       var countries = sortAlpha(countBy(inContinent, function (item) { return item.inst.country; }));
       if (state.country && !countries.some(function (entry) { return entry[0] === state.country; })) {
         state.country = '';
@@ -766,6 +771,7 @@
     function filtered() {
       var tokens = normalize(state.q).split(/\s+/).filter(Boolean);
       return pool.filter(function (item) {
+        if ((state.continent || state.country || state.city) && !hasCoords(item.inst)) return false;
         if (state.continent && item.inst.region !== state.continent) return false;
         if (state.country && item.inst.country !== state.country) return false;
         if (state.city && item.inst.city !== state.city) return false;
@@ -798,7 +804,7 @@
       var url = safeUrl(item.site.url);
       var virtual = !!inst.virtual;
       var manual = item.site && item.site.manual_filter === true;
-      var place = virtual ? '' : [inst.city, inst.region].filter(Boolean).join(' · ');
+      var place = virtual || !hasCoords(inst) ? '' : [inst.city, inst.country, inst.region].filter(Boolean).join(' · ');
       var title = item.site.title || '';
       return '<article class="result">' +
         '<div>' +
@@ -1170,7 +1176,9 @@
       var items = byId[id];
       if (!items || !items.length) return;
       var first = items[0];
-      var meta = first.inst && !first.inst.virtual ? [first.inst.name, first.inst.city].filter(Boolean).join(' · ') : (first.site.author || '');
+      var meta = first.inst && !first.inst.virtual
+        ? [first.inst.name, hasCoords(first.inst) ? first.inst.city : ''].filter(Boolean).join(' · ')
+        : (first.site.author || '');
       var others = items.slice(1).filter(function (item) { return item.inst && !item.inst.virtual; });
       var note = first.site.desc || first.site.desc_zh || '';
       if (note.length > 240) note = note.slice(0, 237).replace(/\s+\S*$/, '') + '…';

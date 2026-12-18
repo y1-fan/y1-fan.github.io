@@ -1,11 +1,12 @@
 # ERIDANE · books — books and open-access monographs
-# Book fields: id, title, author, url, desc, tags { fields, kind, tech }.
+# Book fields: id, title, author, url, desc, tags { fields, kind, tech }, check (optional boolean; true = reviewed in the editor).
 # Optional series (series id) and volume (number) mark multi-volume sets.
 books:
   - id: an-anglo-norman-reader
     title: An Anglo-Norman Reader
     author: Jane Bliss
     url: https://www.openbookpublishers.com/books/10.11647/obp.0110
+    check: false
     desc: An Anglo-Norman Reader is an anthology of Anglo-Norman works from the twelfth to the nineteenth century, with facing-page English translations. It covers a broad range of genres—Arthurian legend, crime and punishment, women’s voices, letters, law and medicine, Bible commentary and prayers—and is designed for students and general readers of Insular French literature.
     tags:
       fields:
@@ -18,6 +19,7 @@ books:
     title: "How Divine Images Became Art: Essays on the Rediscovery, Study and Collecting of Medieval Icons in the Belle Époque"
     author: Oleg Tarasov
     url: https://www.openbookpublishers.com/books/10.11647/obp.0378
+    check: false
     desc: Oleg Tarasov’s essays examine the parallel “discovery” of Russian medieval icons and Italian “primitives” in the Belle Époque, showing how formalist art theory and collecting reshaped the perception of religious images as works of art. Translated by Stella Rock.
     tags:
       fields:
@@ -30,6 +32,7 @@ books:
     title: "Image, Knife, and Gluepot: Early Assemblage in Manuscript and Print"
     author: Kathryn M. Rudy
     url: https://www.openbookpublishers.com/books/10.11647/obp.0145
+    check: false
     desc: Kathryn M. Rudy traces the birth, life and afterlife of a Netherlandish book of hours made around 1500, reconstructing how printed images were cut out and pasted into manuscript pages. She follows the book’s later dismemberment in the nineteenth century and her own archival detective work to locate its dispersed parts, combining book history, art history and material culture.
     tags:
       fields:
@@ -42,6 +45,7 @@ books:
     title: "Insolubles: Critical Edition with English Translation"
     author: Walter Segrave (ed. Barbara Bartocci & Stephen Read)
     url: https://www.openbookpublishers.com/books/10.11647/obp.0359
+    check: false
     desc: A critical edition and English translation of Walter Segrave’s Insolubles (c. 1330), edited from the three extant manuscripts with an extensive introduction. The treatise defends a restrictivist solution to the Liar and other semantic paradoxes against Thomas Bradwardine.
     tags:
       fields:
@@ -53,6 +57,7 @@ books:
     title: Jesus and the Making of the Modern Mind, 1380-1520
     author: Luke Clossey
     url: https://www.openbookpublishers.com/books/10.11647/obp.0371
+    check: false
     desc: Luke Clossey’s global history follows Jesus through fifteenth-century religious, social, cultural and intellectual life, from mystics and Renaissance artists to Muslim poets and the voyages of Columbus. It proposes the “deep ken” and “plain ken” as two ways of knowing that shaped pre-modern and modern minds.
     tags:
       fields:
@@ -65,6 +70,7 @@ books:
     title: "Make We Merry More and Less: An Anthology of Medieval English Popular Literature"
     author: Douglas Gray (ed. Jane Bliss)
     url: https://www.openbookpublishers.com/books/10.11647/obp.0170
+    check: false
     desc: A comprehensive anthology of medieval English popular literature from the twelfth century onward, arranged by genre and spanning songs, drama, ballads, saints’ lives, letters and oral-derived texts. Selected and introduced by Douglas Gray, edited by Jane Bliss.
     tags:
       fields:
@@ -77,6 +83,7 @@ books:
     title: "Piety in Pieces: How Medieval Readers Customized their Manuscripts"
     author: Kathryn M. Rudy
     url: https://www.openbookpublishers.com/books/10.11647/obp.0094
+    check: false
     desc: Kathryn M. Rudy’s study examines how medieval readers customized their manuscripts, from marginal notes and inserted images to rebinding and adding quires. It argues that increasing modular production in the fifteenth century made books more standardized but also more open to personalization, and explores the intersection of codicology and human desire.
     tags:
       fields:
@@ -89,6 +96,7 @@ books:
     title: "Points of Contact: The Shared Intellectual History of Vocalisation in Syriac, Arabic, and Hebrew"
     author: Nick Posegay
     url: https://www.openbookpublishers.com/books/10.11647/obp.0271
+    check: false
     desc: Nick Posegay’s monograph traces the shared intellectual history of vocalisation in Syriac, Arabic and Hebrew from the seventh to the eleventh century. It examines how Christian, Muslim and Jewish scholars developed systems of vowel points and a common vocabulary for analysing vowel phonology, revealing cross-confessional exchange in the early medieval Middle East.
     tags:
       fields:
@@ -101,6 +109,7 @@ books:
     title: "Reading the Juggler of Notre Dame: Medieval Miracles and Modern Remakings"
     author: Jan M. Ziolkowski
     url: https://www.openbookpublishers.com/books/10.11647/obp.0284
+    check: false
     desc: Jan M. Ziolkowski’s two-part anthology traces the medieval origins and modern afterlives of the Juggler of Notre Dame story. It gathers medieval miracle narratives alongside later poems, plays, music, film, ballet and other performing-arts adaptations, with introductions, translations and commentary.
     tags:
       fields:
@@ -113,6 +122,7 @@ books:
     title: "Sefer ha-Pardes by Jedaiah ha-Penini: A Critical Edition with English Translation"
     author: David Torollo
     url: https://www.openbookpublishers.com/books/10.11647/obp.0299
+    check: false
     desc: David Torollo’s critical edition and English translation of Sefer ha-Pardes (The Book of the Orchard), written at the end of the thirteenth century by the Provençal Jewish author Jedaiah ha-Penini. Based on three manuscripts and a sixteenth-century Constantinople printed edition, it presents a facing Hebrew-English text and a study of the work’s transmission, structure, and place in Provençal literary culture.
     tags:
       fields:
@@ -125,6 +135,7 @@ books:
     title: Studies in Semitic Vocalisation and Reading Traditions
     author: Aaron D. Hornkohl; Geoffrey Khan
     url: https://www.openbookpublishers.com/books/10.11647/obp.0207
+    check: false
     desc: Edited by Aaron D. Hornkohl and Geoffrey Khan, this volume collects studies on the pronunciation of Semitic languages and its written representation from late antiquity to the Middle Ages. It focuses especially on the vocalisation systems of Biblical Hebrew and also treats Punic, Biblical Aramaic, Syriac, Arabic and later Hebrew traditions.
     tags:
       fields:
@@ -137,6 +148,7 @@ books:
     title: "The Bavarian Commentary and Ovid: Clm 4610, The Earliest Documented Commentary on the ‘Metamorphoses’"
     author: Robin Wahlsten Böckerman
     url: https://www.openbookpublishers.com/books/10.11647/obp.0154
+    check: false
     desc: Robin Wahlsten Böckerman’s book is the first complete critical edition and English translation of the earliest preserved commentary on Ovid’s Metamorphoses, preserved in Munich, Bayerische Staatsbibliothek, Clm 4610 and dating from around 1100. The study situates the commentary in its historical, geographical and linguistic contexts and analyses its form and function.
     tags:
       fields:
@@ -149,6 +161,7 @@ books:
     title: "The Juggler of Notre Dame and the Medievalizing of Modernity: Volume 1: The Middle Ages"
     author: Jan M. Ziolkowski
     url: https://www.openbookpublishers.com/books/10.11647/obp.0132
+    check: false
     series: the-juggler-of-notre-dame-and-the-medievalizing-of-modernity
     volume: 1
     desc: Jan M. Ziolkowski’s six-volume study traces the Juggler of Notre Dame story from its medieval origins through its reception and reinvention in modern culture, from the Franco-Prussian War to the present. Volume 1 (The Middle Ages) examines the story’s medieval sources and its place in medieval revivalism.
@@ -163,6 +176,7 @@ books:
     title: "The Life of Nuns: Love, Politics, and Religion in Medieval German Convents"
     author: Henrike Lähnemann; Eva Schlotheuber
     url: https://www.openbookpublishers.com/books/10.11647/obp.0397
+    check: false
     desc: Henrike Lähnemann and Eva Schlotheuber draw on diaries, letters, art, architecture and music to reconstruct the lives of nuns in fifteenth- and sixteenth-century German convents. They show the nuns as educated, influential and active participants in medieval society, running complex economies, teaching girls, producing manuscripts and resisting the Reformation.
     tags:
       fields:
@@ -175,6 +189,7 @@ books:
     title: "The Marvels Found in the Great Cities and in the Seas and on the Islands: A Representative of ‘Aǧā’ib Literature in Syriac"
     author: Sergey Minov
     url: https://www.openbookpublishers.com/books/10.11647/obp.0237
+    check: false
     desc: This volume presents the original text, an English translation and commentary of a previously unpublished Syriac composition, the Marvels Found in the Great Cities and in the Seas and on the Islands. Written by an unknown East Syrian Christian author in the late medieval or early modern period, it catalogues marvellous events, phenomena and objects and shows Syriac Christians’ adoption of the Arabic-Persian ‘aǧā’ib literary mode.
     tags:
       fields:
@@ -187,6 +202,7 @@ books:
     title: "The Waning Sword: Conversion Imagery and Celestial Myth in ‘Beowulf’"
     author: Edward Pettit
     url: https://www.openbookpublishers.com/books/10.11647/obp.0190
+    check: false
     desc: Edward Pettit investigates the giant sword in Beowulf—its golden hilt, its melting blade and its analogues in Old English and Old Norse literature—and argues that the image fuses pre-Christian Germanic and Christian symbolism. He also explores the possibility that the sword and related episodes reflect an underlying myth of a struggle between the sun and the moon.
     tags:
       fields:
@@ -199,6 +215,7 @@ books:
     title: "Touching Parchment: How Medieval Users Rubbed, Handled, and Kissed Their Manuscripts: Volume 1: Officials and Their Books"
     author: Kathryn M. Rudy
     url: https://www.openbookpublishers.com/books/10.11647/obp.0337
+    check: false
     series: touching-parchment-how-medieval-users-rubbed-handled-and-kissed-their-manuscripts
     volume: 1
     desc: Kathryn M. Rudy’s study examines how medieval users physically handled manuscripts—rubbing, kissing, swearing on, displaying and otherwise touching books—and what traces of wear reveal about ritual, emotion and social practice. This first volume focuses on officials and their books.
@@ -213,6 +230,7 @@ books:
     title: "Vertical Readings in Dante’s Comedy: Volume 1"
     author: George Corbett; Heather Webb
     url: https://www.openbookpublishers.com/books/10.11647/obp.0066
+    check: false
     series: vertical-readings-in-dantes-comedy
     volume: 1
     desc: The first volume of a three-volume reappraisal of Dante’s Comedy by thirty-four international scholars. Each essay reads three same-numbered cantos across Inferno, Purgatorio and Paradiso, revealing connections between the three canticles and opening new approaches to the poem.
@@ -227,6 +245,7 @@ books:
     title: "The Juggler of Notre Dame and the Medievalizing of Modernity: Volume 2: Medieval Meets Medievalism"
     author: Jan M. Ziolkowski
     url: https://www.openbookpublishers.com/books/10.11647/obp.0143
+    check: false
     series: the-juggler-of-notre-dame-and-the-medievalizing-of-modernity
     volume: 2
     desc: "Volume 2: Medieval Meets Medievalism deals with the influence of the tale in nineteenth- and early-twentieth-century Europe and America, and the development of literary medievalism at this time. Presented with great clarity and simplicity, Ziolkowski’s work is accessible to the general reader, while its many new discoveries will be valuable to academics in such fields and disciplines as medieval studies, medievalism, philology, literary history, art history, folklore, performance studies, and reception studies."
@@ -235,6 +254,7 @@ books:
     title: "The Juggler of Notre Dame and the Medievalizing of Modernity: Volume 3: The American Middle Ages"
     author: Jan M. Ziolkowski
     url: https://www.openbookpublishers.com/books/10.11647/obp.0146
+    check: false
     series: the-juggler-of-notre-dame-and-the-medievalizing-of-modernity
     volume: 3
     desc: "Volume 3: The American Middle Ages hinges upon two figures influenced by the juggler: Henry Adams, scion of Presidents and distinguished cultural historian whose works contributed to the rise of medievalism in America during the Gilded Age, and Ralph Adams Cram, the architect whose vision of Gothic accounts directly or indirectly for the campuses of West Point, Princeton, Yale, Chicago, Notre Dame, and many other universities across America. "
@@ -243,6 +263,7 @@ books:
     title: "The Juggler of Notre Dame and the Medievalizing of Modernity: Volume 4: Picture That: Making a Show of the Jongleur"
     author: Jan M. Ziolkowski
     url: https://www.openbookpublishers.com/books/10.11647/obp.0147
+    check: false
     series: the-juggler-of-notre-dame-and-the-medievalizing-of-modernity
     volume: 4
     desc: Volume 4 examines the famous Le jongleur de Notre Dame by the French composer Jules Massenet, which took Europe by storm after premiering in 1902 and then crossed the Atlantic to the impresario Oscar Hammerstein and the diva Mary Garden, who gave the opera new legs as a female juggler.
@@ -251,6 +272,7 @@ books:
     title: "The Juggler of Notre Dame and the Medievalizing of Modernity: Volume 5: Tumbling into the Twentieth Century"
     author: Jan M. Ziolkowski
     url: https://www.openbookpublishers.com/books/10.11647/obp.0148
+    check: false
     series: the-juggler-of-notre-dame-and-the-medievalizing-of-modernity
     volume: 5
     desc: In this volume Jan Ziolkowski follows the juggler of Notre Dame as he cavorts through new media, including radio, television, and film, becoming closely associated with Christmas and embedded in children’s literature.
@@ -259,6 +281,7 @@ books:
     title: "The Juggler of Notre Dame and the Medievalizing of Modernity: Volume 6: War and Peace, Sex and Violence"
     author: Jan M. Ziolkowski
     url: https://www.openbookpublishers.com/books/10.11647/obp.0149
+    check: false
     series: the-juggler-of-notre-dame-and-the-medievalizing-of-modernity
     volume: 6
     desc: In this concluding volume, Ziolkowski explores the popularity of The Juggler of Notre Dame from the 1930s through the Second World War, especially in the Allied Resistance. Its popularity in the United States was subsequently maintained by figures as diverse as Tony Curtis and W. H. Auden, and although recently the story and medievalism have lost ground, the future of both holds promise.
@@ -267,6 +290,7 @@ books:
     title: "Touching Parchment: How Medieval Users Rubbed, Handled, and Kissed Their Manuscripts: Volume 2: Social Encounters with the Book"
     author: Kathryn M. Rudy
     url: https://www.openbookpublishers.com/books/10.11647/obp.0379
+    check: false
     series: touching-parchment-how-medieval-users-rubbed-handled-and-kissed-their-manuscripts
     volume: 2
     desc: This second volume, Social Encounters with the Book, delves into the physical interaction with books in various social settings, including education, courtly assemblies, and confraternal gatherings. Looking at acts such as pointing, scratching, and ‘wet-touching’, the author zooms in on smudges and abrasions on medieval manuscripts as testimonials of readers’ interaction with the book and its contents. In so doing, she dissects the function of books in oaths, confraternal groups, education, and courtly settings, illuminating how books were used as teaching aids and tools for conveying political messages. The narrative paints a vivid picture of medieval reading, emphasizing bodily engagement, from page-turning to the intimate act of kissing pages. Overall, this text offers a captivating exploration of the tactile and social dimensions of book use in late medieval Europe broadening our perspective on the role of objects in rituals during the middle ages. Social Encounters with the Book provides a fundamental resource to anybody interested in medieval history and book materiality more widely.
@@ -275,6 +299,7 @@ books:
     title: "Vertical Readings in Dante’s Comedy: Volume 2"
     author: George Corbett; Heather Webb
     url: https://www.openbookpublishers.com/books/10.11647/obp.0100
+    check: false
     series: vertical-readings-in-dantes-comedy
     volume: 2
     desc: "Vertical Readings in Dante’s Comedy is a reappraisal of the poem by an international team of thirty-four scholars. Each vertical reading analyses three same-numbered cantos from the three canticles: Inferno i, Purgatorio i and Paradiso i; Inferno ii, Purgatorio ii and Paradiso ii; etc. Although scholars have suggested before that there are correspondences between same-numbered cantos that beg to be explored, this is the first time that the approach has been pursued in a systematic fashion across the poem."
@@ -283,6 +308,7 @@ books:
     title: "Vertical Readings in Dante’s Comedy: Volume 3"
     author: George Corbett; Heather Webb
     url: https://www.openbookpublishers.com/books/10.11647/obp.0119
+    check: false
     series: vertical-readings-in-dantes-comedy
     volume: 3
     desc: "Vertical Readings in Dante’s Comedy is a reappraisal of the poem by an international team of thirty-four scholars. Each vertical reading analyses three same-numbered cantos from the three canticles: Inferno i, Purgatorio i and Paradiso i; Inferno ii, Purgatorio ii and Paradiso ii; etc. Although scholars have suggested before that there are correspondences between same-numbered cantos that beg to be explored, this is the first time that the approach has been pursued in a systematic fashion across the poem."
@@ -291,6 +317,7 @@ books:
     title: Zeitrechnung des deutschen Mittelalters und der Neuzeit
     author: Hermann Grotefend
     url: https://bilder.manuscripta-mediaevalia.de/gaeste/grotefend/grotefend.htm
+    check: false
     desc: A digitized (HTML) version of Hermann Grotefend’s Zeitrechnung des deutschen Mittelalters und der Neuzeit . 2 Bde, Hannover 1891-1898, a dictionary of saints that also reproduces Calendars of feast days from many different regions and religious orders.
     tags:
       fields:
@@ -302,12 +329,14 @@ books:
     title: Keywords of Identity, Race, and Human Mobility in Early Modern England
     author: Lauren Working; Nandini Das; João Vicente Melo; Haig Smith
     url: https://library.oapen.org/handle/20.500.12657/50188
+    check: false
     desc: "What did it mean to be a stranger in sixteenth and seventeenth-century England? How were other nations, cultures, and religions perceived? What happened when individuals moved between languages, countries, religions, and spaces? Following the model of Raymond Williams’s classic Keywords: A Vocabulary of Culture and Society (1976), Keywords of Identity, Race, and Human Mobility analyses a selection of terms that were central to the conceptualisation of identity, race, migration, and transculturality in the early modern period. In many cases, the concepts, preconceptions, and debates that they embody – or sometimes subsume – came to play formative roles in the articulation of identity, rights, and power in subsequent periods. Together, the essays in this volume provide an invaluable resource for anyone interested in the development of issues of identity, belonging, and human mobility."
     tags: {}
   - id: terminology-of-plotinus-and-gnostic-writings-jung-codex
     title: The Terminology of Plotinus and of some Gnostic Writings, Mainly the Fourth Treatise of the Jung Codex
     author: J. Zandee
     url: https://www.nino-leiden.nl/publication/the-terminology-of-plotinus-and-of-some-gnostic-writings-mainly-the-fourth-treatise-of-the-jung-codex
+    check: false
     desc: By J. Zandee (1961), PIHANS 11. A study of the terminology of Plotinus and of some Gnostic writings, chiefly the Fourth Treatise of the Jung Codex. VI, 42 pp., softcover; sold out, with a PDF available from NINO.
     tags:
       fields:
@@ -320,6 +349,7 @@ books:
     title: The Story of the Land of Jordan from Prehistory to the Persians (Arabic)
     author: Zeidan Kafafi
     url: https://publications.acorjordan.org/chapters/the-story-of-the-land-of-jordan-from-prehistory-to-the-persians-arabic/
+    check: false
     desc: "Arabic translation of Zeidan Kafafi's The Story of the Land of Jordan from Prehistory to the Persians, translated by Fadi Bala'awi and edited by Omar Alghoul (Alexandria, VA: The American Center of Research, 2026). A survey of Jordan's history and archaeology from prehistory to the Persian period, published open access with a full-text PDF download; also available in English (2025)."
     tags:
       fields:

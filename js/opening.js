@@ -300,12 +300,12 @@
     ctx.arc(cx, cy, S0, 0, TAU);
     ctx.fill();
 
-    // 3) Redraw only the near halves, clipped to the core disc, so bands
-    //    passing in front of the core keep their own transparency while
-    //    everything already drawn outside the disc is untouched.
+    // 3) Redraw only the near halves over the core disc. The clip is expanded
+    //    by one device pixel so the disc's antialiased rim is fully covered
+    //    where an opaque band crosses it, instead of showing through as a seam.
     ctx.save();
     ctx.beginPath();
-    ctx.arc(cx, cy, S0, 0, TAU);
+    ctx.arc(cx, cy, S0 + 0.75 / DPR, 0, TAU);
     ctx.clip();
     ctx.fillStyle = rgb(INK, 1);
     for (let i = 0; i < frames.length; i++) {
@@ -315,6 +315,7 @@
       ctx.fill(f.front);
     }
     ctx.restore();
+    ctx.globalAlpha = 1;
   }
 
   /* ============================================================

@@ -22,6 +22,8 @@
   const ZOOM_MAX = 6;
   const STAGE_FADE = 0.55;       // seconds for one stage to dissolve into the other
   const TERM_FADE = 0.5;         // seconds for the day/night terminator to fade in or out
+  const CLUSTER_FADE_OUT = 0.16; // seconds for old map dots to fade out on a type switch
+  const CLUSTER_FADE_IN = 0.24;  // seconds for the new map dots to fade back in
   // The chart opens over one continuous range: 5th magnitude at the widest view,
   // 7th at the deepest. The limit follows the zoom itself, so it needs no sweep.
   const MAG_WIDE = 5;
@@ -363,6 +365,7 @@
   const HEAT_FRAG = [
     'uniform float uTime;',
     'uniform float uOpacity;',
+    'uniform float uFade;',
     'varying vec3 vColor;',
     'varying float vGlow;',
     'varying float vAlpha;',
@@ -381,7 +384,7 @@
     '  float a = max(dotA, ringA);',
     '  if (a < 0.015) discard;',
     '  vec3 col = mix(vColor, vColor * 0.78, vDay);',
-    '  gl_FragColor = vec4(col, a * vAlpha * uOpacity);',
+    '  gl_FragColor = vec4(col, a * vAlpha * uOpacity * uFade);',
     '}'
   ].join('\n');
 
@@ -408,6 +411,10 @@
       this.subLon = this.solar.lon;
       this.stage = 'world';
       this.stageT = 0;
+      this.heatFade = 1;
+      this.heatFadingIn = false;
+      this.heatFadingOut = false;
+      this.pendingClusters = null;
       this.magLimit = MAG_WIDE;
       this.magReported = NaN;
       this.stars = null;
@@ -561,7 +568,21 @@
       this.stars.setMagnitudeLimit(this.magLimit);
     }
 
-    setClusters(clusters) {
+    setClusters(clusters, animate) {
+      if (animate && !this.reducedMotion && this.heatMaterial && this.heatFade > 0.001) {
+        // Fade the old dots out first; the pending clusters are built and
+        // faded in once the current layer reaches zero.
+        this.pendingClusters = clusters;
+        this.heatFadingOut = true;
+        this.heatFadingIn = false;
+        return;
+      }
+      this.pendingClusters = null;
+      this.heatFadingOut = false;
+      this._buildClusters(clusters, !!animate && !this.reducedMotion);
+    }
+
+    _buildClusters(clusters, fadeIn) {
       this.clusters = clusters;
       this.filter = null;
       if (this.heatCopies) {
@@ -596,6 +617,8 @@
       geo.setAttribute('aGlow', new THREE.BufferAttribute(glow, 1));
       geo.setAttribute('aAlpha', new THREE.BufferAttribute(alpha, 1));
 
+      this.heatFade = fadeIn ? 0 : 1;
+      this.heatFadingIn = !!fadeIn;
       this.heatMaterial = new THREE.ShaderMaterial({
         vertexShader: HEAT_VERT,
         fragmentShader: HEAT_FRAG,
@@ -604,6 +627,7 @@
           uDpr: { value: this.dpr() },
           uTime: { value: 0 },
           uOpacity: { value: 1 - this.stageT },
+          uFade: { value: this.heatFade },
           uTerm: { value: this.terminator ? 1 : 0 },
           uDecl: { value: this.solar.decl },
           uSubLon: { value: this.subLon }
@@ -623,6 +647,7 @@
         this.scene.add(pts);
         this.heatCopies.push(pts);
       }
+      this._refreshHeat();
     }
 
     dpr() {
@@ -1155,7 +1180,28 @@
 
       this._applyCamera();
 
-      if (this.heatMaterial) this.heatMaterial.uniforms.uTime.value += dt;
+      // Type switches fade the current dots out, swap the geometry, then
+      // fade the new dots in; reduced motion skips the fade.
+      if (this.heatFadingOut) {
+        this.heatFade -= dt / CLUSTER_FADE_OUT;
+        if (this.heatFade <= 0) {
+          this.heatFade = 0;
+          this.heatFadingOut = false;
+          const pending = this.pendingClusters;
+          this.pendingClusters = null;
+          if (pending) this._buildClusters(pending, !this.reducedMotion);
+        }
+      } else if (this.heatFadingIn) {
+        this.heatFade += dt / CLUSTER_FADE_IN;
+        if (this.heatFade >= 1) {
+          this.heatFade = 1;
+          this.heatFadingIn = false;
+        }
+      }
+      if (this.heatMaterial) {
+        this.heatMaterial.uniforms.uFade.value = this.heatFade;
+        this.heatMaterial.uniforms.uTime.value += dt;
+      }
 
       if (this.pointer.valid && !this.dragging) {
         this._setHovered(this._pickAt(this.pointer.x, this.pointer.y));

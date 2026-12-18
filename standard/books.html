@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <!--
   [INPUT]: standard.css, standard.js, ../assets/vendor/js-yaml.min.js, ../data-digires.yml, ../data-projects.yml, ../data-books.yml, ../logo.svg
-  [OUTPUT]: books page: resources typed book, with descriptions, a full-text filter and a theme filter built from the fields tag group
+  [OUTPUT]: books page: books count, with descriptions, a full-text filter and a theme filter built from the fields tag group
   [POS]: standard edition book shelf
   [PROTOCOL]: Update this header on change, then check CLAUDE.md
 -->
@@ -115,7 +115,7 @@
       <section class="books-shelf" aria-labelledby="books-head">
         <div class="books-shelf-head">
           <h2 id="books-head">Books</h2>
-          <p><span data-learn-count="books">—</span> resources typed <code>book</code></p>
+          <p><span data-learn-count="books">—</span> books</p>
         </div>
         <ul class="books-grid" id="learn-books" aria-live="polite"></ul>
         <p class="empty-state" id="books-empty" role="status" hidden><strong>No books match these filters.</strong>Try another theme or a broader search.</p>

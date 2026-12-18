@@ -151,10 +151,13 @@
         throw new Error('data: ' + at + ' is missing id / name / city / country');
       }
       inst.virtual = inst.virtual === true;
-      if (inst.virtual) {
+      const hasLat = inst.lat != null && inst.lat !== '';
+      const hasLon = inst.lon != null && inst.lon !== '';
+      if (inst.virtual || (!hasLat && !hasLon)) {
         inst.lat = null;
         inst.lon = null;
       } else {
+        if (!hasLat || !hasLon) throw new Error('data: ' + at + ' has an invalid lat / lon');
         inst.lat = Number(inst.lat);
         inst.lon = Number(inst.lon);
         if (!Number.isFinite(inst.lat) || !Number.isFinite(inst.lon)) {
@@ -219,9 +222,13 @@
     });
   }
 
+  function isPlaced(inst) {
+    return !inst.virtual && Number.isFinite(inst.lat) && Number.isFinite(inst.lon);
+  }
+
   function updateWorldStats() {
     stats = {
-      institutions: institutions.filter((inst) => !inst.virtual).length,
+      institutions: institutions.filter(isPlaced).length,
       sites: institutions.reduce((n, i) => n + i.sites.length, 0)
     };
     worldCounter = plural(stats.institutions, 'institution', 'institutions') + ' · ' +
@@ -237,7 +244,7 @@
     institutions = filterInstitutions(next);
     updateWorldStats();
     updateTypeButtons();
-    if (map) rebuildClusters(map.getLodStep());
+    if (map) rebuildClusters(map.getLodStep(), true);
     updateChrome();
     if (window.__orbis) {
       window.__orbis.institutions = institutions;
@@ -332,14 +339,14 @@
     window.__orbis = { map, panel, clusters, stats, institutions, state };
   }
 
-  function rebuildClusters(step) {
+  function rebuildClusters(step, animate) {
     currentLod = step;
     map.setFilter(null);
     clusters = GA.buildClusters(institutions, step);
     clusterById = new Map(clusters.map((c) => [c.id, c]));
     index = buildIndex(clusters);
     catalogGroups = buildCatalog(clusters);
-    map.setClusters(clusters);
+    map.setClusters(clusters, !!animate);
     map.clearHover();
 
     if (state.mode === 'region' && state.selected) {
@@ -401,7 +408,8 @@
     for (const cluster of list) {
       for (const institution of cluster.institutions) pushInstitution(institution, cluster);
     }
-    // Virtual placeholder institutions have no map cluster but stay searchable.
+    // Virtual placeholders and coordinate-less (unmapped) institutions have no
+    // map cluster but stay searchable.
     for (const institution of institutions) {
       if (!placed.has(institution.id)) pushInstitution(institution, null);
     }
